@@ -51,12 +51,12 @@
     "Aktarımları arayın ve filtreleyin. Görünen indirmeleri birlikte başlatın veya durdurun."
   ],
   "captions_windows": [
-    "Torrent ve magnet bağlantılarını canlı hız, peer ve kalan süreyle indirin",
-    "Aynı anda birden çok indirme, bitince paylaşım",
-    "Yalnızca Wi-Fi modu, 24 dil, temalar ve kendi indirme klasörünüz",
-    "Hız, kuyruk ve paylaşım sınırları ile SOCKS5 proxy",
-    "Açık veya koyu tema ya da Windows'a uyum",
-    "24 dilde kullanılabilir"
+    "Aktarımları arayın ve filtreleyin. Görünen indirmeleri birlikte başlatın veya durdurun.",
+    "İndirmeden önce dosyaları seçin ve toplam boyutu görün.",
+    "İlerlemeyi, indirme ve yükleme hızını, seed ve peer sayısını ve kalan süreyi görün.",
+    "İndirmelerde ara · İndirmeleri filtrele",
+    "Tamamlandı · Klasörde göster",
+    "Yalnızca Wi-Fi modu · Sistem, açık ve koyu tema ile 24 arayüz dili."
   ],
   "captions_android": [
     "Canlı hız, peer ve kalan süreyle hızlı indirme",

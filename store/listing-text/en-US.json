@@ -51,12 +51,12 @@
     "Search and filter transfers. Start or stop the visible downloads together."
   ],
   "captions_windows": [
-    "Download torrents and magnet links with live speed, peers and ETA",
-    "Run several downloads at once and keep seeding when they finish",
-    "Wi-Fi-only mode, 24 languages, themes and your own download folder",
-    "Speed, queue and seeding limits, plus SOCKS5 proxy support",
-    "Light and dark themes, or follow Windows",
-    "Available in 24 languages"
+    "Search and filter larger queues. Start or stop visible transfers together, or pause and remove them individually.",
+    "Select individual files and see their total size before downloading",
+    "See progress, download and upload speed, seeds, peers and time remaining.",
+    "Search downloads · Filter downloads",
+    "Completed · Show in folder",
+    "Wi-Fi-only mode · System, light and dark themes, and 24 interface languages."
   ],
   "captions_android": [
     "Fast downloads with live speed, peers and ETA",

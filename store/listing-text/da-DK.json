@@ -51,12 +51,12 @@
     "Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang."
   ],
   "captions_windows": [
-    "Download torrents og magnetlinks med live hastighed, peers og resterende tid",
-    "Flere downloads på én gang og seeding bagefter",
-    "Kun Wi-Fi, 24 sprog, temaer og din egen downloadmappe",
-    "Grænser for hastighed, kø og seeding samt SOCKS5-proxy",
-    "Lyst eller mørkt tema, eller følg Windows",
-    "Fås på 24 sprog"
+    "Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang.",
+    "Vælg filer og se den samlede størrelse, før du henter dem.",
+    "Se fremskridt, download- og uploadhastighed, seeds, peers og resterende tid.",
+    "Søg i downloads · Filtrer downloads",
+    "Afsluttet · Vis i mappe",
+    "Tilstanden Kun Wi-Fi · System-, lyst og mørkt tema samt 24 sprog i brugerfladen."
   ],
   "captions_android": [
     "Hurtige downloads med live hastighed, peers og resterende tid",

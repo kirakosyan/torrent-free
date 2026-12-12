@@ -51,12 +51,12 @@
     "Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie."
   ],
   "captions_windows": [
-    "Pobieraj torrenty i linki magnet z prędkością, peerami i pozostałym czasem na żywo",
-    "Kilka pobrań naraz i seedowanie po ukończeniu",
-    "Tryb tylko Wi-Fi, 24 języki, motywy i własny folder pobierania",
-    "Limity prędkości, kolejki i seedowania oraz proxy SOCKS5",
-    "Motyw jasny, ciemny lub zgodny z Windows",
-    "Dostępna w 24 językach"
+    "Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie.",
+    "Wybierz pliki i sprawdź ich łączny rozmiar przed pobraniem.",
+    "Sprawdzaj postęp, prędkość pobierania i wysyłania, seedy, peery i pozostały czas.",
+    "Szukaj pobrań · Filtruj pobrania",
+    "Zakończony · Pokaż w folderze",
+    "Tryb tylko Wi-Fi · Motyw systemowy, jasny i ciemny oraz 24 języki interfejsu."
   ],
   "captions_android": [
     "Szybkie pobieranie z prędkością, peerami i pozostałym czasem",

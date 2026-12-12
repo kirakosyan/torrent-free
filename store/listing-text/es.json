@@ -51,12 +51,12 @@
     "Busca y filtra transferencias. Inicia o detén juntas las descargas visibles."
   ],
   "captions_windows": [
-    "Descarga torrents y enlaces magnet con velocidad, pares y tiempo restante en directo",
-    "Varias descargas a la vez y siembra al terminar",
-    "Modo solo Wi-Fi, 24 idiomas, temas y tu propia carpeta de descargas",
-    "Límites de velocidad, cola y siembra, y proxy SOCKS5",
-    "Tema claro u oscuro, o el de Windows",
-    "Disponible en 24 idiomas"
+    "Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.",
+    "Elige los archivos y comprueba el tamaño total antes de descargar.",
+    "Consulta el progreso, la velocidad de bajada y subida, las semillas, los pares y el tiempo restante.",
+    "Buscar descargas · Filtrar descargas",
+    "Completado · Mostrar en carpeta",
+    "Modo solo Wi-Fi · Tema del sistema, claro y oscuro, y 24 idiomas de interfaz."
   ],
   "captions_android": [
     "Descargas rápidas con velocidad, pares y tiempo restante",

@@ -51,12 +51,12 @@
     "Keressen és szűrjön az átvitelek között. Egyszerre indíthatja vagy leállíthatja a látható letöltéseket."
   ],
   "captions_windows": [
-    "Torrentek és magnet linkek letöltése élő sebességgel, peerekkel és hátralévő idővel",
-    "Több letöltés egyszerre, utána seedelés",
-    "Csak Wi-Fi mód, 24 nyelv, témák és saját letöltési mappa",
-    "Sebesség-, sor- és seedelési korlátok, valamint SOCKS5 proxy",
-    "Világos vagy sötét téma, vagy a Windows beállítása",
-    "24 nyelven elérhető"
+    "Keressen és szűrjön az átvitelek között. Egyszerre indíthatja vagy leállíthatja a látható letöltéseket.",
+    "Letöltés előtt válassza ki a fájlokat, és ellenőrizze az összméretüket.",
+    "Kövesse a haladást, a letöltési és feltöltési sebességet, a seedeket, a peereket és a hátralévő időt.",
+    "Letöltések keresése · Letöltések szűrése",
+    "Befejezve · Megjelenítés mappában",
+    "Csak Wi-Fi mód · Rendszer-, világos és sötét téma, valamint 24 felületi nyelv."
   ],
   "captions_android": [
     "Gyors letöltés élő sebességgel, peerekkel és hátralévő idővel",

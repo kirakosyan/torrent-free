@@ -51,12 +51,12 @@
     "Tìm và lọc các lượt truyền. Bắt đầu hoặc dừng tất cả bản tải xuống đang hiển thị cùng lúc."
   ],
   "captions_windows": [
-    "Tải torrent và liên kết magnet với tốc độ, peer và thời gian còn lại trực tiếp",
-    "Tải nhiều tệp cùng lúc và seed khi hoàn tất",
-    "Chế độ chỉ Wi-Fi, 24 ngôn ngữ, giao diện và thư mục tải riêng",
-    "Giới hạn tốc độ, hàng đợi và seed, cùng proxy SOCKS5",
-    "Giao diện sáng hoặc tối, hoặc theo Windows",
-    "Có sẵn 24 ngôn ngữ"
+    "Tìm và lọc các lượt truyền. Bắt đầu hoặc dừng tất cả bản tải xuống đang hiển thị cùng lúc.",
+    "Chọn tệp và xem tổng dung lượng trước khi tải xuống.",
+    "Xem tiến độ, tốc độ tải xuống và tải lên, số seed, peer và thời gian còn lại.",
+    "Tìm kiếm bản tải xuống · Lọc bản tải xuống",
+    "Hoàn thành · Hiển thị trong thư mục",
+    "Chế độ chỉ Wi-Fi · Giao diện theo hệ thống, sáng và tối, cùng 24 ngôn ngữ."
   ],
   "captions_android": [
     "Tải nhanh với tốc độ, peer và thời gian còn lại",

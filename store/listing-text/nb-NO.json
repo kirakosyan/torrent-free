@@ -51,12 +51,12 @@
     "Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig."
   ],
   "captions_windows": [
-    "Last ned torrenter og magnetlenker med direkte hastighet, peers og gjenstående tid",
-    "Flere nedlastinger samtidig og deling etterpå",
-    "Bare Wi-Fi, 24 språk, temaer og din egen nedlastingsmappe",
-    "Grenser for hastighet, kø og deling, pluss SOCKS5-proxy",
-    "Lyst eller mørkt tema, eller følg Windows",
-    "Tilgjengelig på 24 språk"
+    "Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig.",
+    "Velg filer og se samlet størrelse før du laster ned.",
+    "Se fremdrift, nedlastings- og opplastingshastighet, seeds, peers og gjenstående tid.",
+    "Søk i nedlastinger · Filtrer nedlastinger",
+    "Fullført · Vis i mappe",
+    "Modusen Bare Wi-Fi · System-, lyst og mørkt tema, og 24 språk i grensesnittet."
   ],
   "captions_android": [
     "Raske nedlastinger med direkte hastighet, peers og gjenstående tid",
