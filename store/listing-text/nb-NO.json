@@ -1,13 +1,13 @@
 {
   "version_label": "Versjon",
-  "ms_short": "Last ned torrenter og magnetlenker på Windows uten reklame, uten konto og uten bruksanalyse. Klikk på en magnetlenke i nettleseren, så åpnes den rett i appen. Begrens hastigheten, sett nedlastinger i kø og velg hvor filene skal lagres.",
-  "intro_ms": "Torrent Client App er en gratis BitTorrent-klient og torrentnedlaster med åpen kildekode for Windows 10 og 11. Klikk på en magnetlenke i nettleseren eller dobbeltklikk på en .torrent-fil, så starter nedlastingen. Ingen reklame, ingen konto, ingen medfølgende tilbud.",
-  "intro_play": "Torrent Client er en gratis BitTorrent-app og torrentnedlaster med åpen kildekode for Android. Trykk på en magnetlenke i nettleseren eller åpne en .torrent-fil, så starter nedlastingen. Ingen reklame, ingen konto, ingen medfølgende tilbud.",
+  "ms_short": "Last ned torrenter uten reklame eller konto. Åpne magnetlenker fra nettleseren og .torrent-filer fra Filutforsker. Velg filer og se samlet størrelse før du laster ned.",
+  "intro_ms": "Last ned torrenter uten reklame eller konto. Gratis og åpen kildekode.",
+  "intro_play": "Last ned torrenter uten reklame eller konto.",
   "h_download": "Last ned og del",
   "b_open_ms": "Åpne magnetlenker fra nettleseren og .torrent-filer fra Filutforsker.",
   "b_open_play": "Åpne magnetlenker og .torrent-filer fra nettleseren, filbehandleren og andre apper.",
   "b_stats": "Se fremdrift, nedlastings- og opplastingshastighet, seeds, peers og gjenstående tid.",
-  "b_controls": "Start, sett på pause, stopp og fjern overføringer én og én eller alle samtidig.",
+  "b_controls": "Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig.",
   "b_background_play": "Nedlastinger fortsetter i bakgrunnen med et fremdriftsvarsel.",
   "b_resume": "Pågående overføringer gjenopptas automatisk etter en omstart.",
   "h_control": "Full kontroll",
@@ -31,7 +31,7 @@
     "Åpne magnetlenker fra nettleseren",
     "Åpne .torrent-filer fra Filutforsker",
     "Direkte hastighet, peers, seeds og gjenstående tid",
-    "Sett alle overføringer på pause, gjenoppta eller stopp dem samtidig",
+    "Velg filer og se samlet størrelse før du laster ned.",
     "Automatisk gjenopptak etter omstart",
     "Globale hastighetsgrenser og grenser per torrent",
     "Nedlastingskø og delingsgrenser",
@@ -44,14 +44,11 @@
     "Gratis og åpen kildekode"
   ],
   "play_title": "Torrent-klient - Nedlasting",
-  "play_short": "Reklamefri torrentnedlaster: magnetlenker, .torrent-filer, modusen Bare Wi-Fi",
-  "notes_ms": "Appen heter nå Torrent Client på alle språk, og stabiliteten er forbedret.",
+  "play_short": "Last ned torrenter uten reklame eller konto.",
+  "notes_ms": "Filene beholdes nå som standard når du fjerner en overføring. Avbryter du filvalget, avbrytes den nye overføringen. Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig.",
   "notes_play": [
-    "Trykk på magnetlenker og .torrent-filer i nettleseren eller andre apper for å åpne dem i Torrent Client.",
-    "Pågående overføringer gjenopptas automatisk etter en omstart.",
-    "Modusen Bare Wi-Fi og en innstilling som holder enheten våken ved lange overføringer.",
-    "Mer pålitelig pause, sletting av filer og gjenoppretting av nedlastinger.",
-    "Proxy-passordet lagres i sikker lagring."
+    "Filene beholdes nå som standard når du fjerner en overføring. Avbryter du filvalget, avbrytes den nye overføringen.",
+    "Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig."
   ],
   "captions_windows": [
     "Last ned torrenter og magnetlenker med direkte hastighet, peers og gjenstående tid",
@@ -68,5 +65,15 @@
     "Grenser for hastighet, kø og deling",
     "Lyst og mørkt tema",
     "Tilgjengelig på 24 språk"
+  ],
+  "b_selection": "Velg filer og se samlet størrelse før du laster ned.",
+  "search_terms": [
+    "last ned torrent",
+    "åpne torrent",
+    "torrentklient",
+    "magnetlenke",
+    "torrentbehandling",
+    "bittorrent",
+    "p2p download"
   ]
 }

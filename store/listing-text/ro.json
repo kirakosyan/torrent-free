@@ -1,13 +1,13 @@
 {
   "version_label": "Versiunea",
-  "ms_short": "Descărcați torrente și linkuri magnet pe Windows fără reclame, fără cont și fără analize de utilizare. Faceți clic pe un link magnet în browser și se deschide direct în aplicație. Limitați viteza, puneți descărcările în coadă și alegeți unde se salvează fișierele.",
-  "intro_ms": "Torrent Client App este un client BitTorrent și un program de descărcare torrente gratuit și open source pentru Windows 10 și 11. Faceți clic pe un link magnet în browser sau dublu clic pe un fișier .torrent, iar descărcarea începe. Fără reclame, fără cont, fără oferte la pachet.",
-  "intro_play": "Torrent Client este o aplicație BitTorrent și un program de descărcare torrente gratuit și open source pentru Android. Atingeți un link magnet în browser sau deschideți un fișier .torrent, iar descărcarea începe. Fără reclame, fără cont, fără oferte la pachet.",
+  "ms_short": "Descarcă torrente fără reclame și fără cont. Deschideți linkuri magnet din browser și fișiere .torrent din Explorer. Alege fișierele și verifică dimensiunea totală înainte de descărcare.",
+  "intro_ms": "Descarcă torrente fără reclame și fără cont. Gratuit și open source.",
+  "intro_play": "Descarcă torrente fără reclame și fără cont.",
   "h_download": "Descărcare și partajare",
   "b_open_ms": "Deschideți linkuri magnet din browser și fișiere .torrent din Explorer.",
   "b_open_play": "Deschideți linkuri magnet și fișiere .torrent din browser, managerul de fișiere și alte aplicații.",
   "b_stats": "Urmăriți progresul, viteza de descărcare și încărcare, seederii, peerii și timpul rămas.",
-  "b_controls": "Porniți, întrerupeți, opriți și eliminați transferurile pe rând sau pe toate deodată.",
+  "b_controls": "Caută și filtrează transferurile. Pornește sau oprește simultan descărcările afișate.",
   "b_background_play": "Descărcările continuă în fundal, cu o notificare de progres.",
   "b_resume": "Transferurile în curs se reiau automat după o repornire.",
   "h_control": "Control deplin",
@@ -31,7 +31,7 @@
     "Deschideți linkuri magnet din browser",
     "Deschideți fișiere .torrent din Explorer",
     "Viteză, peeri, seederi și timp rămas în timp real",
-    "Întrerupeți, reluați sau opriți toate transferurile deodată",
+    "Alege fișierele și verifică dimensiunea totală înainte de descărcare.",
     "Reluare automată după repornire",
     "Limite de viteză globale și pentru fiecare torrent",
     "Coadă de descărcare și limite de partajare",
@@ -44,14 +44,11 @@
     "Gratuit și open source"
   ],
   "play_title": "Client Torrent - Descărcare",
-  "play_short": "Descărcare torrente fără reclame: linkuri magnet, fișiere .torrent, doar Wi-Fi",
-  "notes_ms": "Aplicația se numește acum Torrent Client în toate limbile; stabilitatea a fost îmbunătățită.",
+  "play_short": "Descarcă torrente fără reclame și fără cont.",
+  "notes_ms": "Fișierele sunt acum păstrate implicit când elimini un transfer. Anularea selecției fișierelor anulează noul transfer. Caută și filtrează transferurile. Pornește sau oprește simultan descărcările afișate.",
   "notes_play": [
-    "Atingeți linkuri magnet și fișiere .torrent în browser sau în alte aplicații pentru a le deschide în Torrent Client.",
-    "Transferurile în curs se reiau automat după o repornire.",
-    "Modul doar Wi-Fi și opțiunea de a menține dispozitivul activ în transferurile lungi.",
-    "Întrerupere, ștergere de fișiere și recuperare a descărcărilor mai fiabile.",
-    "Parola proxy este păstrată într-un spațiu de stocare securizat."
+    "Fișierele sunt acum păstrate implicit când elimini un transfer. Anularea selecției fișierelor anulează noul transfer.",
+    "Caută și filtrează transferurile. Pornește sau oprește simultan descărcările afișate."
   ],
   "captions_windows": [
     "Descărcați torrente și linkuri magnet cu viteză, peeri și timp rămas în timp real",
@@ -68,5 +65,15 @@
     "Limite de viteză, coadă și partajare",
     "Temă luminoasă și întunecată",
     "Disponibil în 24 de limbi"
+  ],
+  "b_selection": "Alege fișierele și verifică dimensiunea totală înainte de descărcare.",
+  "search_terms": [
+    "descarcă torrent",
+    "deschide torrent",
+    "client torrent",
+    "link magnet",
+    "manager de torrente",
+    "bittorrent",
+    "p2p download"
   ]
 }

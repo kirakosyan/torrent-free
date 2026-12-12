@@ -21,28 +21,28 @@ public partial class MainPage : ContentPage
         _appStore = appStore;
         _foregroundUpdates = new(action => Dispatcher.Dispatch(action), SetPromptForegroundSafelyAsync);
         BindingContext = viewModel;
-        DownloadSearchControls.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(IsVisible)) OnDashboardLayoutChanged(null, EventArgs.Empty);
-        };
         NotificationService.DownloadNotificationTapped += OnDownloadNotificationTapped;
     }
 
     private void OnDashboardLayoutChanged(object? sender, EventArgs e)
     {
-        if (DashboardGrid is null || DashboardHeader is null || StorePrompts is null
-            || MagnetInput is null || DownloadsHeading is null || DownloadControlsScroll is null
-            || DownloadSearchControls is null || DashboardGrid.Height <= 0)
-            return;
+        if (ToolsScroll is null || DashboardGrid.Height <= 0) return;
+        // A short window or an on-screen keyboard should leave a scrollable queue.
+        ToolsScroll.MaximumHeightRequest = Math.Max(48, DashboardGrid.Height - 184);
+    }
 
-        // Preserve room for the download list as the window, banner, or keyboard changes size.
-        static double MeasuredHeight(VisualElement element) => element.IsVisible ? Math.Max(0, element.Height) : 0;
-        var available = DashboardGrid.Height - MeasuredHeight(DashboardHeader) - MeasuredHeight(StorePrompts)
-            - MeasuredHeight(MagnetInput) - MeasuredHeight(DownloadsHeading)
-            - (DownloadSearchControls.IsVisible ? MeasuredHeight(DownloadSearchControls) + 8 : 0) - 36 - 120;
-        var maximum = Math.Clamp(available, 56, 280);
-        if (Math.Abs(DownloadControlsScroll.MaximumHeightRequest - maximum) > 1)
-            DownloadControlsScroll.MaximumHeightRequest = maximum;
+    private void OnRowSizeChanged(object sender, EventArgs args)
+    {
+        if (sender is not Grid { Width: > 0 } row || row.Children.Count < 2) return;
+        var wide = row.Width >= 790;
+        var summary = (View)row.Children[0];
+        var actions = (View)row.Children[1];
+        if ((Grid.GetColumnSpan(summary) == 1) == wide) return;
+        Grid.SetColumnSpan(summary, wide ? 1 : 2);
+        Grid.SetRow(actions, wide ? 0 : 1);
+        Grid.SetColumn(actions, wide ? 1 : 0);
+        Grid.SetColumnSpan(actions, wide ? 1 : 2);
+        actions.Margin = wide ? 0 : new Thickness(0, 5, 0, 0);
     }
 
     protected override async void OnAppearing()
@@ -52,6 +52,12 @@ public partial class MainPage : ContentPage
 
         if (BindingContext is MainViewModel vm)
         {
+            // Let the initial window obtain focus before binding a restored queue.
+            if (OperatingSystem.IsAndroid() && !vm.IsInitialized)
+            {
+                await Task.Yield();
+                if (!_isPageVisible) return;
+            }
             await vm.InitializeCommand.ExecuteAsync(null);
             SelectPendingNotification(vm);
             if (!_isPageVisible) return;

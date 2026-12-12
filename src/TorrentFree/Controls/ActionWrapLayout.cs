@@ -24,7 +24,7 @@ public sealed class ActionWrapLayout : HorizontalStackLayout
             {
                 if (child.Visibility == Visibility.Collapsed) continue;
                 var spacing = row.Children.Count == 0 ? 0 : layout.Spacing;
-                if (row.Children.Count > 0 && row.Width + spacing + child.DesiredSize.Width > width)
+                if (row.Children.Count > 0 && row.Width + spacing + child.DesiredSize.Width > width + 0.5)
                 {
                     rows.Add(row);
                     row = new Row();

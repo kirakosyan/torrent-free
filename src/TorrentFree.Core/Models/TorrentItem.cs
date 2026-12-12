@@ -42,6 +42,10 @@ public partial class TorrentItem : ObservableObject
     public bool? IsPrivate { get; set; }
     public bool ImportedFromFile { get; set; }
 
+    [JsonIgnore, ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanStart), nameof(CanStartInBulk))]
+    public partial bool AwaitingSelection { get; set; }
+
     // The single file or containing directory reserved before registering a payload manager.
     public string? ReservedPayloadPath { get; set; }
     // Only files exclusively created by TorrentFree may be deleted during removal.
@@ -52,15 +56,40 @@ public partial class TorrentItem : ObservableObject
         set { lock (_createdPayloadPaths) { _createdPayloadPaths.Clear(); _createdPayloadPaths.UnionWith(value ?? []); } }
     }
 
-    internal void RecordCreatedPayload(string path)
+    private readonly Dictionary<string, string> _createdFileIds = new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+    public Dictionary<string, string> CreatedFileIds
     {
-        lock (_createdPayloadPaths) _createdPayloadPaths.Add(path);
+        get { lock (_createdPayloadPaths) return new(_createdFileIds, _createdFileIds.Comparer); }
+        set
+        {
+            lock (_createdPayloadPaths)
+            {
+                _createdFileIds.Clear();
+                if (value is not null)
+                    foreach (var entry in value) _createdFileIds[entry.Key] = entry.Value;
+            }
+        }
+    }
+
+    internal void RecordCreatedPayload(string path, string? identity)
+    {
+        lock (_createdPayloadPaths)
+        {
+            _createdPayloadPaths.Add(path);
+            if (identity is null) _createdFileIds.Remove(path);
+            else _createdFileIds[path] = identity;
+        }
     }
 
     internal void MoveCreatedPayload(string oldPath, string newPath)
     {
         lock (_createdPayloadPaths)
-            if (_createdPayloadPaths.Remove(oldPath)) _createdPayloadPaths.Add(newPath);
+        {
+            if (!_createdPayloadPaths.Remove(oldPath)) return;
+            _createdPayloadPaths.Add(newPath);
+            if (_createdFileIds.Remove(oldPath, out var id)) _createdFileIds[newPath] = id;
+            else _createdFileIds.Remove(newPath);
+        }
     }
 
     /// <summary>
@@ -375,6 +404,18 @@ public partial class TorrentItem : ObservableObject
         }
     }
 
+    public bool RefreshFileAvailability()
+    {
+        var previous = _cachedCanOpenDownloadedFile;
+        InvalidateCanOpenDownloadedFileCache();
+        var available = CanOpenDownloadedFile;
+        if (available != previous) OnPropertyChanged(nameof(CanOpenDownloadedFile));
+        return available;
+    }
+
+    [JsonIgnore]
+    public string FolderAction => LocalizationResourceManager.Instance[OperatingSystem.IsAndroid() ? "ExportDownload" : "ShowInFolder"];
+
     private void InvalidateCanOpenDownloadedFileCache()
     {
         _cachedCanOpenDownloadedFile = null;
@@ -440,8 +481,7 @@ public partial class TorrentItem : ObservableObject
             {
                 DownloadStatus.Queued => LocalizationResourceManager.Instance[HasCompletedDownload ? "HintQueuedForSeeding" : "HintQueued"],
                 DownloadStatus.WaitingForWifi => LocalizationResourceManager.Instance["HintWaitingForWifi"],
-                DownloadStatus.Paused => LocalizationResourceManager.Instance["HintPaused"],
-                DownloadStatus.Stopped => LocalizationResourceManager.Instance["HintStopped"],
+                DownloadStatus.Paused or DownloadStatus.Stopped => string.Empty,
                 DownloadStatus.Downloading => BuildDownloadingHint(),
                 _ => string.Empty
             };
@@ -452,7 +492,7 @@ public partial class TorrentItem : ObservableObject
     /// Indicates whether the download can be started or resumed.
     /// </summary>
     [JsonIgnore]
-    public bool CanStart => Status is DownloadStatus.Queued or DownloadStatus.Paused or DownloadStatus.Stopped or DownloadStatus.Failed or DownloadStatus.Completed or DownloadStatus.WaitingForWifi;
+    public bool CanStart => !AwaitingSelection && Status is DownloadStatus.Queued or DownloadStatus.Paused or DownloadStatus.Stopped or DownloadStatus.Failed or DownloadStatus.Completed or DownloadStatus.WaitingForWifi;
 
     [JsonIgnore]
     public bool CanStartInBulk => CanStart && Status != DownloadStatus.Completed;
@@ -512,6 +552,7 @@ public partial class TorrentItem : ObservableObject
     /// </summary>
     public void RefreshLocalizableProperties()
     {
+        OnPropertyChanged(nameof(FolderAction));
         OnPropertyChanged(nameof(StatusText));
         OnPropertyChanged(nameof(StatusHint));
         OnPropertyChanged(nameof(DownloadDetailsButtonText));

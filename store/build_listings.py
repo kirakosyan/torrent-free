@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXT_DIR = ROOT / "store" / "listing-text"
-VERSION = "1.16"
+VERSION = "1.26.0"
 SOURCE_URL = "https://github.com/kirakosyan/torrent-free"
 MS_TITLE = "Torrent Client App"
 
@@ -48,7 +48,7 @@ def bullets(t, keys):
 def ms_description(t):
     return "\n\n".join([
         t["intro_ms"],
-        t["h_download"] + "\n" + bullets(t, ["b_open_ms", "b_stats", "b_controls", "b_resume"]),
+        t["h_download"] + "\n" + bullets(t, ["b_open_ms", "b_selection", "b_stats", "b_controls", "b_resume"]),
         t["h_control"] + "\n" + bullets(t, ["b_wifi_ms", "b_limits", "b_queue", "b_folder_ms"]),
         t["h_privacy"] + "\n" + t["p_privacy"],
         t["h_more"] + "\n" + bullets(t, ["b_libronest", "b_themes", "b_arm_ms"]),
@@ -59,7 +59,7 @@ def ms_description(t):
 def play_description(t):
     return "\n\n".join([
         t["intro_play"],
-        t["h_download"] + "\n" + bullets(t, ["b_open_play", "b_stats", "b_controls", "b_background_play", "b_resume"]),
+        t["h_download"] + "\n" + bullets(t, ["b_open_play", "b_selection", "b_stats", "b_controls", "b_background_play", "b_resume"]),
         t["h_control"] + "\n" + bullets(t, ["b_wifi_play", "b_awake_play", "b_limits", "b_queue", "b_folder_play"]),
         t["h_privacy"] + "\n" + t["p_privacy"],
         t["h_more"] + "\n" + bullets(t, ["b_libronest", "b_themes"]),
@@ -69,7 +69,7 @@ def play_description(t):
 
 
 def ms_notes(t):
-    return f"{t['version_label']} {VERSION}\n{t['notes_ms']}"
+    return t["notes_ms"]
 
 
 def play_notes(t):
@@ -117,11 +117,14 @@ def main():
     per_lang = lambda fn: [fn(texts["en-US"])] + [fn(texts[lang]) for lang in MS_LANGUAGES]
     rows = [["Field", "ID", "Type (Type)"] + columns,
             ["Title", "4", "Text"] + [MS_TITLE] * len(columns),
+            ["SortTitle", "6", "Text"] + [MS_TITLE] * len(columns),
             ["Description", "2", "Text"] + per_lang(ms_description),
             ["ShortDescription", "8", "Text"] + per_lang(lambda t: t["ms_short"]),
             ["ReleaseNotes", "3", "Text"] + per_lang(ms_notes)]
     for i in range(14):
         rows.append([f"Feature{i + 1}", str(700 + i), "Text"] + per_lang(lambda t, i=i: t["features"][i]))
+    for i in range(7):
+        rows.append([f"SearchTerm{i + 1}", str(900 + i), "Text"] + per_lang(lambda t, i=i: t["search_terms"][i]))
     for field, field_id, path in LOGO_ROWS:
         rows.append([field, field_id, ASSET_TYPE] + [path] * len(columns))
     buffer = io.StringIO()

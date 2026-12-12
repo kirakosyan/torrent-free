@@ -1,9 +1,10 @@
-Torrent Client est une application BitTorrent et un téléchargeur de torrents gratuit et open source pour Android. Touchez un lien magnet dans votre navigateur ou ouvrez un fichier .torrent, et le téléchargement démarre. Sans publicité, sans compte, sans offres groupées.
+Téléchargez des torrents sans publicité et sans compte.
 
 Télécharger et partager
 • Ouvrez les liens magnet et les fichiers .torrent depuis votre navigateur, votre gestionnaire de fichiers et d'autres applications.
+• Choisissez les fichiers et vérifiez leur taille totale avant de télécharger.
 • Suivez la progression, les débits de téléchargement et d'envoi, les seeds, les pairs et le temps restant.
-• Démarrez, mettez en pause, arrêtez et supprimez les transferts un par un ou tous à la fois.
+• Recherchez et filtrez les transferts. Démarrez ou arrêtez tous les téléchargements affichés.
 • Les téléchargements continuent en arrière-plan avec une notification de progression.
 • Les transferts en cours reprennent automatiquement après un redémarrage.
 

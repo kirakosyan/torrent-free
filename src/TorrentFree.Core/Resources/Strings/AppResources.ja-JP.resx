@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>ここにマグネットリンクを入力してください...</value>
+    <value>マグネットリンク</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>ダウンロード</value>
@@ -171,7 +171,7 @@
     <value>まだダウンロードはありません</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>まずはマグネットリンクを追加してください。</value>
+    <value>マグネットリンクを貼り付けるか .torrent ファイルを開き、ダウンロードするファイルを選択します。</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>下り</value>
@@ -266,7 +266,7 @@
     <value>トレントを削除する</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>アプリが作成した記録のあるファイルのみ削除できます。既存のファイルや旧バージョンでダウンロードしたファイルは、手動での削除が必要な場合があります。</value>
+    <value>転送を一覧から削除してもファイルは残ります。完全に削除するものだけを選択してください。確認できないファイルは保持されます。</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>.torrent ファイルをディスクから削除します</value>
@@ -295,7 +295,7 @@
     <value>.torrent ファイルを関連付ける</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>デフォルトで .torrent ファイルを Torrent Client で開きますか?</value>
+    <value>デフォルトで .torrent ファイルを Torrent Client App で開きますか?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>はい</value>
@@ -304,10 +304,10 @@
     <value>いいえ</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Torrent Client について</value>
+    <value>Torrent Client App について</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client は無料で使用できます。</value>
+    <value>Torrent Client App は無料で使用できます。</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>バージョン</value>
@@ -325,7 +325,7 @@
     <value>プロジェクトを支援</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Patreonでの任意のご支援は、開発、バグ修正、機能改善の資金になります。Torrent Freeをご支援いただきありがとうございます！</value>
+    <value>Patreonでの任意のご支援は、開発、バグ修正、機能改善の資金になります。Torrent Client Appをご支援いただきありがとうございます！</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Patreonで支援する</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>別のトレントがこの保存先を使用しています。別のダウンロードフォルダーを選んでください。</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>このトレントには安全でないファイルパスまたはリンクが含まれています。</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>設定でプロキシのパスワードを再入力してください。</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>診断の概要をコピー</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>表示中のダウンロードだけが対象です。</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>名前</value>
+  </data>
 </root>

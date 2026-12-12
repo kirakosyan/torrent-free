@@ -1,9 +1,10 @@
-Torrent Client là ứng dụng BitTorrent và trình tải torrent miễn phí, mã nguồn mở cho Android. Chạm vào liên kết magnet trong trình duyệt hoặc mở tệp .torrent là quá trình tải bắt đầu. Không quảng cáo, không tài khoản, không ưu đãi đi kèm.
+Tải torrent không quảng cáo, không cần tài khoản.
 
 Tải xuống và chia sẻ
 • Mở liên kết magnet và tệp .torrent từ trình duyệt, trình quản lý tệp và ứng dụng khác.
+• Chọn tệp và xem tổng dung lượng trước khi tải xuống.
 • Xem tiến độ, tốc độ tải xuống và tải lên, số seed, peer và thời gian còn lại.
-• Bắt đầu, tạm dừng, dừng và xóa từng lượt truyền hoặc tất cả cùng lúc.
+• Tìm và lọc các lượt truyền. Bắt đầu hoặc dừng tất cả bản tải xuống đang hiển thị cùng lúc.
 • Việc tải xuống tiếp tục chạy nền kèm thông báo tiến độ.
 • Các lượt truyền đang chạy sẽ tự tiếp tục sau khi khởi động lại.
 

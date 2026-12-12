@@ -1,9 +1,10 @@
-Torrent Client este o aplicație BitTorrent și un program de descărcare torrente gratuit și open source pentru Android. Atingeți un link magnet în browser sau deschideți un fișier .torrent, iar descărcarea începe. Fără reclame, fără cont, fără oferte la pachet.
+Descarcă torrente fără reclame și fără cont.
 
 Descărcare și partajare
 • Deschideți linkuri magnet și fișiere .torrent din browser, managerul de fișiere și alte aplicații.
+• Alege fișierele și verifică dimensiunea totală înainte de descărcare.
 • Urmăriți progresul, viteza de descărcare și încărcare, seederii, peerii și timpul rămas.
-• Porniți, întrerupeți, opriți și eliminați transferurile pe rând sau pe toate deodată.
+• Caută și filtrează transferurile. Pornește sau oprește simultan descărcările afișate.
 • Descărcările continuă în fundal, cu o notificare de progres.
 • Transferurile în curs se reiau automat după o repornire.
 

@@ -21,6 +21,17 @@ public partial class AboutPage : ContentPage
 #endif
     }
 
+    private async void OnCopyDiagnosticsClicked(object sender, EventArgs args)
+    {
+        try
+        {
+            var report = await AppDiagnostics.GetSupportSummaryAsync();
+            await Clipboard.Default.SetTextAsync(report);
+            await DisplayAlertAsync(LocalizationResourceManager.Instance["CopyDiagnostics"], report, LocalizationResourceManager.Instance["OK"]);
+        }
+        catch (Exception ex) { AppDiagnostics.Record("Support.Copy", ex); }
+    }
+
     private async void OnFeedbackClicked(object? sender, EventArgs e) =>
         await OpenExternalActionAsync(FeedbackButton, () => _appStore.OpenReviewPageAsync(), "StoreActionError");
 

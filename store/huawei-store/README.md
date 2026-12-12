@@ -1,10 +1,10 @@
 # Huawei AppGallery
 
-**1.25.1 / code 31**, ARM64 only, was submitted on **November 15, 2026** and is
-**Reviewing** (version record **2084573205246301376**). It retains the existing
-198-region scope and will publish immediately after approval. All 26 localized
-release notes were saved and verified after reloading. See the
-[1.25.1 release record](release-notes-1.25.1.md).
+## Version 1.26.0
+
+Preparing Windows package 1.26.0.0 and Android build 34. [Release details](../microsoft-store/release-notes-1.26.0.md)
+
+**1.25.1 / code 31** was verified as Released in AppGallery Connect on December 12, 2026. [Submission record](release-notes-1.25.1.md)
 
 Huawei builds use `-p:AndroidStore=Huawei -p:AppTargetFramework=net10.0-android`.
 This produces an APK with identity `com.torrentfree.app.huawei`.

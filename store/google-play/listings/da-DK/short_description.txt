@@ -1,1 +1,1 @@
-Reklamefri torrent-downloader: magnetlinks, .torrent-filer, kun Wi-Fi-tilstand
+Hent torrents uden reklamer eller konto.

@@ -59,10 +59,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>أدخل رابط المغناطيس هنا...</value>
+    <value>رابط مغناطيس</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>تنزيل</value>
@@ -164,7 +164,7 @@
     <value>لا توجد تنزيلات بعد</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>أضف رابط مغناطيس للبدء.</value>
+    <value>ألصق رابط مغناطيس أو افتح ملف ‎.torrent لاختيار ما تريد تنزيله.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>تنزيل</value>
@@ -257,7 +257,7 @@
     <value>إزالة التورنت</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>يمكن حذف الملفات التي سجّل التطبيق أنه أنشأها فقط. قد يلزم حذف الملفات الموجودة وتنزيلات الإصدارات السابقة يدويًا.</value>
+    <value>تُحفظ ملفاتك عند إزالة النقل. حدد فقط ما تريد حذفه نهائيًا. نحتفظ بالملفات التي تعذر التحقق منها.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>حذف ملف .torrent من القرص</value>
@@ -284,7 +284,7 @@
     <value>ربط ملفات .torrent</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>هل تريد فتح ملفات .torrent باستخدام Torrent Client افتراضيًا؟</value>
+    <value>هل تريد فتح ملفات .torrent باستخدام Torrent Client App افتراضيًا؟</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>نعم</value>
@@ -293,10 +293,10 @@
     <value>لا</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>حول Torrent Client</value>
+    <value>حول Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>استخدام Torrent Client مجاني.</value>
+    <value>استخدام Torrent Client App مجاني.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>الإصدار</value>
@@ -314,7 +314,7 @@
     <value>ادعم المشروع</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>يساعد دعمك الاختياري عبر Patreon في تمويل التطوير وإصلاح الأخطاء والتحسينات. شكرًا لدعمك Torrent Free!</value>
+    <value>يساعد دعمك الاختياري عبر Patreon في تمويل التطوير وإصلاح الأخطاء والتحسينات. شكرًا لدعمك Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>ادعمنا عبر Patreon</value>
@@ -712,4 +712,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>يستخدم تورنت آخر هذا المسار. اختر مجلد تنزيل آخر.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>يحتوي التورنت على مسار ملف أو رابط غير آمن.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>أعد إدخال كلمة مرور الوكيل في الإعدادات.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>ملفات</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>نسخ ملخص التشخيص</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>تنطبق الإجراءات على التنزيلات الظاهرة فقط.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
 </root>

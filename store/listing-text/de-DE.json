@@ -1,13 +1,13 @@
 {
   "version_label": "Version",
-  "ms_short": "Torrents und Magnet-Links unter Windows herunterladen – ohne Werbung, ohne Konto und ohne Analyse. Ein Klick auf einen Magnet-Link im Browser öffnet ihn direkt in der App. Geschwindigkeit begrenzen, Downloads einreihen und Speicherort wählen.",
-  "intro_ms": "Torrent Client App ist ein kostenloser Open-Source-BitTorrent-Client und Torrent-Downloader für Windows 10 und 11. Klicken Sie im Browser auf einen Magnet-Link oder doppelklicken Sie auf eine .torrent-Datei, und der Download startet. Keine Werbung, kein Konto, keine gebündelten Angebote.",
-  "intro_play": "Torrent Client ist eine kostenlose Open-Source-BitTorrent-App und ein Torrent-Downloader für Android. Tippen Sie im Browser auf einen Magnet-Link oder öffnen Sie eine .torrent-Datei, und der Download startet. Keine Werbung, kein Konto, keine gebündelten Angebote.",
+  "ms_short": "Torrents ohne Werbung und ohne Konto herunterladen. Magnet-Links aus dem Browser und .torrent-Dateien aus dem Datei-Explorer öffnen. Wählen Sie Dateien aus und prüfen Sie vor dem Download die Gesamtgröße.",
+  "intro_ms": "Torrents ohne Werbung und ohne Konto herunterladen. Kostenlos und Open Source.",
+  "intro_play": "Torrents ohne Werbung und ohne Konto herunterladen.",
   "h_download": "Herunterladen und seeden",
   "b_open_ms": "Magnet-Links aus dem Browser und .torrent-Dateien aus dem Datei-Explorer öffnen.",
   "b_open_play": "Magnet-Links und .torrent-Dateien aus dem Browser, dem Dateimanager und anderen Apps öffnen.",
   "b_stats": "Fortschritt, Download- und Upload-Geschwindigkeit, Seeds, Peers und Restzeit im Blick.",
-  "b_controls": "Übertragungen einzeln oder alle auf einmal starten, pausieren, stoppen und entfernen.",
+  "b_controls": "Suchen und filtern Sie Übertragungen. Starten oder stoppen Sie alle angezeigten Downloads zusammen.",
   "b_background_play": "Downloads laufen im Hintergrund weiter, mit Fortschrittsbenachrichtigung.",
   "b_resume": "Laufende Übertragungen werden nach einem Neustart automatisch fortgesetzt.",
   "h_control": "Volle Kontrolle",
@@ -31,7 +31,7 @@
     "Magnet-Links direkt aus dem Browser öffnen",
     ".torrent-Dateien aus dem Datei-Explorer öffnen",
     "Live-Geschwindigkeit, Peers, Seeds und Restzeit",
-    "Alle Übertragungen auf einmal pausieren, fortsetzen oder stoppen",
+    "Wählen Sie Dateien aus und prüfen Sie vor dem Download die Gesamtgröße.",
     "Automatische Fortsetzung nach Neustart",
     "Globale und torrentbezogene Geschwindigkeitslimits",
     "Download-Warteschlange und Seed-Limits",
@@ -44,14 +44,11 @@
     "Kostenlos und Open Source"
   ],
   "play_title": "Torrent-Client & Downloader",
-  "play_short": "Werbefreier Torrent-Downloader: Magnet-Links, .torrent-Dateien, Nur-WLAN-Modus",
-  "notes_ms": "Die App zeigt jetzt in allen Sprachen den Namen Torrent Client, dazu Stabilitätsverbesserungen.",
+  "play_short": "Torrents ohne Werbung und ohne Konto herunterladen.",
+  "notes_ms": "Beim Entfernen bleiben Dateien standardmäßig erhalten. Wenn Sie die Dateiauswahl abbrechen, wird der neue Auftrag verworfen. Suchen und filtern Sie Übertragungen. Starten oder stoppen Sie alle angezeigten Downloads zusammen.",
   "notes_play": [
-    "Magnet-Links und .torrent-Dateien im Browser oder in anderen Apps antippen, um sie in Torrent Client zu öffnen.",
-    "Laufende Übertragungen werden nach einem Neustart automatisch fortgesetzt.",
-    "Nur-WLAN-Modus und optionale Wach-Einstellung für lange Übertragungen.",
-    "Zuverlässigeres Pausieren, Löschen von Dateien und Wiederherstellen von Downloads.",
-    "Das Proxy-Passwort wird im sicheren Speicher abgelegt."
+    "Beim Entfernen bleiben Dateien standardmäßig erhalten. Wenn Sie die Dateiauswahl abbrechen, wird der neue Auftrag verworfen.",
+    "Suchen und filtern Sie Übertragungen. Starten oder stoppen Sie alle angezeigten Downloads zusammen."
   ],
   "captions_windows": [
     "Torrents und Magnet-Links mit Live-Geschwindigkeit, Peers und Restzeit herunterladen",
@@ -68,5 +65,15 @@
     "Limits für Geschwindigkeit, Warteschlange und Seeding",
     "Helles und dunkles Design",
     "In 24 Sprachen verfügbar"
+  ],
+  "b_selection": "Wählen Sie Dateien aus und prüfen Sie vor dem Download die Gesamtgröße.",
+  "search_terms": [
+    "Torrent herunterladen",
+    "Torrent öffnen",
+    "Torrent-Client",
+    "Magnet-Link",
+    "Torrent-Verwaltung",
+    "bittorrent",
+    "p2p download"
   ]
 }

@@ -61,12 +61,12 @@
 
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
 
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Введите magnet-ссылку здесь...</value>
+    <value>Магнет-ссылка</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Скачать</value>
@@ -169,7 +169,7 @@
     <value>Лимиты выбранного торрента</value>
   </data>
   <data name="MaxSeedRatio" xml:space="preserve">
-    <value>Макс. рейтинг раздачи</value>
+    <value>Макс. коэффициент раздачи</value>
   </data>
   <data name="MaxSeedMinutes" xml:space="preserve">
     <value>Макс. минут раздачи</value>
@@ -178,7 +178,7 @@
     <value>Загрузок пока нет</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Добавьте magnet-ссылку для начала.</value>
+    <value>Вставьте магнет-ссылку или откройте файл .torrent и выберите, что скачать.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Загрузка</value>
@@ -275,7 +275,7 @@
     <value>Удалить торрент</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Можно удалить только файлы, создание которых зарегистрировало приложение. Уже существующие файлы и загрузки из прежних версий может потребоваться удалить вручную.</value>
+    <value>При удалении раздачи из списка файлы сохранятся. Отметьте только то, что хотите удалить безвозвратно. Непроверенные файлы останутся на диске.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Удалить .torrent файл с диска</value>
@@ -306,7 +306,7 @@
     <value>Ассоциация файлов .torrent</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Хотите открывать файлы .torrent с помощью Torrent Client по умолчанию?</value>
+    <value>Хотите открывать файлы .torrent с помощью Torrent Client App по умолчанию?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Да</value>
@@ -315,10 +315,10 @@
     <value>Нет</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>О Torrent Client</value>
+    <value>О Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client — бесплатное приложение.</value>
+    <value>Torrent Client App — бесплатное приложение.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Версия</value>
@@ -336,7 +336,7 @@
     <value>Поддержите проект</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Ваша добровольная поддержка на Patreon помогает финансировать разработку, исправление ошибок и улучшения. Спасибо за поддержку Torrent Free!</value>
+    <value>Ваша добровольная поддержка на Patreon помогает финансировать разработку, исправление ошибок и улучшения. Спасибо за поддержку Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Поддержать на Patreon</value>
@@ -400,7 +400,7 @@
     <value>В очереди. Ожидание свободного слота.</value>
   </data>
   <data name="HintPaused" xml:space="preserve">
-    <value>На паузе.</value>
+    <value>Приостановлено.</value>
   </data>
   <data name="HintStopped" xml:space="preserve">
     <value>Остановлено.</value>
@@ -740,4 +740,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Это расположение использует другой торрент. Выберите другую папку загрузки.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Торрент содержит небезопасный путь к файлу или ссылку.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Введите пароль прокси-сервера ещё раз в настройках.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>Файлов</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Скопировать сводку диагностики</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Действия применяются только к загрузкам в текущем списке.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
 </root>

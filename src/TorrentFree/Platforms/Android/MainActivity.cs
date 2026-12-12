@@ -22,6 +22,8 @@ namespace TorrentFree;
     Categories = [Intent.CategoryDefault, Intent.CategoryBrowsable],
     DataSchemes = ["content", "file"],
     DataMimeType = "application/x-bittorrent")]
+[IntentFilter([Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeType = "application/x-bittorrent")]
+[IntentFilter([Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeType = "text/plain")]
 // Do not register generic binary or untyped content handlers. Android cannot use
 // the provider's display name when matching an opaque URI; use Browse for those.
 public class MainActivity : MauiAppCompatActivity
@@ -52,16 +54,25 @@ public class MainActivity : MauiAppCompatActivity
 
     private void HandleViewIntent(Intent? intent)
     {
-        if (intent?.Action != Intent.ActionView || intent.Data is not { } uri)
-        {
-            return;
-        }
-
+        if (intent is null) return;
         var viewModel = MauiProgram.Services?.GetService<MainViewModel>();
-        if (viewModel is null)
+        if (viewModel is null) return;
+        Android.Net.Uri? uri;
+        if (intent.Action == Intent.ActionSend)
         {
-            return;
+            if (intent.Type == "text/plain")
+            {
+                var text = intent.GetStringExtra(Intent.ExtraText)?.Trim() ?? string.Empty;
+                MainThread.BeginInvokeOnMainThread(() => _ = viewModel.ImportMagnetLinkAsync(text));
+                return;
+            }
+#pragma warning disable CA1422 // The typed alternative requires Android 13.
+            uri = intent.GetParcelableExtra(Intent.ExtraStream) as Android.Net.Uri;
+#pragma warning restore CA1422
+            if (uri?.Scheme != "content" || intent.Type != "application/x-bittorrent") return;
         }
+        else if (intent.Action == Intent.ActionView && intent.Data is { } data) uri = data;
+        else return;
 
         if (string.Equals(uri.Scheme, "magnet", StringComparison.OrdinalIgnoreCase))
         {
@@ -74,7 +85,8 @@ public class MainActivity : MauiAppCompatActivity
             return;
         }
 
-        _ = ImportTorrentContentAsync(viewModel, uri, intent.Type);
+        var mime = intent.Type;
+        _ = Task.Run(() => ImportTorrentContentAsync(viewModel, uri, mime));
     }
 
     private async Task ImportTorrentContentAsync(MainViewModel viewModel, Android.Net.Uri uri, string? mimeType)

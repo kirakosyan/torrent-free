@@ -32,6 +32,8 @@ jobs:
           python-version: '3.x'
       - name: Test store listing preparation
         run: python -m unittest discover -s store/tests -p test_submission.py -v
+      - name: Test localized Store metadata
+        run: python -m unittest discover -s store/tests -p test_store_metadata.py -v
 
   app-build:
     runs-on: windows-latest

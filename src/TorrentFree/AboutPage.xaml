@@ -19,6 +19,7 @@
         <ScrollView Grid.Row="1">
             <VerticalStackLayout x:Name="AboutActions" Spacing="20">
                 <Label x:Name="AboutMessageLabel" FontSize="14"/>
+                <Button Text="{helpers:Translate CopyDiagnostics}" Clicked="OnCopyDiagnosticsClicked"/>
                 <Button x:Name="FeedbackButton"
                         Text="{helpers:Translate StoreFeedbackAction}"
                         SemanticProperties.Hint="{helpers:Translate StoreFeedbackHint}"

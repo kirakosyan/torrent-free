@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Sem zadejte odkaz na magnet...</value>
+    <value>Odkaz magnet</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Stáhnout</value>
@@ -171,7 +171,7 @@
     <value>Zatím žádné stahování</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Začněte přidáním magnetického odkazu.</value>
+    <value>Vložte magnetický odkaz nebo otevřete soubor .torrent a vyberte, co stáhnout.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Příjem</value>
@@ -266,7 +266,7 @@
     <value>Odebrat torrent</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Smazat lze pouze soubory, u kterých aplikace zaznamenala jejich vytvoření. Existující soubory a soubory stažené staršími verzemi může být nutné smazat ručně.</value>
+    <value>Odebrání přenosu zachová soubory. Zaškrtněte jen to, co chcete trvale smazat. Neověřené soubory zůstanou zachovány.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Smažte soubor .torrent z disku</value>
@@ -295,7 +295,7 @@
     <value>Přidružit .torrent soubory</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Chcete ve výchozím nastavení otevírat soubory .torrent pomocí aplikace Torrent Client?</value>
+    <value>Chcete ve výchozím nastavení otevírat soubory .torrent pomocí aplikace Torrent Client App?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Ano</value>
@@ -304,10 +304,10 @@
     <value>Ne</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>O aplikaci Torrent Client</value>
+    <value>O aplikaci Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client je zdarma k použití.</value>
+    <value>Torrent Client App je zdarma k použití.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Verze</value>
@@ -325,7 +325,7 @@
     <value>Podpořte projekt</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Vaše dobrovolná podpora na Patreonu pomáhá financovat vývoj, opravy chyb a vylepšení. Děkujeme za podporu Torrent Free!</value>
+    <value>Vaše dobrovolná podpora na Patreonu pomáhá financovat vývoj, opravy chyb a vylepšení. Děkujeme za podporu Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Podpořit na Patreonu</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Toto umístění používá jiný torrent. Vyberte jinou složku pro stahování.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Torrent obsahuje nebezpečnou cestu k souboru nebo odkaz.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>V nastavení znovu zadejte heslo k proxy.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>souborů</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Kopírovat souhrn diagnostiky</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Akce se týkají jen zobrazených přenosů.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Název</value>
+  </data>
 </root>

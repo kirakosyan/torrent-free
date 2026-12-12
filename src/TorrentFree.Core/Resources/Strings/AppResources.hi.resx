@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>यहाँ magnet लिंक दर्ज करें...</value>
+    <value>मैग्नेट लिंक</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>डाउनलोड</value>
@@ -171,7 +171,7 @@
     <value>अभी तक कोई डाउनलोड नहीं</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>शुरू करने के लिए एक magnet लिंक जोड़ें।</value>
+    <value>मैग्नेट लिंक पेस्ट करें या .torrent फ़ाइल खोलकर डाउनलोड के लिए फ़ाइलें चुनें।</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>डाउनलोड</value>
@@ -266,7 +266,7 @@
     <value>टोरेंट हटाएँ</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>सिर्फ़ वही फ़ाइलें हटाई जा सकती हैं जिन्हें बनाने का रिकॉर्ड ऐप के पास है। पहले से मौजूद फ़ाइलों और पुराने संस्करणों के डाउनलोड को हाथ से हटाना पड़ सकता है।</value>
+    <value>ट्रांसफ़र हटाने पर फ़ाइलें सुरक्षित रहेंगी। केवल वही चुनें जिसे हमेशा के लिए मिटाना है। असत्यापित फ़ाइलें रखी जाएँगी।</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>डिस्क से .torrent फाइल हटाएँ</value>
@@ -295,7 +295,7 @@
     <value>.torrent फाइलों को संबद्ध करें</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>क्या आप .torrent फाइलों को डिफ़ॉल्ट रूप से Torrent Client से खोलना चाहते हैं?</value>
+    <value>क्या आप .torrent फाइलों को डिफ़ॉल्ट रूप से Torrent Client App से खोलना चाहते हैं?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>हाँ</value>
@@ -304,10 +304,10 @@
     <value>नहीं</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Torrent Client के बारे में</value>
+    <value>Torrent Client App के बारे में</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client मुफ्त है।</value>
+    <value>Torrent Client App मुफ्त है।</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>संस्करण</value>
@@ -325,7 +325,7 @@
     <value>परियोजना का समर्थन करें</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Patreon पर आपका वैकल्पिक समर्थन विकास, बग सुधारों और बेहतर सुविधाओं के लिए धन जुटाने में मदद करता है। Torrent Free का समर्थन करने के लिए धन्यवाद!</value>
+    <value>Patreon पर आपका वैकल्पिक समर्थन विकास, बग सुधारों और बेहतर सुविधाओं के लिए धन जुटाने में मदद करता है। Torrent Client App का समर्थन करने के लिए धन्यवाद!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Patreon पर समर्थन करें</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>कोई अन्य टोरेंट इस स्थान का उपयोग कर रहा है। कोई दूसरा डाउनलोड फ़ोल्डर चुनें।</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>इस टोरेंट में असुरक्षित फ़ाइल पथ या लिंक है।</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>सेटिंग में प्रॉक्सी का पासवर्ड फिर से दर्ज करें।</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>फ़ाइलें</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>निदान का सारांश कॉपी करें</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>ये कार्रवाइयाँ केवल दिखाई गई डाउनलोड पर लागू होती हैं।</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>नाम</value>
+  </data>
 </root>

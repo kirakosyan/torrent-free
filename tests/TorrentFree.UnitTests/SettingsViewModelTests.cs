@@ -190,8 +190,8 @@ public sealed class SettingsViewModelTests
         public void UpdateQueueLimits(int downloads, int seeds) { }
         public void UpdateSeedingLimits(double ratio, int minutes) { }
         public void UpdateProxySettings(bool enabled, string host, int port, string username, string password) { ProxyCalls++; ProxyEnabled = enabled; }
-        public Task<TorrentItem?> AddTorrentAsync(string link, bool startPaused = false) => throw new NotSupportedException();
-        public Task<TorrentItem?> AddTorrentFileAsync(TorrentMetadata metadata, bool startPaused = false) => throw new NotSupportedException();
+        public Task<TorrentItem?> AddTorrentAsync(string link, bool startPaused = false, bool awaitingSelection = false) => throw new NotSupportedException();
+        public Task<TorrentItem?> AddTorrentFileAsync(TorrentMetadata metadata, bool startPaused = false, bool awaitingSelection = false) => throw new NotSupportedException();
         public Task<IReadOnlyList<TorrentFileChoice>> GetTorrentFilesAsync(TorrentItem torrent, CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<DownloadExportPlan> CreateDownloadExportPlanAsync(TorrentItem torrent, CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task SetTorrentFileSelectionAsync(TorrentItem torrent, IReadOnlyCollection<string> paths) => throw new NotSupportedException();

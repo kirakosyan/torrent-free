@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Magnet bağlantısını buraya girin...</value>
+    <value>Magnet bağlantısı</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>İndir</value>
@@ -171,7 +171,7 @@
     <value>Henüz indirme yok</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Başlamak için bir magnet bağlantısı ekleyin.</value>
+    <value>Bir magnet bağlantısı yapıştırın veya .torrent dosyasını açıp indirilecek dosyaları seçin.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>İndirme</value>
@@ -266,7 +266,7 @@
     <value>Torrenti kaldır</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Yalnızca uygulamanın oluşturduğunu kaydettiği dosyalar silinebilir. Mevcut dosyaları ve eski sürümlerde indirilenleri elle silmeniz gerekebilir.</value>
+    <value>Aktarımı kaldırdığınızda dosyalar korunur. Yalnızca kalıcı olarak silmek istediklerinizi seçin. Doğrulanamayan dosyalar korunur.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>.torrent dosyasını diskten sil</value>
@@ -295,7 +295,7 @@
     <value>.torrent dosyalarını ilişkilendir</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>.torrent dosyalarını varsayılan olarak Torrent Client ile açmak istiyor musunuz?</value>
+    <value>.torrent dosyalarını varsayılan olarak Torrent Client App ile açmak istiyor musunuz?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Evet</value>
@@ -304,10 +304,10 @@
     <value>Hayır</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Torrent Client hakkında</value>
+    <value>Torrent Client App hakkında</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client ücretsizdir.</value>
+    <value>Torrent Client App ücretsizdir.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Sürüm</value>
@@ -325,7 +325,7 @@
     <value>Projeyi destekleyin</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Patreon üzerinden gönüllü desteğiniz geliştirme, hata düzeltmeleri ve iyileştirmelerin finansmanına yardımcı olur. Torrent Free&apos;yi desteklediğiniz için teşekkür ederiz!</value>
+    <value>Patreon üzerinden gönüllü desteğiniz geliştirme, hata düzeltmeleri ve iyileştirmelerin finansmanına yardımcı olur. Torrent Client App&apos;yi desteklediğiniz için teşekkür ederiz!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Patreon&apos;da destekleyin</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Bu konumu başka bir torrent kullanıyor. Farklı bir indirme klasörü seçin.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Bu torrent güvenli olmayan bir dosya yolu veya bağlantı içeriyor.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Ayarlarda vekil sunucu parolasını yeniden girin.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>dosya</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Tanılama özetini kopyala</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Bu işlemler yalnızca görünen indirmeleri etkiler.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
 </root>

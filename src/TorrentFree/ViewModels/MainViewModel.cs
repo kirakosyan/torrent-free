@@ -116,13 +116,15 @@ public partial class MainViewModel : DownloadListViewModel
     /// <summary>
     /// Indicates whether any torrent can be started or resumed.
     /// </summary>
-    public bool CanStartAllTorrents => !IsBusy && Torrents.Any(torrent => torrent.CanStartInBulk);
+    public bool CanStartAllTorrents => !IsBusy && DisplayTorrents.Any(torrent => torrent.CanStartInBulk);
 
     /// <summary>
     /// Indicates whether any torrent can be stopped.
     /// </summary>
-    public bool CanStopAllTorrents => !IsBusy && Torrents.Any(torrent => torrent.CanStop);
+    public bool CanStopAllTorrents => !IsBusy && DisplayTorrents.Any(torrent => torrent.CanStop);
 
+    public string StartVisibleLabel => $"{LocalizationResourceManager.Instance["StartAllButton"]} ({DisplayTorrents.Count(t => t.CanStartInBulk)})";
+    public string StopVisibleLabel => $"{LocalizationResourceManager.Instance["StopAllButton"]} ({DisplayTorrents.Count(t => t.CanStop)})";
     public AppPromptService Prompts { get; }
 
     public MainViewModel(ITorrentService torrentService, ITorrentFilePicker torrentFilePicker, IStorageService storageService, IFileAssociationService fileAssociationService, INotificationService notificationService, TorrentImportService torrentImportService, AppPromptService prompts, ILibroNestLauncher libroNestLauncher)
@@ -147,6 +149,7 @@ public partial class MainViewModel : DownloadListViewModel
     partial void OnMagnetLinkInputChanged(string value)
     {
         CancelPendingMagnetAutoStart();
+        if (ErrorMessage == LocalizationResourceManager.Instance["ErrorInvalidMagnet"]) ErrorMessage = null;
 
         var trimmed = value?.Trim() ?? string.Empty;
         if (trimmed.Length == 0)
@@ -290,8 +293,10 @@ public partial class MainViewModel : DownloadListViewModel
     [RelayCommand]
     private async Task ShowInFolderAsync(TorrentItem torrent)
     {
-        if (torrent is null || !torrent.CanOpenDownloadedFile)
+        if (torrent is null) return;
+        if (!torrent.RefreshFileAvailability())
         {
+            ErrorMessage = $"{LocalizationResourceManager.Instance["ErrorOpenFolder"]} {torrent.DownloadedFilePath}";
             return;
         }
 
@@ -459,11 +464,6 @@ public partial class MainViewModel : DownloadListViewModel
         }
     }
 
-    protected override void OnDownloadsChanged(System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-    {
-        UpdateBulkActionState();
-    }
-
     protected override void OnTorrentObserved(TorrentItem torrent)
     {
         AttachTorrentCommands(torrent);
@@ -479,6 +479,7 @@ public partial class MainViewModel : DownloadListViewModel
 
     private void OnLocalizationChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
+        UpdateBulkActionState();
         OnPropertyChanged(nameof(DownloadControlsButtonText));
         OnPropertyChanged(nameof(DownloadControlsAccessibilityHint));
     }
@@ -502,7 +503,7 @@ public partial class MainViewModel : DownloadListViewModel
         if (sender is TorrentItem item && e.PropertyName == nameof(TorrentItem.CanOpenDownloadedFile))
             _ = RefreshAudiobookActionAsync(item);
 
-        if (e.PropertyName == nameof(TorrentItem.Status))
+        if (e.PropertyName is nameof(TorrentItem.Status) or nameof(TorrentItem.CanStartInBulk))
         {
             UpdateBulkActionState();
         }
@@ -536,7 +537,7 @@ public partial class MainViewModel : DownloadListViewModel
     [RelayCommand]
     private async Task OpenInLibroNestAsync(TorrentItem? torrent)
     {
-        if (torrent is null || !_libroNestLauncher.IsSupported || !torrent.CanOpenDownloadedFile) return;
+        if (torrent is null || !_libroNestLauncher.IsSupported || !torrent.RefreshFileAvailability()) return;
         try
         {
             ErrorMessage = null;
@@ -557,8 +558,13 @@ public partial class MainViewModel : DownloadListViewModel
     private bool IsCurrentAudiobookRequest(TorrentItem torrent, string path) =>
         !_disposed && Torrents.Contains(torrent) && torrent.CanOpenDownloadedFile && path == torrent.DownloadedFilePath;
 
+    protected override void OnProjectionChanged()
+        => UpdateBulkActionState();
+
     private void UpdateBulkActionState()
     {
+        OnPropertyChanged(nameof(StartVisibleLabel));
+        OnPropertyChanged(nameof(StopVisibleLabel));
         OnPropertyChanged(nameof(CanStartAllTorrents));
         OnPropertyChanged(nameof(CanStopAllTorrents));
         StartAllTorrentsCommand.NotifyCanExecuteChanged();
@@ -606,11 +612,11 @@ public partial class MainViewModel : DownloadListViewModel
             try
             {
                 _isLoadingSettings = true;
-                var settings = await AppSettingsPersistence.LoadAsync(_storageService);
+                var settings = await Task.Run(() => AppSettingsPersistence.LoadAsync(_storageService));
                 ApplyLoadedSettings(settings);
 
                 ApplyGlobalSettings();
-                await _torrentService.InitializeAsync();
+                await Task.Run(_torrentService.InitializeAsync);
                 StartStatsTimer();
                 _hasInitialized = true;
                 OnPropertyChanged(nameof(IsInitialized));
@@ -687,7 +693,7 @@ public partial class MainViewModel : DownloadListViewModel
     public Task ImportTorrentFileFromPathAsync(string filePath)
     {
         ErrorMessage = null;
-        return TryAddTorrentFromFilePathAsync(filePath, notifyDuplicate: false, notifyInvalid: true);
+        return TryAddTorrentFromFilePathAsync(filePath, notifyDuplicate: true, notifyInvalid: true);
     }
 
     /// <summary>
@@ -800,12 +806,15 @@ public partial class MainViewModel : DownloadListViewModel
         TorrentItem? torrent = null;
         try
         {
-            torrent = await _torrentService.AddTorrentFileAsync(metadata, startPaused: true);
+            AppDiagnostics.State("Import.File");
+            torrent = await _torrentService.AddTorrentFileAsync(metadata, startPaused: true, awaitingSelection: true);
         }
         catch (DuplicateTorrentException)
         {
             if (notifyDuplicate)
             {
+                var existing = Torrents.FirstOrDefault(t => string.Equals(t.InfoHash, metadata.InfoHashHex, StringComparison.OrdinalIgnoreCase));
+                if (existing is not null) ShowDownloadsForNotification(existing);
                 ErrorMessage = LocalizationResourceManager.Instance["ErrorDuplicateTorrent"];
             }
             return false;
@@ -820,9 +829,22 @@ public partial class MainViewModel : DownloadListViewModel
             return false;
         }
 
-        if (await ShowFileSelectionAsync(torrent, newDownload: true))
+        return await ConfirmNewDownloadAsync(torrent);
+    }
+
+    private async Task<bool> ConfirmNewDownloadAsync(TorrentItem torrent)
+    {
+        try
+        {
+            if (!await ShowFileSelectionAsync(torrent, newDownload: true)) return false;
             await _torrentService.StartTorrentAsync(torrent);
-        return true;
+            return true;
+        }
+        finally
+        {
+            if (torrent.AwaitingSelection)
+                await _torrentService.RemoveTorrentAsync(torrent);
+        }
     }
 
     private readonly SemaphoreSlim _fileSelectionDialogLock = new(1, 1);
@@ -838,6 +860,7 @@ public partial class MainViewModel : DownloadListViewModel
             try
             {
                 page.PrepareForPresentation();
+                AppDiagnostics.State("Selection.Open");
                 await shell.Navigation.PushModalAsync(page);
                 return await page.Result;
             }
@@ -894,6 +917,14 @@ public partial class MainViewModel : DownloadListViewModel
     /// <summary>
     /// Adds a new torrent from the magnet link input.
     /// </summary>
+    [RelayCommand]
+    private async Task SubmitMagnetAsync()
+    {
+        if (IsBusy) return;
+        if (!CanAddTorrent()) ErrorMessage = LocalizationResourceManager.Instance["ErrorInvalidMagnet"];
+        else if (AddTorrentCommand.CanExecute(null)) await AddTorrentCommand.ExecuteAsync(null);
+    }
+
     [RelayCommand(CanExecute = nameof(CanAddTorrent))]
     private async Task AddTorrentAsync()
     {
@@ -903,14 +934,14 @@ public partial class MainViewModel : DownloadListViewModel
         try
         {
             var submittedLink = MagnetLinkInput.Trim();
-            var result = await _torrentService.AddTorrentAsync(submittedLink, startPaused: true);
+            AppDiagnostics.State("Import.Magnet");
+            var result = await _torrentService.AddTorrentAsync(submittedLink, startPaused: true, awaitingSelection: true);
             if (result != null)
             {
                 // A protocol activation may preview another link while this add is awaiting storage.
                 if (string.Equals(MagnetLinkInput.Trim(), submittedLink, StringComparison.Ordinal))
                     MagnetLinkInput = string.Empty;
-                if (await ShowFileSelectionAsync(result, newDownload: true))
-                    await _torrentService.StartTorrentAsync(result);
+                await ConfirmNewDownloadAsync(result);
             }
             else
             {
@@ -952,6 +983,7 @@ public partial class MainViewModel : DownloadListViewModel
 
             ErrorMessage = null;
             MagnetLinkInput = clipboardText;
+            if (!CanAddTorrent()) ErrorMessage = LocalizationResourceManager.Instance["ErrorInvalidMagnet"];
         }
         catch (Exception ex)
         {
@@ -1008,7 +1040,7 @@ public partial class MainViewModel : DownloadListViewModel
     [RelayCommand(CanExecute = nameof(CanStartAllTorrents))]
     private async Task StartAllTorrentsAsync()
     {
-        var torrentsToStart = Torrents.Where(torrent => torrent.CanStartInBulk).ToList();
+        var torrentsToStart = DisplayTorrents.Where(torrent => torrent.CanStartInBulk).ToList();
         if (torrentsToStart.Count == 0)
         {
             return;
@@ -1050,7 +1082,7 @@ public partial class MainViewModel : DownloadListViewModel
     [RelayCommand(CanExecute = nameof(CanStopAllTorrents))]
     private async Task StopAllTorrentsAsync()
     {
-        var torrentsToStop = Torrents.Where(torrent => torrent.CanStop).ToList();
+        var torrentsToStop = DisplayTorrents.Where(torrent => torrent.CanStop).ToList();
         if (torrentsToStop.Count == 0)
         {
             return;
@@ -1245,6 +1277,7 @@ public partial class MainViewModel : DownloadListViewModel
                 return;
             }
 
+            AppDiagnostics.State("Queue.Remove");
             var removal = await _torrentService.RemoveTorrentAsync(torrent, result.DeleteTorrentFile, result.DeleteDownloadedFiles);
             if (removal.Removed && ReferenceEquals(SelectedTorrent, torrent))
             {
@@ -1280,7 +1313,8 @@ public partial class MainViewModel : DownloadListViewModel
             return null;
         }
 
-        var dialog = new DeleteTorrentDialogPage(torrent.Name);
+        var payload = await Task.Run(() => DeleteTorrentDialogViewModel.DescribePayload(torrent));
+        var dialog = new DeleteTorrentDialogPage(torrent, payload);
         await Shell.Current.Navigation.PushModalAsync(dialog);
         return await dialog.Result;
     }

@@ -1,13 +1,13 @@
 {
   "version_label": "Versione",
-  "ms_short": "Scarica torrent e link magnet su Windows senza pubblicità, senza account e senza statistiche d'uso. Fai clic su un link magnet nel browser e si apre subito nell'app. Limita la velocità, metti in coda i download e scegli dove salvare i file.",
-  "intro_ms": "Torrent Client App è un client BitTorrent e downloader di torrent gratuito e open source per Windows 10 e 11. Fai clic su un link magnet nel browser o doppio clic su un file .torrent e il download parte. Niente pubblicità, niente account, niente offerte aggiuntive.",
-  "intro_play": "Torrent Client è un'app BitTorrent e un downloader di torrent gratuito e open source per Android. Tocca un link magnet nel browser o apri un file .torrent e il download parte. Niente pubblicità, niente account, niente offerte aggiuntive.",
+  "ms_short": "Scarica torrent senza pubblicità e senza account. Apri i link magnet dal browser e i file .torrent da Esplora file. Scegli i file e controlla le dimensioni totali prima del download.",
+  "intro_ms": "Scarica torrent senza pubblicità e senza account. Gratuito e open source.",
+  "intro_play": "Scarica torrent senza pubblicità e senza account.",
   "h_download": "Scarica e condividi",
   "b_open_ms": "Apri i link magnet dal browser e i file .torrent da Esplora file.",
   "b_open_play": "Apri link magnet e file .torrent dal browser, dal file manager e da altre app.",
   "b_stats": "Controlla avanzamento, velocità di download e upload, seed, peer e tempo rimanente.",
-  "b_controls": "Avvia, metti in pausa, ferma e rimuovi i trasferimenti uno alla volta o tutti insieme.",
+  "b_controls": "Cerca e filtra i trasferimenti. Avvia o interrompi insieme i download visibili.",
   "b_background_play": "I download continuano in background con una notifica di avanzamento.",
   "b_resume": "I trasferimenti in corso riprendono automaticamente dopo un riavvio.",
   "h_control": "Tutto sotto controllo",
@@ -31,7 +31,7 @@
     "Apri i link magnet dal browser",
     "Apri i file .torrent da Esplora file",
     "Velocità, peer, seed e tempo rimanente in tempo reale",
-    "Metti in pausa, riprendi o ferma tutti i trasferimenti",
+    "Scegli i file e controlla le dimensioni totali prima del download.",
     "Ripresa automatica dopo il riavvio",
     "Limiti di velocità globali e per torrent",
     "Coda di download e limiti di condivisione",
@@ -44,14 +44,11 @@
     "Gratuito e open source"
   ],
   "play_title": "Client Torrent - Downloader",
-  "play_short": "Downloader torrent senza pubblicità: link magnet, file .torrent, solo Wi-Fi",
-  "notes_ms": "L'app ora mostra il nome Torrent Client in tutte le lingue, con miglioramenti di stabilità.",
+  "play_short": "Scarica torrent senza pubblicità e senza account.",
+  "notes_ms": "Ora i file vengono conservati per impostazione predefinita quando rimuovi un trasferimento. Annullando la selezione dei file annulli il nuovo trasferimento. Cerca e filtra i trasferimenti. Avvia o interrompi insieme i download visibili.",
   "notes_play": [
-    "Tocca link magnet e file .torrent nel browser o in altre app per aprirli in Torrent Client.",
-    "I trasferimenti in corso riprendono automaticamente dopo un riavvio.",
-    "Modalità solo Wi-Fi e opzione per mantenere attivo il dispositivo nei trasferimenti lunghi.",
-    "Pausa, eliminazione dei file e recupero dei download più affidabili.",
-    "La password del proxy è conservata in un archivio sicuro."
+    "Ora i file vengono conservati per impostazione predefinita quando rimuovi un trasferimento. Annullando la selezione dei file annulli il nuovo trasferimento.",
+    "Cerca e filtra i trasferimenti. Avvia o interrompi insieme i download visibili."
   ],
   "captions_windows": [
     "Scarica torrent e link magnet con velocità, peer e tempo rimanente in tempo reale",
@@ -68,5 +65,15 @@
     "Limiti di velocità, coda e condivisione",
     "Tema chiaro e scuro",
     "Disponibile in 24 lingue"
+  ],
+  "b_selection": "Scegli i file e controlla le dimensioni totali prima del download.",
+  "search_terms": [
+    "scaricare torrent",
+    "aprire torrent",
+    "client torrent",
+    "collegamento magnet",
+    "gestione torrent",
+    "bittorrent",
+    "p2p download"
   ]
 }

@@ -6,29 +6,29 @@ namespace TorrentFree.UnitTests;
 public sealed class DeleteTorrentRegressionTests
 {
     [Fact]
-    public void DeleteDialog_SelectsBothFileDeletionOptionsByDefault()
+    public void DeleteDialog_KeepsAllFilesByDefault()
     {
         var dialog = new DeleteTorrentDialogViewModel("payload.bin");
 
         Assert.Equal("payload.bin", dialog.TorrentName);
-        Assert.True(dialog.DeleteTorrentFile);
-        Assert.True(dialog.DeleteDownloadedFiles);
+        Assert.False(dialog.DeleteTorrentFile);
+        Assert.False(dialog.DeleteDownloadedFiles);
     }
 
     [Fact]
-    public void DeleteDialog_NewDialogResetsOptionsAfterUserUncheckedThem()
+    public void DeleteDialog_NewDialogResetsOptionsAfterUserCheckedThem()
     {
         var previousDialog = new DeleteTorrentDialogViewModel("first.bin")
         {
-            DeleteTorrentFile = false,
-            DeleteDownloadedFiles = false
+            DeleteTorrentFile = true,
+            DeleteDownloadedFiles = true
         };
         Assert.True(previousDialog.CanDelete);
 
         var nextDialog = new DeleteTorrentDialogViewModel("next.bin");
 
-        Assert.True(nextDialog.DeleteTorrentFile);
-        Assert.True(nextDialog.DeleteDownloadedFiles);
+        Assert.False(nextDialog.DeleteTorrentFile);
+        Assert.False(nextDialog.DeleteDownloadedFiles);
     }
 
     [Theory]

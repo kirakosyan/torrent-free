@@ -1,9 +1,10 @@
-Torrent Client, Android için ücretsiz ve açık kaynaklı bir BitTorrent uygulaması ve torrent indiricisidir. Tarayıcıda bir magnet bağlantısına dokunun ya da bir .torrent dosyası açın; indirme hemen başlar. Reklam yok, hesap yok, paket teklif yok.
+Reklamsız ve hesap açmadan torrent indirin.
 
 İndirin ve paylaşın
 • Magnet bağlantılarını ve .torrent dosyalarını tarayıcıdan, dosya yöneticisinden ve diğer uygulamalardan açın.
+• İndirmeden önce dosyaları seçin ve toplam boyutu görün.
 • İlerlemeyi, indirme ve yükleme hızını, seed ve peer sayısını ve kalan süreyi görün.
-• Aktarımları tek tek ya da hepsini birden başlatın, duraklatın, durdurun ve kaldırın.
+• Aktarımları arayın ve filtreleyin. Görünen indirmeleri birlikte başlatın veya durdurun.
 • İndirmeler, ilerleme bildirimiyle arka planda devam eder.
 • Devam eden aktarımlar yeniden başlatmanın ardından otomatik olarak sürer.
 

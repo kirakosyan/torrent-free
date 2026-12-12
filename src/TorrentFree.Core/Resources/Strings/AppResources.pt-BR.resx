@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Insira o link magnético aqui...</value>
+    <value>Link magnet</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Baixar</value>
@@ -171,7 +171,7 @@
     <value>Ainda não há downloads</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Adicione um link magnético para começar.</value>
+    <value>Cole um link magnet ou abra um arquivo .torrent para escolher o que baixar.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Abaixo</value>
@@ -266,7 +266,7 @@
     <value>Remover torrent</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Só é possível excluir os arquivos cuja criação foi registrada pelo aplicativo. Talvez seja necessário excluir manualmente arquivos existentes e downloads de versões anteriores.</value>
+    <value>Remover a transferência mantém os arquivos. Marque apenas o que deseja excluir permanentemente. Arquivos não verificados serão mantidos.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Exclua o arquivo .torrent do disco</value>
@@ -295,7 +295,7 @@
     <value>Associar arquivos .torrent</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Você deseja abrir arquivos .torrent com Torrent Client por padrão?</value>
+    <value>Você deseja abrir arquivos .torrent com Torrent Client App por padrão?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Sim</value>
@@ -304,10 +304,10 @@
     <value>Não</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Sobre Torrent Client</value>
+    <value>Sobre Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client é de uso gratuito.</value>
+    <value>Torrent Client App é de uso gratuito.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Versão</value>
@@ -325,7 +325,7 @@
     <value>Apoie o projeto</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Seu apoio voluntário no Patreon ajuda a financiar o desenvolvimento, as correções de bugs e as melhorias. Obrigado por apoiar o Torrent Free!</value>
+    <value>Seu apoio voluntário no Patreon ajuda a financiar o desenvolvimento, as correções de bugs e as melhorias. Obrigado por apoiar o Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Apoiar no Patreon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Outro torrent usa este destino. Escolha outra pasta de downloads.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>O torrent contém um caminho de arquivo ou link inseguro.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Digite novamente a senha do proxy nas configurações.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>arquivos</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Copiar resumo do diagnóstico</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Estas ações afetam apenas os downloads exibidos.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
 </root>

@@ -67,11 +67,12 @@ public sealed class AndroidTransferNetworkMonitor : ITransferNetworkMonitor, IDi
 
     private sealed class DefaultNetworkCallback(AndroidTransferNetworkMonitor owner) : ConnectivityManager.NetworkCallback
     {
-        private Network? _current;
+        // Never retain a borrowed Java peer across callbacks or call Equals on a disposed peer.
+        private long? _current;
 
         public override void OnAvailable(Network network)
         {
-            _current = network;
+            _current = network.NetworkHandle;
             // OnAvailable does not describe the transport. Wait for the immediately
             // following capabilities callback rather than publishing a false Wi-Fi loss
             // during handover. Android warns against synchronous capability queries here.
@@ -79,16 +80,20 @@ public sealed class AndroidTransferNetworkMonitor : ITransferNetworkMonitor, IDi
 
         public override void OnCapabilitiesChanged(Network network, NetworkCapabilities capabilities)
         {
-            if (network.Equals(_current)) owner.Update(IsWifi(capabilities));
+            if (!owner._disposed && _current == network.NetworkHandle) owner.Update(IsWifi(capabilities));
         }
 
         public override void OnLost(Network network)
         {
-            if (!network.Equals(_current)) return;
+            if (owner._disposed || _current != network.NetworkHandle) return;
             _current = null;
             owner.Update(false);
         }
 
-        public override void OnUnavailable() => owner.Update(false);
+        public override void OnUnavailable()
+        {
+            _current = null;
+            owner.Update(false);
+        }
     }
 }

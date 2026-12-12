@@ -48,7 +48,7 @@ public partial class App : Application
         AppSettings settings;
         try
         {
-            settings = await _storageService.LoadSettingsAsync();
+            settings = await Task.Run(_storageService.LoadSettingsAsync);
         }
         catch (Exception ex)
         {

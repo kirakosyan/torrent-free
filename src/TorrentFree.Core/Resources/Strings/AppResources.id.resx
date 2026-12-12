@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Masukkan tautan magnet di sini...</value>
+    <value>Tautan magnet</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Unduh</value>
@@ -171,7 +171,7 @@
     <value>Belum ada unduhan</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Tambahkan tautan magnet untuk memulai.</value>
+    <value>Tempel tautan magnet atau buka berkas .torrent untuk memilih unduhan.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Unduh</value>
@@ -266,7 +266,7 @@
     <value>Hapus torrent</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Hanya berkas yang tercatat dibuat oleh aplikasi yang dapat dihapus. Berkas yang sudah ada dan unduhan dari versi lama mungkin perlu dihapus secara manual.</value>
+    <value>Menghapus transfer tidak menghapus berkas. Pilih hanya yang ingin dihapus permanen. Berkas yang tidak dapat diverifikasi akan disimpan.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Hapus file .torrent dari disk</value>
@@ -295,7 +295,7 @@
     <value>Kaitkan file .torrent</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Apakah Anda ingin membuka file .torrent dengan Torrent Client secara default?</value>
+    <value>Apakah Anda ingin membuka file .torrent dengan Torrent Client App secara default?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Ya</value>
@@ -304,10 +304,10 @@
     <value>Tidak</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Tentang Torrent Client</value>
+    <value>Tentang Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client gratis untuk digunakan.</value>
+    <value>Torrent Client App gratis untuk digunakan.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Versi</value>
@@ -325,7 +325,7 @@
     <value>Dukung proyek ini</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Dukungan sukarela Anda di Patreon membantu mendanai pengembangan, perbaikan bug, dan penyempurnaan. Terima kasih telah mendukung Torrent Free!</value>
+    <value>Dukungan sukarela Anda di Patreon membantu mendanai pengembangan, perbaikan bug, dan penyempurnaan. Terima kasih telah mendukung Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Dukung di Patreon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Torrent lain menggunakan lokasi ini. Pilih folder unduhan lain.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Torrent ini berisi jalur berkas atau tautan yang tidak aman.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Masukkan kembali kata sandi proksi di Pengaturan.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>berkas</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Salin ringkasan diagnostik</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Tindakan ini hanya berlaku untuk unduhan yang ditampilkan.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Nama</value>
+  </data>
 </root>

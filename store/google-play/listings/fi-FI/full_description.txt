@@ -1,9 +1,10 @@
-Torrent Client on ilmainen avoimen lähdekoodin BitTorrent-sovellus ja torrent-lataaja Androidille. Napauta magnet-linkkiä selaimessa tai avaa .torrent-tiedosto, niin lataus alkaa. Ei mainoksia, ei tiliä, ei kylkiäistarjouksia.
+Lataa torrentteja ilman mainoksia tai tiliä.
 
 Lataa ja jaa
 • Avaa magnet-linkit ja .torrent-tiedostot selaimesta, tiedostonhallinnasta ja muista sovelluksista.
+• Valitse tiedostot ja tarkista yhteiskoko ennen latausta.
 • Näe edistyminen, lataus- ja lähetysnopeus, seedit, peerit ja jäljellä oleva aika.
-• Käynnistä, keskeytä, pysäytä ja poista siirrot yksitellen tai kaikki kerralla.
+• Hae ja suodata siirtoja. Käynnistä tai pysäytä näkyvät lataukset kerralla.
 • Lataukset jatkuvat taustalla, ja ilmoitus näyttää edistymisen.
 • Käynnissä olleet siirrot jatkuvat automaattisesti uudelleenkäynnistyksen jälkeen.
 

@@ -1,9 +1,10 @@
-Torrent Client is a free, open-source BitTorrent app and torrent downloader for Android. Tap a magnet link in your browser or open a .torrent file, and the download starts. No ads, no account, no bundled offers.
+Download torrents on Android without ads or an account. Open a magnet link from your browser or share a .torrent file with the app.
 
 Download and seed
-• Open magnet links and .torrent files from your browser, file manager and other apps.
+• Preview the files in a torrent before downloading.
+• Choose files before downloading and see their total size.
 • See progress, download and upload speed, seeds, peers and time remaining.
-• Start, pause, stop and remove transfers one at a time or all at once.
+• Search and filter larger queues. Start or stop visible transfers together, or pause and remove them individually.
 • Downloads keep running in the background with a progress notification.
 • Transfers that were running resume automatically after a restart.
 
@@ -12,7 +13,7 @@ Stay in control
 • Optional keep-awake setting for long transfers with the screen off.
 • Global and per-torrent download and upload limits.
 • Limit active downloads and seeds, with seeding ratio and time limits.
-• Copy finished downloads to your phone's Downloads folder with one tap.
+• Copy completed files to Downloads after checking how much space they need.
 
 Privacy
 No advertising or analytics SDKs. As with any BitTorrent app, trackers and peers can see your IP address; route supported traffic through your own SOCKS5 proxy if you prefer.

@@ -38,12 +38,12 @@ public interface ITorrentService : IDisposable, IAsyncDisposable
     /// <summary>
     /// Adds a new torrent from a magnet link.
     /// </summary>
-    Task<TorrentItem?> AddTorrentAsync(string magnetLink, bool startPaused = false);
+    Task<TorrentItem?> AddTorrentAsync(string magnetLink, bool startPaused = false, bool awaitingSelection = false);
 
     /// <summary>
     /// Adds a new torrent from a parsed torrent file.
     /// </summary>
-    Task<TorrentItem?> AddTorrentFileAsync(TorrentMetadata metadata, bool startPaused = false);
+    Task<TorrentItem?> AddTorrentFileAsync(TorrentMetadata metadata, bool startPaused = false, bool awaitingSelection = false);
 
     /// <summary>Loads the file list. Magnets fetch metadata only, with cancellable network access.</summary>
     Task<IReadOnlyList<TorrentFileChoice>> GetTorrentFilesAsync(TorrentItem torrent, CancellationToken cancellationToken = default);
@@ -224,7 +224,18 @@ public partial class TorrentService : ITorrentService
     // mode: direct DHT/tracker/peer traffic must never resume merely because the host is blank.
     private bool ProxyRequested => _proxyEnabled;
 
-    public ObservableCollection<TorrentItem> Torrents { get; } = [];
+    private sealed class TorrentQueue : ObservableCollection<TorrentItem>
+    {
+        public void AppendRestored(List<TorrentItem> items)
+        {
+            foreach (var item in items) Items.Add(item);
+            OnPropertyChanged(new(nameof(Count)));
+            OnPropertyChanged(new("Item[]"));
+            OnCollectionChanged(new(NotifyCollectionChangedAction.Reset));
+        }
+    }
+
+    public ObservableCollection<TorrentItem> Torrents { get; } = new TorrentQueue();
 
     public TorrentService(IStorageService storageService, INotificationService notificationService, IBackgroundDownloadService backgroundDownloadService, IUiDispatcher dispatcher, TimeProvider? timeProvider = null, IDownloadCompletionObserver? completionObserver = null, ITransferNetworkMonitor? networkMonitor = null, ISleepPreventionService? sleepPreventionService = null)
     {
@@ -262,6 +273,8 @@ public partial class TorrentService : ITorrentService
             _wifiOnly = (await _storageService.LoadSettingsAsync()).WifiOnly;
             var savedTorrents = await _storageService.LoadTorrentsAsync();
             var hadStateChanges = false;
+            var restored = new List<TorrentItem>();
+            var identities = GetTorrentIdentitySnapshot();
 
             foreach (var torrent in savedTorrents)
             {
@@ -276,7 +289,7 @@ public partial class TorrentService : ITorrentService
                 var restoreDecision = TorrentRestoreRules.Evaluate(
                     new TorrentIdentity(torrent.Id, torrent.InfoHash, torrent.MagnetLink),
                     GetMetadataPath(torrent) ?? torrent.TorrentFilePath,
-                    GetTorrentIdentitySnapshot(),
+                    identities,
                     IsValidMagnetLink);
                 hadStateChanges |= restoreDecision.ShouldPersistChanges;
 
@@ -318,14 +331,14 @@ public partial class TorrentService : ITorrentService
                     hadStateChanges = true;
                 }
 
+                restored.Add(torrent);
+                identities.Add(new TorrentIdentity(torrent.Id, torrent.InfoHash, torrent.MagnetLink));
+            }
+            if (restored.Count > 0)
                 await _dispatcher.InvokeAsync(() =>
                 {
-                    lock (_torrentsLock)
-                    {
-                        Torrents.Add(torrent);
-                    }
+                    lock (_torrentsLock) ((TorrentQueue)Torrents).AppendRestored(restored);
                 });
-            }
 
             // Persist the cleaned-up list so stale or duplicate entries are not reloaded next time.
             if (hadStateChanges)
@@ -355,9 +368,9 @@ public partial class TorrentService : ITorrentService
     }
 
     /// <inheritdoc />
-    public Task<TorrentItem?> AddTorrentAsync(string magnetLink, bool startPaused = false) => AddTorrentCoreAsync(magnetLink, startPaused: startPaused);
+    public Task<TorrentItem?> AddTorrentAsync(string magnetLink, bool startPaused = false, bool awaitingSelection = false) => AddTorrentCoreAsync(magnetLink, startPaused: startPaused, awaitingSelection: awaitingSelection);
 
-    private async Task<TorrentItem?> AddTorrentCoreAsync(string magnetLink, TorrentMetadata? metadata = null, bool startPaused = false)
+    private async Task<TorrentItem?> AddTorrentCoreAsync(string magnetLink, TorrentMetadata? metadata = null, bool startPaused = false, bool awaitingSelection = false)
     {
         if (!IsValidMagnetLink(magnetLink))
         {
@@ -395,7 +408,8 @@ public partial class TorrentService : ITorrentService
             MagnetLink = magnetLink,
             InfoHash = infoHash,
             Name = name,
-            Status = startPaused ? DownloadStatus.Paused : DownloadStatus.Queued,
+            AwaitingSelection = awaitingSelection,
+            Status = startPaused || awaitingSelection ? DownloadStatus.Paused : DownloadStatus.Queued,
             TotalSize = 0,
             TorrentFilePath = metadata?.SourceFilePath,
             TorrentFileName = metadata?.SourceFileName,
@@ -410,27 +424,19 @@ public partial class TorrentService : ITorrentService
         await _payloadOwnershipLock.WaitAsync(_disposalToken);
         try
         {
-            await _dispatcher.InvokeAsync(() =>
-            {
-                // The early duplicate check is only a fast path. Another import can pass it
-                // while this call is loading settings, so check and add under one lock.
-                lock (_torrentsLock)
-                {
-                    if (IsDuplicate(infoHash, magnetLink))
-                        throw new DuplicateTorrentException("This torrent is already added.");
+            // Imports and removals share this gate. Persist membership before publishing it.
+            if (IsDuplicate(infoHash, magnetLink))
+                throw new DuplicateTorrentException("This torrent is already added.");
 
-                    Torrents.Add(torrent);
-                }
-            });
+            await CommitQueueAsync(add: torrent);
         }
         finally { _payloadOwnershipLock.Release(); }
-        await SaveAsync();
 
         return torrent;
     }
 
     /// <inheritdoc />
-    public async Task<TorrentItem?> AddTorrentFileAsync(TorrentMetadata metadata, bool startPaused = false)
+    public async Task<TorrentItem?> AddTorrentFileAsync(TorrentMetadata metadata, bool startPaused = false, bool awaitingSelection = false)
     {
         ArgumentNullException.ThrowIfNull(metadata);
 
@@ -458,7 +464,7 @@ public partial class TorrentService : ITorrentService
                 await TorrentImportService.WriteCacheAsync(cachePath, metadata.CachedContent, _disposalToken);
                 cacheCreated = true;
             }
-            addedTorrent = await AddTorrentCoreAsync(magnet, metadata, startPaused);
+            addedTorrent = await AddTorrentCoreAsync(magnet, metadata, startPaused, awaitingSelection);
             return addedTorrent;
         }
         finally
@@ -566,7 +572,7 @@ public partial class TorrentService : ITorrentService
             var startSuppressed = false;
             await using (await _torrentOperationLock.AcquireAsync(torrent.Id, _disposalToken))
             {
-                if (expectedStatus is not null && torrent.Status != expectedStatus) return;
+                if (torrent.AwaitingSelection || (expectedStatus is not null && torrent.Status != expectedStatus)) return;
                 // A rebuild can begin after the wait above but before this keyed lock is
                 // acquired. Re-check while holding the key and release/loop if it did.
                 if (_backgroundExecutionSuspended)
@@ -1237,6 +1243,23 @@ public partial class TorrentService : ITorrentService
                 var protectedFiles = deleteFiles || deleteTorrentFile
                     ? await ResolveOtherTorrentFilesAsync(torrent, ownedDownloadFiles, deleteTorrentFile)
                     : new ProtectedDownloadFiles();
+                // A failed write must leave the entry and every user file available for retry.
+                try
+                {
+                    await CommitQueueAsync(remove: torrent);
+                }
+                catch
+                {
+                    if (manager is not null)
+                        await _dispatcher.InvokeAsync(() =>
+                        {
+                            torrent.Status = DownloadStatus.Stopped;
+                            torrent.DownloadSpeed = torrent.UploadSpeed = 0;
+                        });
+                    UpdateBackgroundTransferState();
+                    throw;
+                }
+
                 var torrentFileLeftInPlace = deleteTorrentFile
                     && !await TryDeleteTorrentFileAsync(torrent, protectedFiles);
 
@@ -1247,7 +1270,7 @@ public partial class TorrentService : ITorrentService
                         ? MayHaveDownloadedData(torrent) || (torrent.CreatedPayloadPaths?.Any(File.Exists) == true)
                         : !DeleteOwnedDownloadFiles(ownedDownloadFiles, torrent.TorrentFilePath,
                             deleteTorrentFile && !torrentFileLeftInPlace, protectedFiles,
-                            (torrent.CreatedPayloadPaths ?? []).ToHashSet(GetPathComparer()));
+                            torrent.CreatedPayloadPaths.ToHashSet(GetPathComparer()), torrent.CreatedFileIds);
                 }
 
                 if (!removedFromEngine)
@@ -1259,14 +1282,9 @@ public partial class TorrentService : ITorrentService
 
                 result = new TorrentRemovalResult(Removed: true, DownloadedFilesLeftInPlace: filesLeftInPlace,
                     TorrentFileLeftInPlace: torrentFileLeftInPlace);
-                await _dispatcher.InvokeAsync(() =>
-                {
-                    lock (_torrentsLock) Torrents.Remove(torrent);
-                });
             }
             finally { _payloadOwnershipLock.Release(); }
 
-            await SaveAsync();
             UpdateBackgroundTransferState();
             // Imports acquire cache locks before publication; do not invert that order.
             await TryDeleteCachedTorrentFileAsync(torrent);
@@ -1523,7 +1541,7 @@ public partial class TorrentService : ITorrentService
 
     /// <returns><see langword="false"/> when an owned file remains on disk.</returns>
     private static bool DeleteOwnedDownloadFiles(OwnedDownloadFiles ownedFiles, string? torrentFilePath,
-        bool deleteTorrentFile, ProtectedDownloadFiles protectedFiles, HashSet<string> createdPaths)
+        bool deleteTorrentFile, ProtectedDownloadFiles protectedFiles, HashSet<string> createdPaths, Dictionary<string, string> identities)
     {
         if (string.IsNullOrWhiteSpace(ownedFiles.BaseDirectory) || ownedFiles.Paths.Count == 0)
         {
@@ -1571,12 +1589,12 @@ public partial class TorrentService : ITorrentService
                         continue;
                     }
 
-                    if (attributes.HasFlag(FileAttributes.ReadOnly))
+                    if (attributes.HasFlag(FileAttributes.ReadOnly)
+                        || !PayloadIdentity.DeleteIfUnchanged(fullPath, identities.GetValueOrDefault(fullPath)))
                     {
-                        File.SetAttributes(fullPath, attributes & ~FileAttributes.ReadOnly);
+                        allDeleted = false;
+                        continue;
                     }
-
-                    File.Delete(fullPath);
                     PruneEmptyOwnedDirectories(Path.GetDirectoryName(fullPath), basePath);
                 }
                 catch (Exception ex)
@@ -1795,16 +1813,15 @@ public partial class TorrentService : ITorrentService
             }
 
             if (protectedFiles.Contains(fullPath)) return false;
-            // The source path may have been reused since import. Only delete matching metadata.
-            await LoadTorrentFileBoundedAsync(fullPath, torrent);
-
-            if (attributes.HasFlag(FileAttributes.ReadOnly))
+            // Require the source to remain the same file throughout the metadata check.
+            if (attributes.HasFlag(FileAttributes.ReadOnly)) return false;
+            string? identity;
+            using (var file = File.OpenHandle(fullPath, share: FileShare.Read))
             {
-                File.SetAttributes(fullPath, attributes & ~FileAttributes.ReadOnly);
+                identity = PayloadIdentity.Read(file);
+                await LoadTorrentFileBoundedAsync(fullPath, torrent);
             }
-
-            File.Delete(fullPath);
-            return true;
+            return PayloadIdentity.DeleteIfUnchanged(fullPath, identity);
         }
         catch (Exception ex)
         {
@@ -3139,22 +3156,47 @@ public partial class TorrentService : ITorrentService
         }
     }
 
-    private async Task SaveAsync()
+    private readonly SemaphoreSlim _commitLock = new(1, 1);
+
+    // Serialize snapshots as well as writes, so a late progress save cannot undo a queue edit.
+    private Task SaveAsync() => CommitQueueAsync();
+
+    private async Task CommitQueueAsync(TorrentItem? add = null, TorrentItem? remove = null, TorrentItem? confirm = null)
     {
-        List<TorrentItem> snapshot;
-        // Every save includes current progress; a tick after this snapshot sets it again.
-        _pendingProgressSave = false;
-        lock (_torrentsLock)
-        {
-            snapshot = [.. Torrents];
-        }
+        await _commitLock.WaitAsync().ConfigureAwait(false);
         try
         {
-            await _storageService.SaveTorrentsAsync(snapshot).ConfigureAwait(false);
-            Interlocked.Exchange(ref _lastSaveTimestamp, _timeProvider.GetTimestamp());
+            // Unconfirmed previews are deliberately absent from storage, even during shutdown.
+            if (add?.AwaitingSelection != true && remove?.AwaitingSelection != true)
+            {
+                _pendingProgressSave = false;
+                List<TorrentItem> snapshot;
+                lock (_torrentsLock)
+                {
+                    snapshot = Torrents.Where(t => t != remove && (!t.AwaitingSelection || t == confirm)).ToList();
+                    if (add is not null) snapshot.Add(add);
+                }
+                await _storageService.SaveTorrentsAsync(snapshot).ConfigureAwait(false);
+                Interlocked.Exchange(ref _lastSaveTimestamp, _timeProvider.GetTimestamp());
+            }
+
+            if (add is not null || remove is not null || confirm is not null)
+                await _dispatcher.InvokeAsync(() =>
+                {
+                    lock (_torrentsLock)
+                    {
+                        if (add is not null) Torrents.Add(add);
+                        if (remove is not null) Torrents.Remove(remove);
+                        if (confirm is not null) confirm.AwaitingSelection = false;
+                    }
+                });
         }
         catch { _pendingSave = true; throw; }
-        finally { UpdateBackgroundTransferState(); }
+        finally
+        {
+            _commitLock.Release();
+            UpdateBackgroundTransferState();
+        }
     }
 
     private async Task<ClientEngine> EnsureEngineAsync()

@@ -1,13 +1,13 @@
 {
   "version_label": "Version",
-  "ms_short": "Download torrents and magnet links on Windows with no ads, no account and no analytics. Click a magnet link in your browser and it opens right in the app. Set speed limits, queue downloads and choose where files are saved.",
-  "intro_ms": "Torrent Client App is a free, open-source BitTorrent client and torrent downloader for Windows 10 and 11. Click a magnet link in your browser or double-click a .torrent file, and the download starts. No ads, no account, no bundled offers.",
-  "intro_play": "Torrent Client is a free, open-source BitTorrent app and torrent downloader for Android. Tap a magnet link in your browser or open a .torrent file, and the download starts. No ads, no account, no bundled offers.",
+  "ms_short": "Download torrents on Windows without ads or an account. Open a magnet link or .torrent file, choose exactly what to download and check the size before you start.",
+  "intro_ms": "Download torrents on Windows without ads or an account. Torrent Client App is an open-source BitTorrent client for Windows 10 and 11.",
+  "intro_play": "Download torrents on Android without ads or an account. Open a magnet link from your browser or share a .torrent file with the app.",
   "h_download": "Download and seed",
   "b_open_ms": "Open magnet links from your browser and .torrent files from File Explorer.",
-  "b_open_play": "Open magnet links and .torrent files from your browser, file manager and other apps.",
+  "b_open_play": "Preview the files in a torrent before downloading.",
   "b_stats": "See progress, download and upload speed, seeds, peers and time remaining.",
-  "b_controls": "Start, pause, stop and remove transfers one at a time or all at once.",
+  "b_controls": "Search and filter larger queues. Start or stop visible transfers together, or pause and remove them individually.",
   "b_background_play": "Downloads keep running in the background with a progress notification.",
   "b_resume": "Transfers that were running resume automatically after a restart.",
   "h_control": "Stay in control",
@@ -17,7 +17,7 @@
   "b_limits": "Global and per-torrent download and upload limits.",
   "b_queue": "Limit active downloads and seeds, with seeding ratio and time limits.",
   "b_folder_ms": "Choose where downloads are saved.",
-  "b_folder_play": "Copy finished downloads to your phone's Downloads folder with one tap.",
+  "b_folder_play": "Copy completed files to Downloads after checking how much space they need.",
   "h_privacy": "Privacy",
   "p_privacy": "No advertising or analytics SDKs. As with any BitTorrent app, trackers and peers can see your IP address; route supported traffic through your own SOCKS5 proxy if you prefer.",
   "h_more": "More",
@@ -31,7 +31,7 @@
     "Open magnet links from your browser",
     "Open .torrent files from File Explorer",
     "Live speeds, peers, seeds and ETA",
-    "Pause, resume or stop all transfers at once",
+    "Select individual files and see their total size before downloading",
     "Automatic resume after restart",
     "Global and per-torrent speed limits",
     "Download queue and seeding limits",
@@ -44,14 +44,11 @@
     "Free and open source"
   ],
   "play_title": "Torrent Client - Downloader",
-  "play_short": "Free, ad-free torrent downloader: magnet links, .torrent files, Wi-Fi-only mode",
-  "notes_ms": "The app now shows the Torrent Client name in every language, with stability improvements.",
+  "play_short": "Choose files from torrents and magnet links. No ads or account required.",
+  "notes_ms": "Removing a transfer now keeps your files by default. Canceling file selection discards the new transfer. Search and filter transfers. Start or stop the visible downloads together.",
   "notes_play": [
-    "Tap magnet links and .torrent files in your browser or other apps to open them in Torrent Client.",
-    "Transfers that were running resume automatically after a restart.",
-    "Wi-Fi-only mode and an optional keep-awake setting for long transfers.",
-    "More reliable pausing, file deletion and download recovery.",
-    "The proxy password is kept in secure storage."
+    "Removing a transfer now keeps your files by default. Canceling file selection discards the new transfer.",
+    "Search and filter transfers. Start or stop the visible downloads together."
   ],
   "captions_windows": [
     "Download torrents and magnet links with live speed, peers and ETA",
@@ -68,5 +65,15 @@
     "Set speed, queue and seeding limits",
     "Light and dark themes",
     "Available in 24 languages"
+  ],
+  "b_selection": "Choose files before downloading and see their total size.",
+  "search_terms": [
+    "torrent downloader",
+    "bittorrent",
+    "magnet link",
+    "torrent file opener",
+    "p2p download",
+    "torrent manager",
+    "torrent seeding"
   ]
 }

@@ -1,13 +1,13 @@
 {
   "version_label": "Wersja",
-  "ms_short": "Pobieraj torrenty i linki magnet w systemie Windows bez reklam, bez konta i bez analityki. Kliknij link magnet w przeglądarce, a otworzy się od razu w aplikacji. Ograniczaj prędkość, ustawiaj kolejkę pobierania i wybieraj, gdzie zapisać pliki.",
-  "intro_ms": "Torrent Client App to darmowy klient BitTorrent i program do pobierania torrentów o otwartym kodzie źródłowym dla Windows 10 i 11. Kliknij link magnet w przeglądarce lub dwukrotnie kliknij plik .torrent, a pobieranie się rozpocznie. Bez reklam, bez konta i bez dołączanych ofert.",
-  "intro_play": "Torrent Client to darmowa aplikacja BitTorrent i program do pobierania torrentów o otwartym kodzie źródłowym dla Androida. Dotknij linku magnet w przeglądarce lub otwórz plik .torrent, a pobieranie się rozpocznie. Bez reklam, bez konta i bez dołączanych ofert.",
+  "ms_short": "Pobieraj torrenty bez reklam i bez konta. Otwieraj linki magnet z przeglądarki i pliki .torrent z Eksploratora plików. Wybierz pliki i sprawdź ich łączny rozmiar przed pobraniem.",
+  "intro_ms": "Pobieraj torrenty bez reklam i bez konta. Darmowy i otwartoźródłowy.",
+  "intro_play": "Pobieraj torrenty bez reklam i bez konta.",
   "h_download": "Pobieranie i udostępnianie",
   "b_open_ms": "Otwieraj linki magnet z przeglądarki i pliki .torrent z Eksploratora plików.",
   "b_open_play": "Otwieraj linki magnet i pliki .torrent z przeglądarki, menedżera plików i innych aplikacji.",
   "b_stats": "Sprawdzaj postęp, prędkość pobierania i wysyłania, seedy, peery i pozostały czas.",
-  "b_controls": "Uruchamiaj, wstrzymuj, zatrzymuj i usuwaj transfery pojedynczo lub wszystkie naraz.",
+  "b_controls": "Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie.",
   "b_background_play": "Pobieranie trwa w tle, a powiadomienie pokazuje postęp.",
   "b_resume": "Trwające transfery są automatycznie wznawiane po ponownym uruchomieniu.",
   "h_control": "Pełna kontrola",
@@ -31,7 +31,7 @@
     "Otwieranie linków magnet z przeglądarki",
     "Otwieranie plików .torrent z Eksploratora plików",
     "Prędkość, peery, seedy i pozostały czas na żywo",
-    "Wstrzymywanie, wznawianie i zatrzymywanie wszystkich transferów",
+    "Wybierz pliki i sprawdź ich łączny rozmiar przed pobraniem.",
     "Automatyczne wznawianie po ponownym uruchomieniu",
     "Globalne i indywidualne limity prędkości",
     "Kolejka pobierania i limity seedowania",
@@ -44,14 +44,11 @@
     "Darmowy i otwartoźródłowy"
   ],
   "play_title": "Klient Torrent - Pobieranie",
-  "play_short": "Pobieranie torrentów bez reklam: linki magnet, pliki .torrent, tryb tylko Wi-Fi",
-  "notes_ms": "Aplikacja we wszystkich językach nosi teraz nazwę Torrent Client; poprawiono stabilność.",
+  "play_short": "Pobieraj torrenty bez reklam i bez konta.",
+  "notes_ms": "Usunięcie transferu domyślnie zachowuje pliki. Anulowanie wyboru plików powoduje anulowanie nowego transferu. Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie.",
   "notes_play": [
-    "Dotknij linku magnet lub pliku .torrent w przeglądarce albo innej aplikacji, aby otworzyć go w Torrent Client.",
-    "Trwające transfery są automatycznie wznawiane po ponownym uruchomieniu.",
-    "Tryb tylko Wi-Fi i opcja utrzymywania urządzenia w stanie aktywnym przy długich transferach.",
-    "Bardziej niezawodne wstrzymywanie, usuwanie plików i przywracanie pobrań.",
-    "Hasło proxy jest przechowywane w bezpiecznym magazynie."
+    "Usunięcie transferu domyślnie zachowuje pliki. Anulowanie wyboru plików powoduje anulowanie nowego transferu.",
+    "Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie."
   ],
   "captions_windows": [
     "Pobieraj torrenty i linki magnet z prędkością, peerami i pozostałym czasem na żywo",
@@ -68,5 +65,15 @@
     "Limity prędkości, kolejki i seedowania",
     "Motyw jasny i ciemny",
     "Dostępna w 24 językach"
+  ],
+  "b_selection": "Wybierz pliki i sprawdź ich łączny rozmiar przed pobraniem.",
+  "search_terms": [
+    "pobieranie torrentów",
+    "otwórz torrent",
+    "klient torrent",
+    "link magnet",
+    "menedżer torrentów",
+    "bittorrent",
+    "p2p download"
   ]
 }

@@ -19,7 +19,7 @@ public sealed class RemovalSafetyRegressionTests
         var sourcePath = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var payloadPath = Path.Combine(fixture.Storage.GetDefaultDownloadPath(), "payload.bin");
         var torrent = (await fixture.Service.AddTorrentFileAsync(metadata with { SourceFilePath = sourcePath }))!;
-        torrent.CreatedPayloadPaths = [Path.Combine(torrent.SavePath, "payload.bin")];
+        torrent.MarkTestPayload(Path.Combine(torrent.SavePath, "payload.bin"));
         await fixture.Service.StartTorrentAsync(torrent);
         await CoreServiceFixture.WaitUntilAsync(() => torrent.Status == DownloadStatus.Seeding);
         var service = (RemovalTestService)fixture.Service;
@@ -58,7 +58,7 @@ public sealed class RemovalSafetyRegressionTests
         // other torrent is hash-checking. This test exercises removal, not competing writes.
         first.Status = DownloadStatus.Paused;
         var payload = Path.Combine(first.SavePath, "payload.bin");
-        first.CreatedPayloadPaths = [payload];
+        first.MarkTestPayload(payload);
         await File.WriteAllTextAsync(payload, "Different torrent with the same payload path", TestContext.Current.CancellationToken);
         var secondPath = Path.Combine(fixture.Directory.Path, "second.torrent");
         await new TorrentCreator(TorrentType.V1Only).CreateAsync(new TorrentFileSource(payload), secondPath, TestContext.Current.CancellationToken);
@@ -95,7 +95,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var sourcePath = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var torrent = (await fixture.Service.AddTorrentFileAsync(metadata with { SourceFilePath = sourcePath }))!;
-        torrent.CreatedPayloadPaths = [Path.Combine(torrent.SavePath, "payload.bin")];
+        torrent.MarkTestPayload(Path.Combine(torrent.SavePath, "payload.bin"));
         byte[] replacement;
         if (validReplacement)
         {
@@ -123,7 +123,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var sourcePath = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var selected = (await fixture.Service.AddTorrentFileAsync(metadata with { SourceFilePath = sourcePath }))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         var other = (await fixture.Service.AddTorrentAsync("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567"))!;
         Assert.Equal(selected.SavePath, other.SavePath);
         other.SavePath = fixture.Directory.Path; // Includes both the payload and source metadata.
@@ -165,7 +165,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var sourcePath = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var selected = (await fixture.Service.AddTorrentFileAsync(metadata with { SourceFilePath = sourcePath }))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         Assert.Equal(restored.SavePath, selected.SavePath);
         if (startSelected)
         {
@@ -194,7 +194,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var source = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var torrent = (await service.AddTorrentFileAsync(metadata with { SourceFilePath = source }))!;
-        torrent.CreatedPayloadPaths = [Path.Combine(torrent.SavePath, "payload.bin")];
+        torrent.MarkTestPayload(Path.Combine(torrent.SavePath, "payload.bin"));
         await service.StartTorrentAsync(torrent);
         await CoreServiceFixture.WaitUntilAsync(() => fixture.Engine.Torrents.Single().State == TorrentState.Seeding);
         service.FailRemove = true;
@@ -232,7 +232,7 @@ public sealed class RemovalSafetyRegressionTests
             => new RemovalTestService(storage, notifications, background, clock, observer));
         var service = (RemovalTestService)fixture.Service;
         var torrent = (await service.AddTorrentFileAsync(await fixture.PrepareTorrentAsync()))!;
-        torrent.CreatedPayloadPaths = [Path.Combine(torrent.SavePath, "payload.bin")];
+        torrent.MarkTestPayload(Path.Combine(torrent.SavePath, "payload.bin"));
         var incoming = await fixture.PrepareTorrentAsync("incoming.bin");
         await service.StartTorrentAsync(torrent);
         await CoreServiceFixture.WaitUntilAsync(() => fixture.Engine.Torrents.Single().State == TorrentState.Seeding);
@@ -268,7 +268,7 @@ public sealed class RemovalSafetyRegressionTests
         await using var fixture = CreateFixture();
         var service = (RemovalTestService)fixture.Service;
         var selected = (await service.AddTorrentFileAsync(await fixture.PrepareTorrentAsync()))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         var other = (await service.AddTorrentFileAsync(await fixture.PrepareTorrentAsync("other.bin")))!;
         selected.Status = other.Status = DownloadStatus.Paused;
         var incoming = await fixture.PrepareTorrentAsync("incoming.bin");
@@ -310,7 +310,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var source = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var selected = (await service.AddTorrentFileAsync(metadata with { SourceFilePath = source }))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         var other = await AddEmptyMagnetAsync(service);
         switch (malformedProperty)
         {
@@ -340,7 +340,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var selected = (await service.AddTorrentFileAsync(metadata with
             { SourceFilePath = Path.Combine(fixture.Directory.Path, "payload.bin.torrent") }))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         var other = (await service.AddTorrentFileAsync(await fixture.PrepareTorrentAsync("other.bin")))!;
         other.SavePath = Path.Combine(fixture.Directory.Path, "disjoint");
         other.Status = DownloadStatus.Paused;
@@ -361,7 +361,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var source = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var selected = (await service.AddTorrentFileAsync(metadata with { SourceFilePath = source }))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         var other = await AddEmptyMagnetAsync(service);
         other.SavePath = fixture.Directory.Path;
         other.DownloadedSize = 10;
@@ -381,7 +381,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var source = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var selected = (await service.AddTorrentFileAsync(metadata with { SourceFilePath = source }))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         var otherMetadataPath = Path.Combine(fixture.Directory.Path, "owner.torrent");
         await new TorrentCreator(TorrentType.V1Only).CreateAsync(new TorrentFileSource(source), otherMetadataPath, TestContext.Current.CancellationToken);
         var otherMetadata = await new TorrentImportService(fixture.Directory.StoragePaths, new TorrentFileParser()).PrepareAsync(
@@ -399,14 +399,14 @@ public sealed class RemovalSafetyRegressionTests
     }
 
     [Fact]
-    public async Task RemovalSave_DoesNotHoldOwnershipGateOrPreventImportPublication()
+    public async Task RemovalSave_DefersDeletionAndConcurrentPublicationUntilCommit()
     {
         BlockingSaveStorage? delayedStorage = null;
         await using var fixture = new CoreServiceFixture(serviceFactory: (storage, notifications, background, clock)
             => new RemovalTestService(delayedStorage = new BlockingSaveStorage(storage), notifications, background, clock));
         var service = fixture.Service;
         var selected = (await service.AddTorrentFileAsync(await fixture.PrepareTorrentAsync()))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         var incoming = await fixture.PrepareTorrentAsync("incoming.bin");
         service.Torrents.CollectionChanged += (_, _) =>
         {
@@ -420,9 +420,10 @@ public sealed class RemovalSafetyRegressionTests
         {
             await delayedStorage.SaveEntered.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
             import = service.AddTorrentFileAsync(incoming);
-            await CoreServiceFixture.WaitUntilAsync(() => service.Torrents.Any(t => string.Equals(t.InfoHash, incoming.InfoHashHex, StringComparison.OrdinalIgnoreCase)));
+            Assert.False(import.IsCompleted);
             Assert.False(removal.IsCompleted);
-            Assert.False(File.Exists(Path.Combine(selected.SavePath, "payload.bin")));
+            Assert.Same(selected, Assert.Single(service.Torrents));
+            Assert.True(File.Exists(Path.Combine(selected.SavePath, "payload.bin")));
         }
         finally { delayedStorage.ReleaseSave.TrySetResult(); }
         Assert.True((await removal.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken)).Removed);
@@ -440,7 +441,7 @@ public sealed class RemovalSafetyRegressionTests
         var metadata = await fixture.PrepareTorrentAsync();
         var source = Path.Combine(fixture.Directory.Path, "payload.bin.torrent");
         var selected = (await fixture.Service.AddTorrentFileAsync(metadata with { SourceFilePath = source }))!;
-        selected.CreatedPayloadPaths = [Path.Combine(selected.SavePath, "payload.bin")];
+        selected.MarkTestPayload(Path.Combine(selected.SavePath, "payload.bin"));
         selected.TorrentFilePath = new Uri(source).AbsoluteUri;
         var other = await AddEmptyMagnetAsync(fixture.Service);
         other.TorrentFilePath = shared ? new Uri(source).AbsoluteUri : "content://provider/document/source.torrent";
