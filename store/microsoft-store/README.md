@@ -2,7 +2,7 @@
 
 ## Version 1.26.0
 
-Preparing Windows package 1.26.0.0 and Android build 34. [Release details](../microsoft-store/release-notes-1.26.0.md)
+Submission **24** (`1152921505702686238`) entered **certification on December 12, 2026** with both **1.26.0.0** x64 and ARM64 packages validated. Publication is automatic on approval. A fresh export verified 31 locale columns, six current app screenshots with translated captions, new descriptions and keywords, and preserved logos. [Release evidence](release-notes-1.26.0.md)
 
 ## Version 1.25.3
 
@@ -87,40 +87,22 @@ its exact publication date has not been verified. See the [1.17 release record](
 
 ## Listing text and screenshots
 
-All listing text lives in `store/listing-text/<language>.json`, one file per app
-language. Run `python store/build_listings.py` after editing them; it validates the
-Store and Play length limits and regenerates:
+Edit the translated source in `store/listing-text` and run `python store/build_listings.py`. The generator checks length limits and writes `listings.csv`, `release-notes-1.26.0.json`, `screenshot-captions.json`, `STORE_DESCRIPTION.md` and the Google Play files.
 
-- `listings.csv` (title, description, short description, release notes, 14 features, logos)
-- `release-notes-1.16.json` and `screenshot-captions.json`
-- `STORE_DESCRIPTION.md` and the Google Play files under `store/google-play`
+Use a fresh Partner Center export with `store/tools/ms_listing_import.py`. Keep all unrelated text and the `OverrideLogosForWin10` flag. Omit asset and caption rows unless the gallery is changing. For new screenshots, save the six English images first, then export again and use `--refresh-assets` with that export. Check the English order before distributing those captions. After saving, export once more and verify the asset IDs and their associated captions in every column. Partner Center can change the order of existing assets during import.
 
-The generator retains the 1.16 base listing. The current update uses
-`release-notes-1.25.1.json`. Start with a fresh Partner Center export and replace
-only the `ReleaseNotes` values. Preserve the original non-asset text rows,
-including `Feature*`, `SearchTerm*`, hardware requirements and the
-`OverrideLogosForWin10` flag in the import: omitting these can clear optional
-fields or reset the logo flag. Omit unchanged screenshot, caption, trailer and
-logo asset rows to avoid reordering assets. A CSV containing only `ReleaseNotes`
-is not safe. Export again and compare every field against the original; only
-the release notes should differ. If screenshot cards are dragged in the editor,
-restore any captions it clears and verify the saved order.
+The [1.26.0 gallery](screenshots/1.26.0) contains Windows app views rendered at 2974 × 1799 with isolated sample transfers. The numbered files match the keys in the caption list.
 
-Screenshots are 2880×1620 captures of an unpackaged Debug build (no debugger attached,
-so no XAML toolbar) on a 200% display,
-running legal downloads (Debian images and Blender open movies). Set **light** is the
-default listing; set **dark** is the product page experiment variant. Enter the matching
-line from `screenshot-captions.json` in each screenshot's caption field; Microsoft asks
-for no marketing text on the images themselves.
+| Image | View |
+| --- | --- |
+| 01 | Transfer queue, progress and controls |
+| 02 | File picker and selected size |
+| 03 | Dark theme with expanded speed graphs |
+| 04 | Search results |
+| 05 | Completed transfers and folder access |
+| 06 | Wi-Fi, language, theme and location settings |
 
-| # | Light (default) | Dark (experiment) |
-|---|---|---|
-| 1 | Active downloads | Active downloads |
-| 2 | Download list | Download list |
-| 3 | Settings: Wi-Fi only, language, theme, folder | Same |
-| 4 | Speed, queue, seeding and proxy settings | Same |
-| 5 | Dark theme | Light theme |
-| 6 | Japanese interface | Japanese interface |
+The US English export orders the images 03, 01, 04, 05, 02, 06. The other 30 use 01 through 06. The older light and dark sets are retained for historical comparison.
 
 To capture new screenshots without touching the Store app's queue, run a Debug build
 with `TORRENTFREE_DATA_DIR` pointing at an empty folder; Debug builds honour it and
@@ -137,9 +119,7 @@ keep all state and downloads there.
 - **Listing languages:** one listing per app language, plus the regional listings older
   submissions created (`ar-ae`, `en`, `es-es`, `fr-fr`, `hi-in`, `ru-ru`, `tr-tr`); the
   import fills those with the matching language's text.
-- **Product page experiment:** the draft *Dark screenshots vs light (1.16)* holds the
-  **dark** set. Submit it at a 50% split only after 1.16 is published, so the control is
-  the new listing. Do not change the default screenshots while it runs.
+- The existing *Dark screenshots vs light (1.16)* draft uses older UI. Leave it inactive. For a future experiment, compare the light queue with the file picker in first position using the same current screenshots, keywords and descriptions. Use a 50/50 split within one locale and compare acquisitions per product page visit after the experiment reaches its sample target. Track search impressions separately from conversion.
 
 ## Build an update
 

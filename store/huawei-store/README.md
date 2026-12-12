@@ -2,7 +2,7 @@
 
 ## Version 1.26.0
 
-Preparing Windows package 1.26.0.0 and Android build 34. [Release details](../microsoft-store/release-notes-1.26.0.md)
+**1.26.0 / code 34** for ARM64 was submitted on December 12, 2026 and is **Reviewing**. It will be released immediately after approval in the same 198 countries and regions. [Submission and verification](release-notes-1.26.0.md)
 
 **1.25.1 / code 31** was verified as Released in AppGallery Connect on December 12, 2026. [Submission record](release-notes-1.25.1.md)
 

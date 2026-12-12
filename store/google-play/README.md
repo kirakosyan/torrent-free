@@ -2,7 +2,7 @@
 
 ## Version 1.26.0
 
-Preparing Windows package 1.26.0.0 and Android build 34. [Release details](../microsoft-store/release-notes-1.26.0.md)
+Production **1.26.0 / code 34** entered **Changes in review on December 12, 2026** and completed the automated quick checks. Google confirmed review is underway. Full rollout in all 178 targeted countries and regions is configured with managed publishing off. Play accepted 26 translations, five new phone screenshots, the R8 map and matching native symbols. [Localized notes](release-notes-1.26.0.txt) · [Release evidence](../microsoft-store/release-notes-1.26.0.md)
 
 Package `com.torrentfree.app`, listed as **Torrent Client - Downloader**.
 
@@ -86,31 +86,21 @@ submitted to production on September 29, 2026.
 (80) and `full_description.txt` (4,000) for every Play Console language. They are
 generated from `store/listing-text/*.json` by `python store/build_listings.py`, which
 also checks the length limits. The Play default language is en-GB (filled from the
-English text). Spanish is written once for `es-419` and `es-ES`; Ukrainian exists only
-on Play.
+English text). One Spanish translation covers `es-419` and `es-ES`. Ukrainian is available for the Android store listings only.
 
-`release-notes-1.25.1.txt` uses Play Console's multi-language format and can be pasted
-into the production release notes box. The generator retains the 1.16 base listing.
-
-Translations inherit the default graphics, so only the text needs updating per language.
-Version 1.16 (code 21) and this listing were sent for review on September 27, 2026,
-and were live before the 1.17 submission.
+`release-notes-1.26.0.txt` uses Play Console's multi-language format. Verify 26 accepted languages and check that no unrelated changes are queued for production.
 
 ## Graphics
 
 - Feature graphic: `feature_graphic_1024x500.png` in the repository root
   (`store/tools/feature-graphic.ps1` rebuilds it from a phone screenshot).
-- Phone screenshots: `screenshots/phone/01–05.png`, 1440×2560 with English captions.
-  `store/tools/frame-play-screenshots.ps1` frames `screenshots/raw` with the captions in
-  `screenshot-captions.json` for any language.
+- The five [phone screenshots](screenshots/phone) for 1.26.0 are 1080 × 1920 captures of the Android interface with sample data. They show the queue, file picker, search, completed transfers and settings. The captioned 1.16 assets and the framing script use the earlier layout.
 - Tablet screenshots: none. Earlier listings used Windows screenshots here; Play expects
   Android tablet UI, so leave this section empty until real tablet captures exist.
 
-Every screenshot shows openly licensed downloads (Debian images). Never show commercial
-films, TV shows or release-group names: Play removes torrent apps whose listings appear to
-encourage copyright infringement.
+Use redistributable examples such as Linux images, public maps and creative tools. Avoid personal filenames or download links in public screenshots.
 
 ## Release
 
 Build the signed AAB as described in `.codex/AGENTS.md`, upload it to the production track
-with `release-notes-1.23.txt`, and upload the matching native debug symbols ZIP.
+with `release-notes-1.26.0.txt`, and upload the matching native debug symbols ZIP.

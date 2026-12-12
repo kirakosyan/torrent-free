@@ -5,7 +5,7 @@
 - **Android (Google Play):** https://play.google.com/store/apps/details?id=com.torrentfree.app
 - **Microsoft Store:** https://apps.microsoft.com/detail/9nnx2ztpxc26
 - **Samsung Galaxy Store:** preparation only; not submitted or published. See [Galaxy Store preparation](store/galaxy-store/README.md) for seller requirements, reusable Play assets, signing and store routing.
-- **Huawei AppGallery:** version **1.23 / code 28 is live**, verified November 15, 2026. Version **1.25.1 / code 31** is submitted and **Reviewing**; see the [Huawei release record](store/huawei-store/release-notes-1.25.1.md).
+- **Huawei AppGallery** — [Status and release notes](store/huawei-store/README.md)
 
 Cross-platform torrent client built with .NET MAUI and **MonoTorrent** (real engine, not simulated). Supports importing `.torrent` files and magnet links, shows live stats, and on Windows stores downloads next to the picked `.torrent` when possible.
 
@@ -42,7 +42,13 @@ Thank you! Torrent Free remains free to use, and donations are entirely optional
 
 ### Version 1.26.0
 
-Windows 1.26.0.0 and Android build 34 are in preparation. [Changes and release evidence](store/microsoft-store/release-notes-1.26.0.md)
+December 12, 2026. Transfers now keep files by default when removed. This release also improves queue recovery, file selection, accessibility, localization and Android background transfers. [Release evidence and package hashes](store/microsoft-store/release-notes-1.26.0.md)
+
+| Store | Package | Verified status |
+| --- | --- | --- |
+| Microsoft Store | 1.26.0.0 x64 and ARM64 | Submission 24 in certification. Automatic publication enabled. |
+| Google Play | 1.26.0, code 34 | Changes in review. Full rollout to all targeted countries on approval. |
+| Huawei AppGallery | 1.26.0, code 34, ARM64 | [Reviewing](store/huawei-store/release-notes-1.26.0.md). Immediate publication after approval in 198 selected countries and regions. |
 
 Open a .torrent file or paste a magnet link to preview the files. Cancel discards a new import. Select the files to download and confirm to start. Use the chart icon to show more details and the sliders to adjust limits. Completed items offer Show in folder on Windows and Copy to Downloads on Android. About includes an optional local diagnostic summary.
 
