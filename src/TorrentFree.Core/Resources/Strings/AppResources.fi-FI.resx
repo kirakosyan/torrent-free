@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Kirjoita magneettilinkki tähän...</value>
+    <value>Magnet-linkki</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Lataa</value>
@@ -171,7 +171,7 @@
     <value>Ei vielä latauksia</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Aloita lisäämällä magneettilinkki.</value>
+    <value>Liitä magnet-linkki tai avaa .torrent-tiedosto ja valitse ladattavat tiedostot.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Lataus</value>
@@ -266,7 +266,7 @@
     <value>Poista torrent</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Sovellus voi poistaa vain tiedostot, joiden luomisen se on kirjannut. Aiemmat tiedostot ja vanhempien versioiden lataukset on ehkä poistettava käsin.</value>
+    <value>Siirron poistaminen säilyttää tiedostot. Valitse vain pysyvästi poistettavat tiedostot. Vahvistamattomat tiedostot säilytetään.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Poista .torrent-tiedosto levyltä</value>
@@ -295,7 +295,7 @@
     <value>Yhdistä .torrent tiedostoa</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Haluatko avata .torrent tiedostoa sovelluksella Torrent Client oletuksena?</value>
+    <value>Haluatko avata .torrent tiedostoa sovelluksella Torrent Client App oletuksena?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Kyllä</value>
@@ -304,10 +304,10 @@
     <value>Ei</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Tietoja sovelluksesta Torrent Client</value>
+    <value>Tietoja sovelluksesta Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client on ilmainen käyttää.</value>
+    <value>Torrent Client App on ilmainen käyttää.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Versio</value>
@@ -325,7 +325,7 @@
     <value>Tue projektia</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Vapaaehtoinen tukesi Patreonissa auttaa rahoittamaan kehitystä, virheenkorjauksia ja parannuksia. Kiitos, että tuet Torrent Freetä!</value>
+    <value>Vapaaehtoinen tukesi Patreonissa auttaa rahoittamaan kehitystä, virheenkorjauksia ja parannuksia. Kiitos, että tuet Torrent Client Apptä!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Tue Patreonissa</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Toinen torrent käyttää tätä kohdetta. Valitse toinen latauskansio.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Torrent sisältää turvattoman tiedostopolun tai linkin.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Anna välityspalvelimen salasana uudelleen asetuksissa.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>tiedostoa</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Kopioi diagnostiikkayhteenveto</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Toiminnot koskevat vain näkyviä latauksia.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Tila</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Nimi</value>
+  </data>
 </root>

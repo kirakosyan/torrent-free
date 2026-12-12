@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Nhập link nam châm vào đây...</value>
+    <value>Liên kết magnet</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Tải xuống</value>
@@ -171,7 +171,7 @@
     <value>Chưa có lượt tải xuống nào</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Thêm liên kết nam châm để bắt đầu.</value>
+    <value>Dán liên kết magnet hoặc mở tệp .torrent để chọn nội dung tải xuống.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Tải xuống</value>
@@ -266,7 +266,7 @@
     <value>Xóa torrent</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Chỉ có thể xóa các tệp mà ứng dụng đã ghi nhận là do ứng dụng tạo. Bạn có thể cần xóa thủ công các tệp có sẵn và các tệp tải xuống từ phiên bản cũ.</value>
+    <value>Khi xóa tác vụ, các tệp vẫn được giữ lại. Chỉ chọn nội dung bạn muốn xóa vĩnh viễn. Tệp chưa xác minh sẽ được giữ lại.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Xóa tệp .torrent khỏi đĩa</value>
@@ -295,7 +295,7 @@
     <value>Liên kết các tệp .torrent</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Bạn có muốn mở tệp .torrent bằng Torrent Client theo mặc định không?</value>
+    <value>Bạn có muốn mở tệp .torrent bằng Torrent Client App theo mặc định không?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Có</value>
@@ -304,10 +304,10 @@
     <value>Không</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Giới thiệu về Torrent Client</value>
+    <value>Giới thiệu về Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client được sử dụng miễn phí.</value>
+    <value>Torrent Client App được sử dụng miễn phí.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Phiên bản</value>
@@ -325,7 +325,7 @@
     <value>Ủng hộ dự án</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Sự ủng hộ tự nguyện của bạn trên Patreon giúp tài trợ cho việc phát triển, sửa lỗi và cải tiến. Cảm ơn bạn đã ủng hộ Torrent Free!</value>
+    <value>Sự ủng hộ tự nguyện của bạn trên Patreon giúp tài trợ cho việc phát triển, sửa lỗi và cải tiến. Cảm ơn bạn đã ủng hộ Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Ủng hộ trên Patreon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Một torrent khác đang dùng vị trí này. Hãy chọn thư mục tải xuống khác.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Torrent này chứa đường dẫn tệp hoặc liên kết không an toàn.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Nhập lại mật khẩu proxy trong phần cài đặt.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>tệp</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Sao chép tóm tắt chẩn đoán</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Các thao tác chỉ áp dụng cho bản tải xuống đang hiển thị.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Tên</value>
+  </data>
 </root>

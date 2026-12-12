@@ -40,6 +40,23 @@ internal static class AppDiagnostics
         try { Log.Value.Breadcrumb(state); } catch { }
     }
 
+    // User-initiated support copy includes only stable event names and error codes.
+    // Never copy the local exception text, stack arguments or activation payload.
+    public static async Task<string> GetSupportSummaryAsync()
+    {
+        var header = $"{typeof(App).Assembly.GetName().Version} · {DeviceInfo.Platform} · {RuntimeInformation.ProcessArchitecture}";
+        var path = Path.Combine(GetDirectory(), "crash.log");
+        if (!File.Exists(path)) return header;
+        var entries = new Queue<string>();
+        await foreach (var line in File.ReadLinesAsync(path))
+        {
+            if (!DiagnosticLog.IsSupportLine(line)) continue;
+            if (entries.Count == 40) entries.Dequeue();
+            entries.Enqueue(line);
+        }
+        return header + Environment.NewLine + string.Join(Environment.NewLine, entries);
+    }
+
     public static void Record(string source, Exception? exception = null, string? details = null)
     {
         try { Log.Value.Write(source, exception, details); } catch { }

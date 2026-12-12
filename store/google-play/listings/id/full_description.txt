@@ -1,9 +1,10 @@
-Torrent Client adalah aplikasi BitTorrent dan pengunduh torrent gratis dan open source untuk Android. Ketuk tautan magnet di browser atau buka file .torrent, dan unduhan langsung dimulai. Tanpa iklan, tanpa akun, tanpa tawaran tambahan.
+Unduh torrent tanpa iklan atau akun.
 
 Unduh dan seeding
 • Buka tautan magnet dan file .torrent dari browser, pengelola file, dan aplikasi lain.
+• Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.
 • Lihat progres, kecepatan unduh dan unggah, seed, peer, dan sisa waktu.
-• Mulai, jeda, hentikan, dan hapus transfer satu per satu atau sekaligus.
+• Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus.
 • Unduhan tetap berjalan di latar belakang dengan notifikasi progres.
 • Transfer yang sedang berjalan otomatis dilanjutkan setelah aplikasi dimulai ulang.
 

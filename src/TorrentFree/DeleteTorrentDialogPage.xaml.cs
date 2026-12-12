@@ -4,12 +4,17 @@ namespace TorrentFree;
 
 public partial class DeleteTorrentDialogPage : ContentPage
 {
-    private readonly TaskCompletionSource<DeleteTorrentDialogResult?> _tcs = new();
+    private readonly TaskCompletionSource<DeleteTorrentDialogResult?> _tcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-    public DeleteTorrentDialogPage(string torrentName)
+    public DeleteTorrentDialogPage(TorrentItem torrent, (int Count, long Size) payload)
     {
         InitializeComponent();
-        ViewModel = new DeleteTorrentDialogViewModel(torrentName);
+        ViewModel = new DeleteTorrentDialogViewModel(torrent.Name)
+        {
+            SourcePath = torrent.TorrentFilePath,
+            HasPayload = payload.Count != 0,
+            PayloadSummary = $"{TorrentItem.FormatBytes(payload.Size)} · {Services.LocalizationResourceManager.Instance["FilesCountLabel"]} {payload.Count}\n{torrent.DownloadedFilePath}"
+        };
         BindingContext = ViewModel;
     }
 
@@ -17,8 +22,24 @@ public partial class DeleteTorrentDialogPage : ContentPage
 
     public DeleteTorrentDialogViewModel ViewModel { get; }
 
+    private void OnPayloadTapped(object sender, TappedEventArgs args)
+    {
+        if (ViewModel.HasPayload) ViewModel.DeleteDownloadedFiles = !ViewModel.DeleteDownloadedFiles;
+    }
+    private void OnSourceTapped(object sender, TappedEventArgs args) => ViewModel.DeleteTorrentFile = !ViewModel.DeleteTorrentFile;
+
+    partial void AttachEscape();
+    partial void DetachEscape();
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        AttachEscape();
+    }
+
     protected override void OnDisappearing()
     {
+        DetachEscape();
         base.OnDisappearing();
 
         // If the modal was dismissed via system gestures/back, complete the awaiting task.

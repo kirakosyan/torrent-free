@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:TorrentFree.ViewModels"
@@ -12,7 +12,7 @@
              x:DataType="viewmodels:MainViewModel"
              BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundColorLight}, Dark={StaticResource PageBackgroundColorDark}}"
              SafeAreaEdges="Container"
-             Title="{helpers:Translate DownloadsTitle}">
+             Shell.NavBarIsVisible="False" Title="{helpers:Translate DownloadsTitle}">
 
        <ContentPage.Resources>
               <ResourceDictionary>
@@ -34,16 +34,16 @@
 
                      <!-- Card Style -->
                      <Color x:Key="CardBackground">#FFFFFF</Color>
-                     <Color x:Key="CardBackgroundDark">#1F1F23</Color>
+                     <Color x:Key="CardBackgroundDark">#192536</Color>
                      <Color x:Key="CardBackgroundAlt">#E6ECFF</Color>
                      <Color x:Key="CardBackgroundAltDark">#2A2F3A</Color>
-                     <Color x:Key="PageBackgroundColorLight">#F3F4F6</Color>
+                     <Color x:Key="PageBackgroundColorLight">#F3F6FA</Color>
                      <Color x:Key="PageBackgroundColorDark">#111827</Color>
                      <Color x:Key="CardBorderColor">#E5E7EB</Color>
-                     <Color x:Key="TextSecondaryLight">#6B7280</Color>
+                     <Color x:Key="TextSecondaryLight">#475569</Color>
                      <Color x:Key="TextSecondaryDark">#CBD5E1</Color>
-                     <Color x:Key="TextSecondary">#6B7280</Color>
-                     <Color x:Key="AccentColor">#5B5BD6</Color>
+                     <Color x:Key="TextSecondary">#475569</Color>
+                     <Color x:Key="AccentColor">#175BBA</Color>
                      <Color x:Key="AccentColorLight">#8B8CF1</Color>
 
                      <!-- Button Styles -->
@@ -64,701 +64,380 @@
                             <Setter Property="MinimumWidthRequest"
                                     Value="70"/>
                      </Style>
-
-                     <!-- Icon Button Style - square buttons with larger icons -->
-                     <Style x:Key="IconButton"
-                            TargetType="Button">
-                            <Setter Property="FontSize"
-                                    Value="16"/>
-                            <Setter Property="Padding"
-                                    Value="0"/>
-                            <Setter Property="CornerRadius"
-                                    Value="10"/>
-                            <Setter Property="HeightRequest"
-                                    Value="36"/>
-                            <Setter Property="WidthRequest"
-                                    Value="36"/>
-                            <Setter Property="MinimumWidthRequest"
-                                    Value="36"/>
-                            <Setter Property="BackgroundColor"
-                                    Value="#F3F4F6"/>
-                            <Setter Property="TextColor"
-                                    Value="#374151"/>
-                            <Setter Property="BorderColor"
-                                    Value="#E5E7EB"/>
-                            <Setter Property="BorderWidth"
-                                    Value="1"/>
+                     <Style x:Key="Tool" TargetType="ImageButton">
+                            <Setter Property="HeightRequest" Value="44"/>
+                            <Setter Property="WidthRequest" Value="44"/>
+                            <Setter Property="Padding" Value="11"/>
+                            <Setter Property="CornerRadius" Value="9"/>
+                            <Setter Property="BackgroundColor" Value="#E9F0FA"/>
                      </Style>
-
-                     <Style x:Key="StartButton"
-                            TargetType="Button"
-                            BasedOn="{StaticResource IconButton}">
-                            <Setter Property="BackgroundColor"
-                                    Value="#ECFDF3"/>
-                            <Setter Property="TextColor"
-                                    Value="#16A34A"/>
-                     </Style>
-
-                     <Style x:Key="PauseButton"
-                            TargetType="Button"
-                            BasedOn="{StaticResource IconButton}">
-                            <Setter Property="BackgroundColor"
-                                    Value="#FFF7ED"/>
-                            <Setter Property="TextColor"
-                                    Value="#F97316"/>
-                     </Style>
-
-                     <Style x:Key="StopButton"
-                            TargetType="Button"
-                            BasedOn="{StaticResource IconButton}">
-                            <Setter Property="BackgroundColor"
-                                    Value="#FEF2F2"/>
-                            <Setter Property="TextColor"
-                                    Value="#DC2626"/>
-                     </Style>
-
-                     <Style x:Key="RemoveButton"
-                            TargetType="Button"
-                            BasedOn="{StaticResource IconButton}">
-                            <Setter Property="BackgroundColor"
-                                    Value="#FEF2F2"/>
-                            <Setter Property="TextColor"
-                                    Value="#DC2626"/>
-                     </Style>
-
-                     <Style x:Key="FolderButton"
-                            TargetType="Button"
-                            BasedOn="{StaticResource IconButton}">
-                            <Setter Property="BackgroundColor"
-                                    Value="#EFF6FF"/>
-                            <Setter Property="TextColor"
-                                    Value="#2563EB"/>
-                     </Style>
-
-                     <Style x:Key="LimitsButton"
-                            TargetType="ImageButton">
-                            <Setter Property="HeightRequest"
-                                    Value="44"/>
-                            <Setter Property="WidthRequest"
-                                    Value="36"/>
-                            <Setter Property="Padding"
-                                    Value="7"/>
-                            <Setter Property="CornerRadius"
-                                    Value="10"/>
-                            <Setter Property="BackgroundColor"
-                                    Value="#EEF2FF"/>
-                            <Setter Property="BorderColor"
-                                    Value="#E5E7EB"/>
-                            <Setter Property="BorderWidth"
-                                    Value="1"/>
-                     </Style>
-
-                     <Style x:Key="HeaderIconButton"
-                            TargetType="Button">
-                            <Setter Property="HeightRequest"
-                                    Value="42"/>
-                            <Setter Property="WidthRequest"
-                                    Value="42"/>
-                            <Setter Property="MinimumWidthRequest"
-                                    Value="42"/>
-                            <Setter Property="Padding"
-                                    Value="0"/>
-                            <Setter Property="CornerRadius"
-                                    Value="14"/>
-                            <Setter Property="FontSize"
-                                    Value="20"/>
-                            <Setter Property="FontAttributes"
-                                    Value="None"/>
-                            <Setter Property="BackgroundColor"
-                                    Value="{AppThemeBinding Light=#FFFFFF, Dark=#17202D}"/>
-                            <Setter Property="TextColor"
-                                    Value="{AppThemeBinding Light=#55627A, Dark=#E2E8F0}"/>
-                            <Setter Property="BorderColor"
-                                    Value="{AppThemeBinding Light=#D6DEEA, Dark=#334155}"/>
-                            <Setter Property="BorderWidth"
-                                    Value="1"/>
+                     <Style x:Key="Sort" TargetType="Button">
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light=#234B77, Dark=#BFDBFE}"/>
+                            <Setter Property="BackgroundColor" Value="Transparent"/>
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="Padding" Value="8,4"/>
+                            <Setter Property="MinimumHeightRequest" Value="36"/>
                      </Style>
               </ResourceDictionary>
        </ContentPage.Resources>
 
-       <Grid x:Name="DashboardGrid"
-             RowDefinitions="Auto,Auto,Auto,*"
-             Padding="16,12"
-             SizeChanged="OnDashboardLayoutChanged">
-
-              <!-- Header Section -->
-              <Grid x:Name="DashboardHeader"
-                    Grid.Row="0"
-                    IsVisible="{Binding CanShowSelectedTorrentDetails, Converter={StaticResource InverseBoolConverter}}"
-                    SizeChanged="OnDashboardLayoutChanged"
-                    ColumnDefinitions="*,Auto,Auto"
-                    RowDefinitions="Auto"
-                    ColumnSpacing="12">
-                     <HorizontalStackLayout Grid.Row="0"
-                                            Grid.Column="0"
-                                            Spacing="10"
-                                            VerticalOptions="Center">
-                            <Image Source="app_logo.svg"
-                                   WidthRequest="28"
-                                   HeightRequest="28"/>
-                            <VerticalStackLayout Spacing="2">
-                                   <Label Text="{helpers:Translate AppTitle}"
-                                          FontSize="24"
-                                          FontAttributes="Bold"
-                                          TextColor="{StaticResource AccentColor}"
-                                          HorizontalOptions="Start"/>
-                                   <Label Text="{helpers:Translate AppSubtitle}"
-                                          FontSize="12"
-                                          TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
-                                          HorizontalOptions="Start"/>
-                            </VerticalStackLayout>
-                     </HorizontalStackLayout>
-                      <Button Grid.Row="0"
-                              Grid.Column="1"
-                              Text="ⓘ"
-                              SemanticProperties.Description="{helpers:Translate AboutTitle}"
-                              Style="{StaticResource HeaderIconButton}"
-                              Clicked="OnAboutClicked"/>
-                      <Button Grid.Row="0"
-                              Grid.Column="2"
-                              Text="⚙️"
-                              SemanticProperties.Description="{helpers:Translate SettingsTitle}"
-                              Style="{StaticResource HeaderIconButton}"
-                              Command="{Binding OpenSettingsCommand}"/>
-              </Grid>
-
-              <!-- Store prompts: wrapping actions keep the banner usable on narrow screens. -->
-              <VerticalStackLayout x:Name="StorePrompts"
-                                   Grid.Row="1"
-                                   IsVisible="{Binding Prompts.HasBanner}"
-                                   SizeChanged="OnDashboardLayoutChanged"
-                                   Margin="0,12,0,0" Spacing="6">
-                     <Border IsVisible="{Binding Prompts.IsUpdateBannerVisible}"
-                             Padding="12" Stroke="{StaticResource AccentColor}"
-                             Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
-                            <Border.StrokeShape><RoundRectangle CornerRadius="12"/></Border.StrokeShape>
-                            <VerticalStackLayout Spacing="8">
-                                   <Label Text="{helpers:Translate StoreUpdateAvailable}" FontAttributes="Bold" LineBreakMode="WordWrap"/>
-                                   <FlexLayout Direction="Row" Wrap="Wrap" IsEnabled="{Binding Prompts.CanAct}">
-                                          <Button Text="{helpers:Translate StoreUpdateAction}" Command="{Binding Prompts.OpenUpdateCommand}" Margin="0,0,8,4"/>
-                                          <Button Text="{helpers:Translate StoreDismissAction}" Command="{Binding Prompts.DismissUpdateCommand}" Margin="0,0,0,4"/>
-                                   </FlexLayout>
-                            </VerticalStackLayout>
-                     </Border>
-                     <Border IsVisible="{Binding Prompts.IsReviewBannerVisible}"
-                             Padding="12" Stroke="{StaticResource AccentColor}"
-                             Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
-                            <Border.StrokeShape><RoundRectangle CornerRadius="12"/></Border.StrokeShape>
-                            <VerticalStackLayout Spacing="8">
-                                   <Label Text="{helpers:Translate StoreReviewMessage}" FontAttributes="Bold" LineBreakMode="WordWrap"/>
-                                   <FlexLayout Direction="Row" Wrap="Wrap" IsEnabled="{Binding Prompts.CanAct}">
-                                          <Button Text="{helpers:Translate StoreRateAction}" Command="{Binding Prompts.RateAppCommand}" Margin="0,0,8,4"/>
-                                          <Button Text="{helpers:Translate StoreLaterAction}" Command="{Binding Prompts.ReviewLaterCommand}" Margin="0,0,8,4"/>
-                                          <Button Text="{helpers:Translate StoreNeverAction}" Command="{Binding Prompts.DisableReviewsCommand}" Margin="0,0,0,4"/>
-                                   </FlexLayout>
-                            </VerticalStackLayout>
-                     </Border>
-                     <ActivityIndicator IsVisible="{Binding Prompts.IsActionInProgress}" IsRunning="{Binding Prompts.IsActionInProgress}" HeightRequest="20"/>
-                     <Label Text="{helpers:Translate StoreActionError}" IsVisible="{Binding Prompts.HasActionError}"
-                            TextColor="{AppThemeBinding Light=#B91C1C, Dark=#FCA5A5}" LineBreakMode="WordWrap"/>
-              </VerticalStackLayout>
-
-              <!-- Input Section -->
-              <VerticalStackLayout x:Name="MagnetInput"
-                                   Grid.Row="2"
-                                   IsVisible="{Binding CanShowSelectedTorrentDetails, Converter={StaticResource InverseBoolConverter}}"
-                                   SizeChanged="OnDashboardLayoutChanged"
-                                   Spacing="8"
-                                   Margin="0,16,0,16">
-                     <Border Padding="12"
-                             Stroke="{StaticResource CardBorderColor}"
-                             Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
-                            <Border.StrokeShape>
-                                   <RoundRectangle CornerRadius="12"/>
-                            </Border.StrokeShape>
-                            <Grid ColumnDefinitions="*,Auto,Auto"
-                                  RowDefinitions="Auto,Auto"
-                                  ColumnSpacing="8">
-                                    <Entry Grid.Column="0"
-                                           Placeholder="{helpers:Translate AddTorrentPlaceholder}"
-                                           SemanticProperties.Description="{helpers:Translate AddTorrentPlaceholder}"
-                                          SemanticProperties.Hint="{helpers:Translate MagnetInputHint}"
-                                           Text="{Binding MagnetLinkInput}"
-                                          ReturnCommand="{Binding AddTorrentCommand}"
-                                          FontSize="14"
-                                          ClearButtonVisibility="WhileEditing"
-                                          Keyboard="Url"
-                                          MaxLength="4000"/>
-
-                                    <Button Grid.Column="1"
-                                            Text="{helpers:Translate PasteButton}"
-                                           SemanticProperties.Description="{helpers:Translate PasteButton}"
-                                            Command="{Binding PasteMagnetLinkCommand}"
-                                           BackgroundColor="#EEF2FF"
-                                           TextColor="#4F46E5"
-                                           FontSize="14"
-                                           FontAttributes="Bold"
-                                           CornerRadius="8"
-                                           Padding="12,8"
-                                           HeightRequest="44"/>
-
-                                    <Button Grid.Column="2"
-                                            Text="{helpers:Translate BrowseButton}"
-                                           SemanticProperties.Description="{helpers:Translate SelectTorrentFile}"
-                                            Command="{Binding BrowseTorrentFileCommand}"
-                                           BackgroundColor="{StaticResource AccentColor}"
-                                           TextColor="White"
-                                           FontSize="14"
-                                           FontAttributes="Bold"
-                                           CornerRadius="8"
-                                           Padding="16,8"
-                                           HeightRequest="44"/>
-                                    <Button Grid.Row="1" Grid.ColumnSpan="3"
-                                            Text="{helpers:Translate AddButton}"
-                                            Command="{Binding AddTorrentCommand}"
-                                            IsVisible="{Binding RequiresMagnetConfirmation}"
-                                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
-                                            Margin="0,8,0,0"
-                                            HorizontalOptions="End"/>
-                            </Grid>
-                     </Border>
-
-                     <Label Text="{Binding InitializationErrorMessage}"
-                            TextColor="{StaticResource StatusFailed}" IsVisible="{Binding HasInitializationError}"
-                            FontSize="12"/>
-                     <Label Text="{Binding ErrorMessage}"
-                            TextColor="{StaticResource StatusFailed}"
-                            IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"
-                            FontSize="12"
-                            HorizontalOptions="Center"/>
-                     <Button Text="{helpers:Translate RetryFiles}"
-                             IsVisible="{Binding HasInitializationError}"
-                             Command="{Binding InitializeCommand}"/>
-
-              </VerticalStackLayout>
-
-              <!-- Downloads Section -->
-              <Grid Grid.Row="3"
-                    RowDefinitions="Auto,*"
+    <Grid x:Name="DashboardGrid" RowDefinitions="Auto,Auto,*" Padding="12,6" RowSpacing="6"
+          SizeChanged="OnDashboardLayoutChanged">
+        <Grid x:Name="DashboardHeader" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6"
+              IsVisible="{Binding CanShowSelectedTorrentDetails, Converter={StaticResource InverseBoolConverter}}">
+            <Label Text="{helpers:Translate DownloadsTitle}" SemanticProperties.HeadingLevel="Level1"
+                   FontAttributes="Bold" FontSize="21" VerticalOptions="Center" LineBreakMode="TailTruncation"/>
+            <Button Grid.Column="1" Text="{Binding DownloadControlsButtonText}" FontSize="13"
+                    Padding="10,4" CornerRadius="9" BackgroundColor="#E9F0FA" TextColor="#144C89"
+                    SemanticProperties.Hint="{Binding DownloadControlsAccessibilityHint}" Command="{Binding ToggleDownloadControlsCommand}"/>
+            <ImageButton Grid.Column="2" Source="header_info_icon.png" Style="{StaticResource Tool}" Clicked="OnAboutClicked"
+                         SemanticProperties.Description="{helpers:Translate AboutTitle}" ToolTipProperties.Text="{helpers:Translate AboutTitle}"/>
+            <ImageButton Grid.Column="3" Source="header_settings_icon.png" Style="{StaticResource Tool}" Command="{Binding OpenSettingsCommand}"
+                         SemanticProperties.Description="{helpers:Translate SettingsTitle}" ToolTipProperties.Text="{helpers:Translate SettingsTitle}"/>
+        </Grid>
+        <ScrollView Grid.Row="1" x:Name="ToolsScroll" VerticalOptions="Start"
                     IsVisible="{Binding CanShowSelectedTorrentDetails, Converter={StaticResource InverseBoolConverter}}">
-                     <VerticalStackLayout Grid.Row="0" Spacing="8" Margin="0,0,0,12">
-                            <Grid x:Name="DownloadsHeading"
-                                  ColumnDefinitions="*,Auto"
-                                  ColumnSpacing="8"
-                                  SizeChanged="OnDashboardLayoutChanged">
-                                   <Label Text="{helpers:Translate DownloadsTitle}"
-                                          FontSize="18"
-                                          FontAttributes="Bold"
-                                          VerticalOptions="Center"/>
-                                   <Button Grid.Column="1"
-                                           Text="{Binding DownloadControlsButtonText}"
-                                           Command="{Binding ToggleDownloadControlsCommand}"
-                                           Style="{StaticResource ActionButton}"
-                                           SemanticProperties.Description="{Binding DownloadControlsButtonText}"
-                                           SemanticProperties.Hint="{Binding DownloadControlsAccessibilityHint}"
-                                           BackgroundColor="#EEF2FF"
-                                           TextColor="#4F46E5"
-                                           HeightRequest="44"/>
-                            </Grid>
-                            <Grid x:Name="DownloadSearchControls" RowDefinitions="Auto,Auto" RowSpacing="4"
-                                  IsVisible="{Binding ShowDownloadSearch}"
-                                  IsEnabled="{Binding ShowDownloadSearch}"
-                                  SizeChanged="OnDashboardLayoutChanged">
-                                   <SearchBar Text="{Binding DownloadSearchText}"
-                                              Placeholder="{helpers:Translate SearchDownloads}"
-                                              SemanticProperties.Description="{helpers:Translate SearchDownloads}"/>
-                                   <Picker Grid.Row="1" Title="{helpers:Translate FilterDownloads}"
-                                           ItemsSource="{Binding DownloadFilters}"
-                                           ItemDisplayBinding="{Binding Label, x:DataType=models:DownloadFilterOption}"
-                                           SelectedItem="{Binding SelectedDownloadFilter}"
-                                           SemanticProperties.Description="{helpers:Translate FilterDownloads}"/>
-                            </Grid>
-                            <ScrollView x:Name="DownloadControlsScroll"
-                                        IsVisible="{Binding ShowDownloadControls}"
-                                        MaximumHeightRequest="280"
-                                        VerticalScrollBarVisibility="Default">
-                                   <VerticalStackLayout Spacing="8">
-                                          <Border Padding="12"
-                                                  Stroke="{StaticResource CardBorderColor}"
-                                                  Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
-                                                 <Border.StrokeShape>
-                                                        <RoundRectangle CornerRadius="12"/>
-                                                 </Border.StrokeShape>
-                                                 <VerticalStackLayout Spacing="8">
-                                                        <Label Text="{helpers:Translate Bandwidth}"
-                                                               FontSize="13"
-                                                               FontAttributes="Bold"/>
-                                                        <Grid ColumnDefinitions="*,*"
-                                                              ColumnSpacing="12">
-                                                               <VerticalStackLayout Grid.Column="0"
-                                                                                    Spacing="4">
-                                                                      <Label Text="{helpers:Translate DownloadKBs}"
-                                                                             FontSize="10"
-                                                                             TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
-                                                                      <controls:LineChartView Values="{Binding GlobalDownloadHistory}"
-                                                                                              LineColor="#42A5F5"
-                                                                                              FillColor="#2642A5F5"
-                                                                                              HeightRequest="48"/>
-                                                               </VerticalStackLayout>
-                                                               <VerticalStackLayout Grid.Column="1"
-                                                                                    Spacing="4">
-                                                                      <Label Text="{helpers:Translate UploadKBs}"
-                                                                             FontSize="10"
-                                                                             TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
-                                                                      <controls:LineChartView Values="{Binding GlobalUploadHistory}"
-                                                                                              LineColor="#26A69A"
-                                                                                              FillColor="#2626A69A"
-                                                                                              HeightRequest="48"/>
-                                                               </VerticalStackLayout>
-                                                        </Grid>
-                                                 </VerticalStackLayout>
-                                          </Border>
-                                          <VerticalStackLayout Spacing="8">
-                                                 <HorizontalStackLayout Spacing="8">
-                                                        <Button Text="{helpers:Translate StartAllButton}"
-                                                                SemanticProperties.Description="{helpers:Translate StartAllButton}"
-                                                                Style="{StaticResource ActionButton}"
-                                                                BackgroundColor="#ECFDF3"
-                                                                TextColor="#16A34A"
-                                                                Command="{Binding StartAllTorrentsCommand}"
-                                                                IsEnabled="{Binding CanStartAllTorrents}"/>
-                                                        <Button Text="{helpers:Translate StopAllButton}"
-                                                                SemanticProperties.Description="{helpers:Translate StopAllButton}"
-                                                                Style="{StaticResource ActionButton}"
-                                                                BackgroundColor="#FEF2F2"
-                                                                TextColor="#DC2626"
-                                                                Command="{Binding StopAllTorrentsCommand}"
-                                                                IsEnabled="{Binding CanStopAllTorrents}"/>
-                                                 </HorizontalStackLayout>
-                                                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
-                                                        <CheckBox IsChecked="{Binding SortByStatus}"
-                                                                  SemanticProperties.Description="{helpers:Translate DownloadingOnTop}"
-                                                                  SemanticProperties.Hint="{helpers:Translate DownloadingOnTopHint}"/>
-                                                        <Label Grid.Column="1"
-                                                               Text="{helpers:Translate DownloadingOnTop}"
-                                                               FontSize="12"
-                                                               LineBreakMode="WordWrap"
-                                                               TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
-                                                               VerticalOptions="Center"/>
-                                                 </Grid>
-                                          </VerticalStackLayout>
-                                   </VerticalStackLayout>
-                            </ScrollView>
-                     </VerticalStackLayout>
+            <VerticalStackLayout Spacing="6">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                    <Entry PlaceholderColor="{AppThemeBinding Light=#536478, Dark=#BFCCE0}" Placeholder="{helpers:Translate AddTorrentPlaceholder}" Text="{Binding MagnetLinkInput}"
+                           SemanticProperties.Description="{helpers:Translate AddTorrentPlaceholder}"
+                           SemanticProperties.Hint="{helpers:Translate MagnetInputHint}" ClearButtonVisibility="WhileEditing"
+                           Keyboard="Url" MaxLength="4000" FontSize="14" ReturnCommand="{Binding SubmitMagnetCommand}"/>
+                    <ImageButton Grid.Column="1" Source="transfer_paste.png" Style="{StaticResource Tool}"
+                                 SemanticProperties.Description="{helpers:Translate PasteButton}" ToolTipProperties.Text="{helpers:Translate PasteButton}"
+                                 Command="{Binding PasteMagnetLinkCommand}"/>
+                    <Button Grid.Column="2" Text="+ .torrent" CornerRadius="9" BackgroundColor="#175BBA" TextColor="White" FontSize="14"
+                            SemanticProperties.Description="{helpers:Translate SelectTorrentFile}" ToolTipProperties.Text="{helpers:Translate SelectTorrentFile}"
+                            Command="{Binding BrowseTorrentFileCommand}"/>
+                </Grid>
+                <Button Text="{helpers:Translate AddButton}" Command="{Binding SubmitMagnetCommand}" BackgroundColor="#175BBA" TextColor="White"
+                        IsVisible="{Binding RequiresMagnetConfirmation}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+                <Label Text="{Binding InitializationErrorMessage}"
+                       TextColor="{AppThemeBinding Light=#A6192E, Dark=#FDA4AF}" IsVisible="{Binding HasInitializationError}"
+                       FontSize="12"/>
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="{AppThemeBinding Light=#A6192E, Dark=#FDA4AF}"
+                       IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"
+                       FontSize="12"
+                       HorizontalOptions="Center"/>
+                <Button Text="{helpers:Translate RetryFiles}"
+                        IsVisible="{Binding HasInitializationError}"
+                        Command="{Binding InitializeCommand}"/>
 
-                     <!-- Empty State -->
-                     <VerticalStackLayout Grid.Row="1"
-                                          IsVisible="{Binding ShowEmptyDownloads}"
-                                          VerticalOptions="Center"
-                                          HorizontalOptions="Center"
-                                          Spacing="16">
-                            <Label Text="{helpers:Translate NoDownloadsYet}"
-                                   FontSize="18"
-                                   FontAttributes="Bold"
-                                   HorizontalOptions="Center"/>
-                            <Label Text="{helpers:Translate AddMagnetHint}"
-                                   FontSize="14"
-                                   TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
-                                   HorizontalOptions="Center"/>
-                     </VerticalStackLayout>
+                <Grid x:Name="DownloadSearchControls" ColumnDefinitions="*,0.8*" ColumnSpacing="8" IsVisible="{Binding ShowDownloadSearch}">
+                    <SearchBar Text="{Binding DownloadSearchText}" Placeholder="{helpers:Translate SearchDownloads}"
+                               SemanticProperties.Description="{helpers:Translate SearchDownloads}"/>
+                    <Picker Grid.Column="1" SemanticProperties.Description="{helpers:Translate FilterDownloads}"
+                            ItemsSource="{Binding DownloadFilters}" ItemDisplayBinding="{Binding Label, x:DataType=models:DownloadFilterOption}"
+                            SelectedItem="{Binding SelectedDownloadFilter}"/>
+                </Grid>
+                <VerticalStackLayout Spacing="6" IsVisible="{Binding ShowDownloadControls}">
+                    <Label Text="{helpers:Translate VisibleScope}" Style="{StaticResource DownloadStatCaption}"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Text="{Binding StartVisibleLabel}" BackgroundColor="#D7F5EB" TextColor="#075B45"
+                                Command="{Binding StartAllTorrentsCommand}" LineBreakMode="WordWrap"/>
+                        <Button Grid.Column="1" Text="{Binding StopVisibleLabel}" BackgroundColor="#FFE7EA" TextColor="#941F38"
+                                Command="{Binding StopAllTorrentsCommand}" LineBreakMode="WordWrap"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                           <CheckBox IsChecked="{Binding SortByStatus}"
+                                     SemanticProperties.Description="{helpers:Translate DownloadingOnTop}"
+                                     SemanticProperties.Hint="{helpers:Translate DownloadingOnTopHint}"/>
+                           <Label Grid.Column="1"
+                                  Text="{helpers:Translate DownloadingOnTop}"
+                                  FontSize="12"
+                                  LineBreakMode="WordWrap"
+                                  TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
+                                  VerticalOptions="Center"/>
+                    </Grid>
+                    <Border Padding="12"
+                            Stroke="{StaticResource CardBorderColor}"
+                            Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
+                           <Border.StrokeShape>
+                                  <RoundRectangle CornerRadius="12"/>
+                           </Border.StrokeShape>
+                           <VerticalStackLayout Spacing="8">
+                                  <Label Text="{helpers:Translate Bandwidth}"
+                                         FontSize="13"
+                                         FontAttributes="Bold"/>
+                                  <Grid ColumnDefinitions="*,*"
+                                        ColumnSpacing="12">
+                                         <VerticalStackLayout Grid.Column="0"
+                                                              Spacing="4">
+                                                <Label Text="{helpers:Translate DownloadKBs}"
+                                                       FontSize="10"
+                                                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
+                                                <controls:LineChartView Values="{Binding GlobalDownloadHistory}"
+                                                                        LineColor="#42A5F5"
+                                                                        FillColor="#2642A5F5"
+                                                                        HeightRequest="48"/>
+                                         </VerticalStackLayout>
+                                         <VerticalStackLayout Grid.Column="1"
+                                                              Spacing="4">
+                                                <Label Text="{helpers:Translate UploadKBs}"
+                                                       FontSize="10"
+                                                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
+                                                <controls:LineChartView Values="{Binding GlobalUploadHistory}"
+                                                                        LineColor="#26A69A"
+                                                                        FillColor="#2626A69A"
+                                                                        HeightRequest="48"/>
+                                         </VerticalStackLayout>
+                                  </Grid>
+                           </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+                <!-- Store prompts: wrapping actions keep the banner usable on narrow screens. -->
+                <VerticalStackLayout x:Name="StorePrompts"
 
-                     <VerticalStackLayout Grid.Row="1" IsVisible="{Binding NoMatchingDownloads}"
-                                          VerticalOptions="Center" Spacing="12" Padding="16">
-                            <Label Text="{helpers:Translate NoMatchingDownloads}" HorizontalTextAlignment="Center"/>
-                            <Button Text="{helpers:Translate ClearDownloadFilters}"
-                                    Command="{Binding ClearDownloadFiltersCommand}"/>
-                     </VerticalStackLayout>
+                                     IsVisible="{Binding Prompts.HasBanner}"
 
-                     <!-- Downloads List -->
-                      <CollectionView x:Name="DownloadsList"
-                                      Grid.Row="1"
-                                      ItemsSource="{Binding DisplayTorrents}"
-                                      SemanticProperties.Description="{helpers:Translate DownloadsTitle}"
-                                      SelectionMode="Single"
-                                     SelectedItem="{Binding SelectedTorrent}"
-                                     IsVisible="{Binding ShowDownloadList}">
-                            <CollectionView.ItemTemplate>
-                                   <DataTemplate x:DataType="models:TorrentItem">
-                                          <Border Margin="0,0,0,12"
-                                                  Padding="12"
-                                                  Stroke="{StaticResource CardBorderColor}"
-                                                  Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
-                                                 <Border.StrokeShape>
-                                                        <RoundRectangle CornerRadius="12"/>
-                                                 </Border.StrokeShape>
-                                                 <VisualStateManager.VisualStateGroups>
-                                                        <VisualStateGroup Name="CommonStates">
-                                                               <VisualState Name="Normal"/>
-                                                               <VisualState Name="Selected">
-                                                                      <VisualState.Setters>
-                                                                             <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource AccentColor}, Dark={StaticResource AccentColorLight}}"/>
-                                                                             <Setter Property="StrokeThickness" Value="2"/>
-                                                                      </VisualState.Setters>
-                                                               </VisualState>
-                                                        </VisualStateGroup>
-                                                 </VisualStateManager.VisualStateGroups>
-                                                 <Border.Triggers>
-                                                        <DataTrigger TargetType="Border"
-                                                                     Binding="{Binding DisplayIndex, Converter={StaticResource OddIndexConverter}}"
-                                                                     Value="True">
-                                                               <Setter Property="Background"
-                                                                       Value="{AppThemeBinding Light={StaticResource CardBackgroundAlt}, Dark={StaticResource CardBackgroundAltDark}}"/>
-                                                        </DataTrigger>
-                                                 </Border.Triggers>
-                                                 <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
-                                                       RowSpacing="8">
+                                     Margin="0,4" Spacing="6">
+                       <Border IsVisible="{Binding Prompts.IsUpdateBannerVisible}"
+                               Padding="12" Stroke="{StaticResource AccentColor}"
+                               Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
+                              <Border.StrokeShape><RoundRectangle CornerRadius="12"/></Border.StrokeShape>
+                              <VerticalStackLayout Spacing="8">
+                                     <Label Text="{helpers:Translate StoreUpdateAvailable}" FontAttributes="Bold" LineBreakMode="WordWrap"/>
+                                     <FlexLayout Direction="Row" Wrap="Wrap" IsEnabled="{Binding Prompts.CanAct}">
+                                            <Button Text="{helpers:Translate StoreUpdateAction}" Command="{Binding Prompts.OpenUpdateCommand}" Margin="0,0,8,4"/>
+                                            <Button Text="{helpers:Translate StoreDismissAction}" Command="{Binding Prompts.DismissUpdateCommand}" Margin="0,0,0,4"/>
+                                     </FlexLayout>
+                              </VerticalStackLayout>
+                       </Border>
+                       <Border IsVisible="{Binding Prompts.IsReviewBannerVisible}"
+                               Padding="12" Stroke="{StaticResource AccentColor}"
+                               Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
+                              <Border.StrokeShape><RoundRectangle CornerRadius="12"/></Border.StrokeShape>
+                              <VerticalStackLayout Spacing="8">
+                                     <Label Text="{helpers:Translate StoreReviewMessage}" FontAttributes="Bold" LineBreakMode="WordWrap"/>
+                                     <FlexLayout Direction="Row" Wrap="Wrap" IsEnabled="{Binding Prompts.CanAct}">
+                                            <Button Text="{helpers:Translate StoreRateAction}" Command="{Binding Prompts.RateAppCommand}" Margin="0,0,8,4"/>
+                                            <Button Text="{helpers:Translate StoreLaterAction}" Command="{Binding Prompts.ReviewLaterCommand}" Margin="0,0,8,4"/>
+                                            <Button Text="{helpers:Translate StoreNeverAction}" Command="{Binding Prompts.DisableReviewsCommand}" Margin="0,0,0,4"/>
+                                     </FlexLayout>
+                              </VerticalStackLayout>
+                       </Border>
+                       <ActivityIndicator IsVisible="{Binding Prompts.IsActionInProgress}" IsRunning="{Binding Prompts.IsActionInProgress}" HeightRequest="20"/>
+                       <Label Text="{helpers:Translate StoreActionError}" IsVisible="{Binding Prompts.HasActionError}"
+                              TextColor="{AppThemeBinding Light=#B91C1C, Dark=#FCA5A5}" LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid Grid.Row="2" RowDefinitions="Auto,*"
+              IsVisible="{Binding CanShowSelectedTorrentDetails, Converter={StaticResource InverseBoolConverter}}">
+            <HorizontalStackLayout x:Name="OrderTools" IsVisible="{Binding ShowDownloadList}" Spacing="4">
+                <Button Text="{Binding NameHeader}" Style="{StaticResource Sort}" Command="{Binding OrderByColumnCommand}" CommandParameter="Name"/>
+                <Button Text="{Binding SizeHeader}" Style="{StaticResource Sort}" Command="{Binding OrderByColumnCommand}" CommandParameter="Size"/>
+                <Button Text="{Binding StatusHeader}" Style="{StaticResource Sort}" Command="{Binding OrderByColumnCommand}" CommandParameter="Status"/>
+            </HorizontalStackLayout>
+            <ScrollView Grid.Row="1" IsVisible="{Binding ShowEmptyDownloads}" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="12" Padding="14" HorizontalOptions="Center" MaximumWidthRequest="560">
+                    <Label Text="{helpers:Translate NoDownloadsYet}" FontSize="20" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                    <Label Text="{helpers:Translate AddMagnetHint}" HorizontalTextAlignment="Center" FontSize="15"/>
+                    <Button Text="{helpers:Translate SelectTorrentFile}" Command="{Binding BrowseTorrentFileCommand}"
+                            BackgroundColor="#175BBA" TextColor="White" LineBreakMode="WordWrap"/>
+                    <Button Text="{helpers:Translate PasteButton}" Command="{Binding PasteMagnetLinkCommand}"
+                            BackgroundColor="#E1EBF9" TextColor="#154C89" LineBreakMode="WordWrap"/>
+                    <Button Text="{helpers:Translate DownloadLocation}" Command="{Binding OpenSettingsCommand}"
+                            Style="{StaticResource Sort}"/>
+                </VerticalStackLayout>
+            </ScrollView>
+            <VerticalStackLayout Grid.Row="1" IsVisible="{Binding NoMatchingDownloads}"
+                                 VerticalOptions="Center" Spacing="12" Padding="16">
+                   <Label Text="{helpers:Translate NoMatchingDownloads}" HorizontalTextAlignment="Center"/>
+                   <Button Text="{helpers:Translate ClearDownloadFilters}"
+                           Command="{Binding ClearDownloadFiltersCommand}"/>
+            </VerticalStackLayout>
 
-                                                        <!-- Row 0: Name and Status -->
-                                                        <Grid Grid.Row="0"
-                                                              ColumnDefinitions="*,Auto"
-                                                              ColumnSpacing="8">
-                                                               <VerticalStackLayout Grid.Column="0"
-                                                                                    Spacing="2">
-                                                                      <Label Text="{Binding Name}"
-                                                                             FontSize="15"
-                                                                             FontAttributes="Bold"
-                                                                             LineBreakMode="TailTruncation"
-                                                                             MaxLines="2"/>
-                                                                      <Label Text="{Binding StatusHint}"
-                                                                             FontSize="12"
-                                                                             TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
-                                                                             IsVisible="{Binding StatusHint, Converter={StaticResource StringNotEmptyConverter}}"
-                                                                             LineBreakMode="WordWrap"/>
-                                                                      <Button Text="{helpers:Translate DownloadErrorDetails}"
-                                                                              Command="{Binding ShowErrorDetailsCommand}" CommandParameter="{Binding .}"
-                                                                              IsVisible="{Binding HasErrorDetails}"
-                                                                              BackgroundColor="{AppThemeBinding Light=#F1F5F9, Dark=#263244}"
-                                                                              TextColor="{AppThemeBinding Light=#334155, Dark=#E2E8F0}"
-                                                                              FontSize="12" Padding="10,4"
-                                                                              HorizontalOptions="Start" MinimumHeightRequest="44"/>
-                                                                      <Button Text="{helpers:Translate OpenInLibroNest}"
-                                                                              ImageSource="{AppThemeBinding Light=libronest_headphones.png, Dark=libronest_headphones_dark.png}"
-                                                                              ContentLayout="Left,8"
-                                                                              HorizontalOptions="Start"
-                                                                              Margin="0,6,0,0"
-                                                                              Padding="12,8"
-                                                                              CornerRadius="16"
-                                                                              FontSize="12"
-                                                                              SemanticProperties.Description="{helpers:Translate OpenInLibroNest}"
-                                                                              IsVisible="{Binding CanOpenInLibroNest}"
-                                                                              Command="{Binding OpenInLibroNestCommand}"
-                                                                              CommandParameter="{Binding .}"/>
-                                                               </VerticalStackLayout>
-                                                               <HorizontalStackLayout Grid.Column="1"
-                                                                                      Spacing="8"
-                                                                                      HorizontalOptions="End"
-                                                                                      VerticalOptions="Start">
-                                                               <Button
-                                                                       Text="📂"
-                                                                       SemanticProperties.Description="{helpers:Translate ShowInFolder}"
-                                                                       Style="{StaticResource FolderButton}"
-                                                                       Command="{Binding ShowInFolderCommand}"
-                                                                       CommandParameter="{Binding .}"
-                                                                       IsEnabled="{Binding CanOpenDownloadedFile}"
-                                                                       Opacity="0.5">
-                                                                      <Button.Triggers>
-                                                                             <DataTrigger TargetType="Button"
-                                                                                          Binding="{Binding CanOpenDownloadedFile}"
-                                                                                          Value="True">
-                                                                                    <Setter Property="Opacity"
-                                                                                            Value="1"/>
-                                                                             </DataTrigger>
-                                                                      </Button.Triggers>
-                                                               </Button>
-                                                               <Border
-                                                                       Padding="8,4"
-                                                                       VerticalOptions="Center"
-                                                                       Stroke="Transparent"
-                                                                       Background="{Binding Status, Converter={StaticResource StatusColorConverter}}">
-                                                                      <Border.StrokeShape>
-                                                                             <RoundRectangle CornerRadius="12"/>
-                                                                      </Border.StrokeShape>
-                                                                      <Label Text="{Binding StatusText}"
-                                                                             FontSize="11"
-                                                                             TextColor="#17212B"
-                                                                             FontAttributes="Bold"/>
-                                                               </Border>
-                                                               </HorizontalStackLayout>
-                                                        </Grid>
+            <!-- Downloads List -->
+             <CollectionView x:Name="DownloadsList"
+                             Grid.Row="1"
+                             ItemsSource="{Binding DisplayTorrents}"
+                             SemanticProperties.Description="{helpers:Translate DownloadsTitle}"
+                             SelectionMode="Single"
+                            SelectedItem="{Binding SelectedTorrent}"
+                            IsVisible="{Binding ShowDownloadList}">
+                   <CollectionView.ItemTemplate>
+                          <DataTemplate x:DataType="models:TorrentItem">
+                    <Border Margin="0,0,0,6" Padding="12,9" StrokeShape="RoundRectangle 10"
+                            Stroke="{AppThemeBinding Light=#D8E1EF, Dark=#314056}"
+                            Background="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource CardBackgroundDark}}">
+                        <VisualStateManager.VisualStateGroups>
+                               <VisualStateGroup Name="CommonStates">
+                                      <VisualState Name="Normal"/>
+                                      <VisualState Name="Selected">
+                                             <VisualState.Setters>
+                                                    <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource AccentColor}, Dark={StaticResource AccentColorLight}}"/>
+                                                    <Setter Property="StrokeThickness" Value="2"/>
+                                             </VisualState.Setters>
+                                      </VisualState>
+                               </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="10"
+                              SizeChanged="OnRowSizeChanged">
+                            <VerticalStackLayout Grid.ColumnSpan="2" Spacing="5" VerticalOptions="Center">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                    <Label Text="{Binding Name}" FontSize="15" FontAttributes="Bold" MaxLines="1" ToolTipProperties.Text="{Binding Name}"
+                                           LineBreakMode="TailTruncation" VerticalOptions="Center"/>
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                        <BoxView WidthRequest="9" HeightRequest="9" CornerRadius="5" VerticalOptions="Center"
+                                                 Color="{Binding Status, Converter={StaticResource StatusColorConverter}}"/>
+                                        <Label Text="{Binding StatusText}" FontSize="12" VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </Grid>
+                                <ProgressBar Progress="{Binding Progress, Converter={StaticResource ProgressConverter}}" HeightRequest="5"
+                                             SemanticProperties.Description="{helpers:Translate DownloadProgress}" ProgressColor="#2879CF"/>
+                                <Label Text="{Binding StatusHint}" Style="{StaticResource DownloadStatCaption}" LineBreakMode="WordWrap"
+                                       IsVisible="{Binding StatusHint, Converter={StaticResource StringNotEmptyConverter}}"/>
+                                <Grid ColumnDefinitions="1.4*,*,*,0.8*" ColumnSpacing="4">
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label Text="{Binding DisplayProgress, StringFormat='{0:F0}%'}" FontSize="12" FontAttributes="Bold"/>
+                                        <Label Text="{Binding FormattedTotalSize}" Style="{StaticResource DownloadStatCaption}"/>
+                                    </HorizontalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding FormattedDownloadSpeed, StringFormat='↓ {0}'}" Style="{StaticResource DownloadStatCaption}"/>
+                                    <Label Grid.Column="2" Text="{Binding FormattedUploadSpeed, StringFormat='↑ {0}'}" Style="{StaticResource DownloadStatCaption}"/>
+                                    <Label Grid.Column="3" Text="{Binding FormattedEstimatedTime}" Style="{StaticResource DownloadStatCaption}"
+                                           SemanticProperties.Hint="{helpers:Translate ETA}" HorizontalTextAlignment="End"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                            <controls:ActionWrapLayout Grid.Row="1" Grid.ColumnSpan="2" HorizontalOptions="Fill" VerticalOptions="Center" Spacing="4" Margin="0,5,0,0">
+                                <ImageButton Source="transfer_play.png" Style="{StaticResource Tool}" BackgroundColor="#D7F5EB" IsVisible="{Binding CanStart}"
+                                             Command="{Binding StartSpecificTorrentCommand}" CommandParameter="{Binding .}"
+                                             SemanticProperties.Description="{helpers:Translate StartButton}" ToolTipProperties.Text="{helpers:Translate StartButton}"/>
+                                <ImageButton Source="transfer_pause.png" Style="{StaticResource Tool}" BackgroundColor="#FFF1D5" IsVisible="{Binding CanPause}"
+                                             Command="{Binding PauseSpecificTorrentCommand}" CommandParameter="{Binding .}"
+                                             SemanticProperties.Description="{helpers:Translate PauseButton}" ToolTipProperties.Text="{helpers:Translate PauseButton}"/>
+                                <ImageButton Source="transfer_stop.png" Style="{StaticResource Tool}" BackgroundColor="#EAEFF6" IsVisible="{Binding CanStop}"
+                                             Command="{Binding StopSpecificTorrentCommand}" CommandParameter="{Binding .}"
+                                             SemanticProperties.Description="{helpers:Translate StopButton}" ToolTipProperties.Text="{helpers:Translate StopButton}"/>
+                                <ImageButton Source="transfer_files.png" Style="{StaticResource Tool}"
+                                             Command="{Binding ChooseFilesCommand}" CommandParameter="{Binding .}"
+                                             SemanticProperties.Description="{helpers:Translate ChooseFiles}" ToolTipProperties.Text="{helpers:Translate ChooseFiles}"/>
+                                <ImageButton Source="transfer_tune.png" Style="{StaticResource Tool}"
+                                             Command="{Binding ShowSpecificTorrentLimitsCommand}" CommandParameter="{Binding .}"
+                                             SemanticProperties.Description="{helpers:Translate ShowTorrentLimits}" ToolTipProperties.Text="{helpers:Translate ShowTorrentLimits}"/>
+                                <ImageButton Source="transfer_details.png" Style="{StaticResource Tool}"
+                                             Command="{Binding ToggleDownloadDetailsCommand}" CommandParameter="{Binding .}"
+                                             SemanticProperties.Description="{Binding DownloadDetailsButtonText}" ToolTipProperties.Text="{Binding DownloadDetailsButtonText}"/>
+                                <ImageButton Source="transfer_trash.png" Style="{StaticResource Tool}" BackgroundColor="#FFE7EA"
+                                             Command="{Binding RemoveSpecificTorrentCommand}" CommandParameter="{Binding .}"
+                                             SemanticProperties.Description="{helpers:Translate RemoveButton}" ToolTipProperties.Text="{helpers:Translate RemoveButton}"/>
+                            </controls:ActionWrapLayout>
+                            <controls:ActionWrapLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="6">
+                                <Button Text="{Binding FolderAction}" Command="{Binding ShowInFolderCommand}" CommandParameter="{Binding .}"
+                                        IsVisible="{Binding CanOpenDownloadedFile}" TextColor="{AppThemeBinding Light=#175BBA, Dark=#A1D1FF}" BackgroundColor="Transparent"/>
+                                <Button Text="{helpers:Translate DownloadErrorDetails}"
+                                        Command="{Binding ShowErrorDetailsCommand}" CommandParameter="{Binding .}"
+                                        IsVisible="{Binding HasErrorDetails}"
+                                        BackgroundColor="{AppThemeBinding Light=#F1F5F9, Dark=#263244}"
+                                        TextColor="{AppThemeBinding Light=#334155, Dark=#E2E8F0}"
+                                        FontSize="12" Padding="10,4"
+                                        HorizontalOptions="Start" MinimumHeightRequest="44"/>
+                                <Button Text="{helpers:Translate OpenInLibroNest}"
+                                        ImageSource="{AppThemeBinding Light=libronest_headphones.png, Dark=libronest_headphones_dark.png}"
+                                        ContentLayout="Left,8"
+                                        HorizontalOptions="Start"
+                                        Margin="0,6,0,0"
+                                        Padding="12,8"
+                                        CornerRadius="16"
+                                        FontSize="12"
+                                        SemanticProperties.Description="{helpers:Translate OpenInLibroNest}"
+                                        IsVisible="{Binding CanOpenInLibroNest}"
+                                        Command="{Binding OpenInLibroNestCommand}"
+                                        CommandParameter="{Binding .}"/>
+                            </controls:ActionWrapLayout>
+                            <VerticalStackLayout Grid.Row="3" Grid.ColumnSpan="2" Spacing="10" IsVisible="{Binding ShowDownloadDetails}" Padding="0,8">
+                                <Label Text="{Binding DownloadedFilePath}" LineBreakMode="CharacterWrap" Style="{StaticResource DownloadStatCaption}"/>
+                                <Label Text="{Binding DisplayProgressTenths, StringFormat='{0:F1}%'}" FontAttributes="Bold"/>
+                                       <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                                       <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                              <Label Text="{helpers:Translate Up}" Style="{StaticResource DownloadStatCaption}"/>
+                                              <Label Text="{Binding FormattedUploadSpeed}" FontSize="13" FontAttributes="Bold"/>
+                                       </VerticalStackLayout>
+                                       <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                              <Label Text="{helpers:Translate Seeds}" Style="{StaticResource DownloadStatCaption}"/>
+                                              <Label Text="{Binding Seeders}" FontSize="13" FontAttributes="Bold"/>
+                                       </VerticalStackLayout>
+                                       <VerticalStackLayout Grid.Column="2" Spacing="2">
+                                              <Label Text="{helpers:Translate Peers}" Style="{StaticResource DownloadStatCaption}"/>
+                                              <Label Text="{Binding Leechers}" FontSize="13" FontAttributes="Bold"/>
+                                       </VerticalStackLayout>
+                                       </Grid>
+                                <!-- Row 3: Health & Availability -->
+                                <Grid
+                                      ColumnDefinitions="*,*"
+                                      ColumnSpacing="12">
+                                       <VerticalStackLayout Grid.Column="0"
+                                                            Spacing="4">
+                                              <Grid ColumnDefinitions="*,Auto">
+                                                     <Label Grid.Column="0"
+                                                            Text="{helpers:Translate Health}"
+                                                            FontSize="10"
+                                                            TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
+                                                     <Label Grid.Column="1"
+                                                            Text="{Binding HealthScore}"
+                                                            FontSize="10"
+                                                            FontAttributes="Bold"/>
+                                              </Grid>
+                                              <ProgressBar Progress="{Binding HealthScore, Converter={StaticResource ProgressConverter}}"
+                                                           ProgressColor="#FF7043"
+                                                           HeightRequest="6"/>
+                                       </VerticalStackLayout>
+                                       <VerticalStackLayout Grid.Column="1"
+                                                            Spacing="4">
+                                              <Grid ColumnDefinitions="*,Auto">
+                                                     <Label Grid.Column="0"
+                                                            Text="{helpers:Translate Availability}"
+                                                            FontSize="10"
+                                                            TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
+                                                     <Label Grid.Column="1"
+                                                            Text="{Binding AvailabilityLabel}"
+                                                            FontSize="10"
+                                                            FontAttributes="Bold"/>
+                                              </Grid>
+                                              <ProgressBar Progress="{Binding AvailabilityPercent, Converter={StaticResource ProgressConverter}}"
+                                                           ProgressColor="#7E57C2"
+                                                           HeightRequest="6"/>
+                                       </VerticalStackLayout>
+                                </Grid>
 
-                                                        <!-- Row 1: Progress Bar -->
-                                                        <Grid Grid.Row="1"
-                                                              ColumnDefinitions="*,Auto"
-                                                              ColumnSpacing="8">
-                                                                 <ProgressBar Grid.Column="0"
-                                                                             Progress="{Binding Progress, Converter={StaticResource ProgressConverter}}"
-                                                                             SemanticProperties.Description="{helpers:Translate DownloadProgress}"
-                                                                             ProgressColor="{StaticResource AccentColor}"
-                                                                            HeightRequest="6"/>
-                                                               <Label Grid.Column="1"
-                                                                      Text="{Binding DisplayProgress, StringFormat='{0:F0}%'}"
-                                                                      FontSize="10"
-                                                                      TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
-                                                                      VerticalOptions="Center"/>
-                                                        </Grid>
+                                <!-- Row 4: Bandwidth Charts -->
+                                <Grid
+                                      ColumnDefinitions="*,*"
+                                      ColumnSpacing="12">
+                                       <VerticalStackLayout Grid.Column="0"
+                                                            Spacing="4">
+                                              <Label Text="{helpers:Translate DownloadKBs}"
+                                                     FontSize="10"
+                                                     TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
+                                              <controls:LineChartView Values="{Binding DownloadSpeedHistory}"
+                                                                      LineColor="#42A5F5"
+                                                                      FillColor="#2642A5F5"
+                                                                      HeightRequest="40"/>
+                                       </VerticalStackLayout>
+                                       <VerticalStackLayout Grid.Column="1"
+                                                            Spacing="4">
+                                              <Label Text="{helpers:Translate UploadKBs}"
+                                                     FontSize="10"
+                                                     TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
+                                              <controls:LineChartView Values="{Binding UploadSpeedHistory}"
+                                                                      LineColor="#26A69A"
+                                                                      FillColor="#2626A69A"
+                                                                      HeightRequest="40"/>
+                                       </VerticalStackLayout>
+                                </Grid>
 
-                                                               <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="12">
-                                                               <VerticalStackLayout Grid.Column="0" Spacing="2">
-                                                                      <Label Text="{helpers:Translate Size}" Style="{StaticResource DownloadStatCaption}"/>
-                                                                      <Label Text="{Binding FormattedTotalSize}" FontSize="13" FontAttributes="Bold"/>
-                                                               </VerticalStackLayout>
-                                                               <VerticalStackLayout Grid.Column="1" Spacing="2">
-                                                                      <Label Text="{helpers:Translate Down}" Style="{StaticResource DownloadStatCaption}"/>
-                                                                      <Label Text="{Binding FormattedDownloadSpeed}" FontSize="13" FontAttributes="Bold"/>
-                                                               </VerticalStackLayout>
-                                                               <VerticalStackLayout Grid.Column="2" Spacing="2">
-                                                                      <Label Text="{helpers:Translate ETA}" Style="{StaticResource DownloadStatCaption}"/>
-                                                                      <Label Text="{Binding FormattedEstimatedTime}" FontSize="13" FontAttributes="Bold"/>
-                                                               </VerticalStackLayout>
-                                                               </Grid>
-                                                        <VerticalStackLayout Grid.Row="3" Spacing="12" IsVisible="{Binding ShowDownloadDetails}">
-                                                               <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
-                                                               <VerticalStackLayout Grid.Column="0" Spacing="2">
-                                                                      <Label Text="{helpers:Translate Up}" Style="{StaticResource DownloadStatCaption}"/>
-                                                                      <Label Text="{Binding FormattedUploadSpeed}" FontSize="13" FontAttributes="Bold"/>
-                                                               </VerticalStackLayout>
-                                                               <VerticalStackLayout Grid.Column="1" Spacing="2">
-                                                                      <Label Text="{helpers:Translate Seeds}" Style="{StaticResource DownloadStatCaption}"/>
-                                                                      <Label Text="{Binding Seeders}" FontSize="13" FontAttributes="Bold"/>
-                                                               </VerticalStackLayout>
-                                                               <VerticalStackLayout Grid.Column="2" Spacing="2">
-                                                                      <Label Text="{helpers:Translate Peers}" Style="{StaticResource DownloadStatCaption}"/>
-                                                                      <Label Text="{Binding Leechers}" FontSize="13" FontAttributes="Bold"/>
-                                                               </VerticalStackLayout>
-                                                               </Grid>
-                                                        <!-- Row 3: Health & Availability -->
-                                                        <Grid
-                                                              ColumnDefinitions="*,*"
-                                                              ColumnSpacing="12">
-                                                               <VerticalStackLayout Grid.Column="0"
-                                                                                    Spacing="4">
-                                                                      <Grid ColumnDefinitions="*,Auto">
-                                                                             <Label Grid.Column="0"
-                                                                                    Text="{helpers:Translate Health}"
-                                                                                    FontSize="10"
-                                                                                    TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
-                                                                             <Label Grid.Column="1"
-                                                                                    Text="{Binding HealthScore}"
-                                                                                    FontSize="10"
-                                                                                    FontAttributes="Bold"/>
-                                                                      </Grid>
-                                                                      <ProgressBar Progress="{Binding HealthScore, Converter={StaticResource ProgressConverter}}"
-                                                                                   ProgressColor="#FF7043"
-                                                                                   HeightRequest="6"/>
-                                                               </VerticalStackLayout>
-                                                               <VerticalStackLayout Grid.Column="1"
-                                                                                    Spacing="4">
-                                                                      <Grid ColumnDefinitions="*,Auto">
-                                                                             <Label Grid.Column="0"
-                                                                                    Text="{helpers:Translate Availability}"
-                                                                                    FontSize="10"
-                                                                                    TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
-                                                                             <Label Grid.Column="1"
-                                                                                    Text="{Binding AvailabilityLabel}"
-                                                                                    FontSize="10"
-                                                                                    FontAttributes="Bold"/>
-                                                                      </Grid>
-                                                                      <ProgressBar Progress="{Binding AvailabilityPercent, Converter={StaticResource ProgressConverter}}"
-                                                                                   ProgressColor="#7E57C2"
-                                                                                   HeightRequest="6"/>
-                                                               </VerticalStackLayout>
-                                                        </Grid>
-
-                                                        <!-- Row 4: Bandwidth Charts -->
-                                                        <Grid
-                                                              ColumnDefinitions="*,*"
-                                                              ColumnSpacing="12">
-                                                               <VerticalStackLayout Grid.Column="0"
-                                                                                    Spacing="4">
-                                                                      <Label Text="{helpers:Translate DownloadKBs}"
-                                                                             FontSize="10"
-                                                                             TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
-                                                                      <controls:LineChartView Values="{Binding DownloadSpeedHistory}"
-                                                                                              LineColor="#42A5F5"
-                                                                                              FillColor="#2642A5F5"
-                                                                                              HeightRequest="40"/>
-                                                               </VerticalStackLayout>
-                                                               <VerticalStackLayout Grid.Column="1"
-                                                                                    Spacing="4">
-                                                                      <Label Text="{helpers:Translate UploadKBs}"
-                                                                             FontSize="10"
-                                                                             TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
-                                                                      <controls:LineChartView Values="{Binding UploadSpeedHistory}"
-                                                                                              LineColor="#26A69A"
-                                                                                              FillColor="#2626A69A"
-                                                                                              HeightRequest="40"/>
-                                                               </VerticalStackLayout>
-                                                        </Grid>
-
-                                                        </VerticalStackLayout>
-
-                                                        <!-- Transfer actions remain visible in compact cards. -->
-                                                        <Grid Grid.Row="4" ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,4,0,0">
-                                                               <Button Text="{Binding DownloadDetailsButtonText}"
-                                                                       Command="{Binding ToggleDownloadDetailsCommand}"
-                                                                       SemanticProperties.Description="{Binding DownloadDetailsButtonText}"
-                                                                       BackgroundColor="Transparent" BorderWidth="0"
-                                                                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
-                                                                       FontSize="12" Padding="8,4" MinimumHeightRequest="44"
-                                                                       HorizontalOptions="Start" VerticalOptions="Center"/>
-                                                               <controls:ActionWrapLayout Grid.Column="1" VerticalOptions="Center">
-                                                                <Button Margin="4,0,4,4" Text="▶️"
-                                                                        SemanticProperties.Description="{helpers:Translate StartButton}"
-                                                                        Style="{StaticResource StartButton}"
-                                                                       Command="{Binding StartSpecificTorrentCommand}"
-                                                                       CommandParameter="{Binding .}"
-                                                                       IsVisible="{Binding CanStart}"/>
-                                                                <Button Margin="4,0,4,4" Text="⏸️"
-                                                                        SemanticProperties.Description="{helpers:Translate PauseButton}"
-                                                                        Style="{StaticResource PauseButton}"
-                                                                       Command="{Binding PauseSpecificTorrentCommand}"
-                                                                       CommandParameter="{Binding .}"
-                                                                       IsVisible="{Binding CanPause}"/>
-                                                                <Button Margin="4,0,4,4" Text="⏹️"
-                                                                         SemanticProperties.Description="{helpers:Translate StopButton}"
-                                                                        Style="{StaticResource StopButton}"
-                                                                       Command="{Binding StopSpecificTorrentCommand}"
-                                                                       CommandParameter="{Binding .}"
-                                                                       IsVisible="{Binding CanStop}"/>
-                                                                <ImageButton Margin="4,0,4,4" Source="files_icon.png"
-                                                                             WidthRequest="44"
-                                                                             SemanticProperties.Description="{helpers:Translate ChooseFiles}"
-                                                                             ToolTipProperties.Text="{helpers:Translate ChooseFiles}"
-                                                                             Style="{StaticResource LimitsButton}"
-                                                                             Command="{Binding ChooseFilesCommand}"
-                                                                             CommandParameter="{Binding .}"/>
-                                                                <ImageButton Margin="4,0,4,4" Source="limits_icon.png"
-                                                                             SemanticProperties.Description="{helpers:Translate ShowTorrentLimits}"
-                                                                             SemanticProperties.Hint="{helpers:Translate TorrentLimitsHint}"
-                                                                             ToolTipProperties.Text="{helpers:Translate ShowTorrentLimits}"
-                                                                             Style="{StaticResource LimitsButton}"
-                                                                             Command="{Binding ShowSpecificTorrentLimitsCommand}"
-                                                                             CommandParameter="{Binding .}"/>
-                                                                <Button Margin="4,0,4,4" Text="🗑️"
-                                                                        SemanticProperties.Description="{helpers:Translate RemoveButton}"
-                                                                        Style="{StaticResource RemoveButton}"
-                                                                       Command="{Binding RemoveSpecificTorrentCommand}"
-                                                                       CommandParameter="{Binding .}"/>
-                                                               </controls:ActionWrapLayout>
-                                                        </Grid>
-                                                 </Grid>
-                                          </Border>
-                                   </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                     </CollectionView>
-              </Grid>
-
-              <!-- Loading Indicator -->
-               <ActivityIndicator Grid.RowSpan="3"
-                                  IsRunning="{Binding IsBusy}"
-                                  IsVisible="{Binding IsBusy}"
-                                  SemanticProperties.Description="{helpers:Translate LoadingTorrentData}"
-                                  Color="{StaticResource AccentColor}"
-                                 VerticalOptions="Center"
-                                 HorizontalOptions="Center"/>
-
+                                </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+    <ActivityIndicator Grid.RowSpan="3" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                       Color="{StaticResource AccentColor}" VerticalOptions="Center" HorizontalOptions="Center"/>
               <!-- Limits occupy the page so numeric fields remain scrollable above the keyboard. -->
-              <Grid Grid.RowSpan="4"
+              <Grid Grid.RowSpan="3"
                     RowDefinitions="Auto,*"
                     RowSpacing="12"
                     BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundColorLight}, Dark={StaticResource PageBackgroundColorDark}}"
@@ -830,7 +509,7 @@
                                                         TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
                                                   <controls:NumericEntry Value="{Binding SelectedTorrent.MaxSeedRatio}"
                                                         SemanticProperties.Description="{helpers:Translate MaxSeedRatio}"
-                                                        SemanticProperties.Hint="{helpers:Translate UnlimitedHint}"
+                                                        SemanticProperties.Hint="{helpers:Translate GlobalHint}"
                                                         Keyboard="Numeric"
                                                         Placeholder="{helpers:Translate GlobalHint}" Maximum="100" AllowDecimal="True" ShowZeroAsEmpty="True"/>
                                           </VerticalStackLayout>
@@ -843,7 +522,7 @@
                                                         TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
                                                   <controls:NumericEntry Value="{Binding SelectedTorrent.MaxSeedMinutes}"
                                                         SemanticProperties.Description="{helpers:Translate MaxSeedMinutes}"
-                                                        SemanticProperties.Hint="{helpers:Translate UnlimitedHint}"
+                                                        SemanticProperties.Hint="{helpers:Translate GlobalHint}"
                                                         Keyboard="Numeric"
                                                         Placeholder="{helpers:Translate GlobalHint}" Maximum="525600" ShowZeroAsEmpty="True"/>
                                           </VerticalStackLayout>

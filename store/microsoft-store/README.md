@@ -1,5 +1,9 @@
 # Microsoft Store listings
 
+## Version 1.26.0
+
+Preparing Windows package 1.26.0.0 and Android build 34. [Release details](../microsoft-store/release-notes-1.26.0.md)
+
 ## Version 1.25.3
 
 Submission **23** (`1152921505702441783`) entered certification on November 18, 2026 with the validated **1.25.3.0** x64 and ARM64 packages. The publisher selected automatic publication after certification. A fresh export confirmed that only the release notes changed across the 31 locale columns covering 24 languages. Both held 1.25.2.0 packages were removed from the submission. [Release record](release-notes-1.25.3.md)

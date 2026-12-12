@@ -1,11 +1,13 @@
 ﻿Field,ID,Type (Type),default,en-us,ar,cs-cz,da-dk,de-de,es,fi-fi,fr,hi,hu-hu,id,it-it,ja-jp,ko-kr,nb-no,nl-nl,pl-pl,pt-br,ro,ru,th,tr,vi,zh-cn
 Title,4,Text,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App
-Description,2,Text,"Torrent Client App is a free, open-source BitTorrent client and torrent downloader for Windows 10 and 11. Click a magnet link in your browser or double-click a .torrent file, and the download starts. No ads, no account, no bundled offers.
+SortTitle,6,Text,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App,Torrent Client App
+Description,2,Text,"Download torrents on Windows without ads or an account. Torrent Client App is an open-source BitTorrent client for Windows 10 and 11.
 
 Download and seed
 • Open magnet links from your browser and .torrent files from File Explorer.
+• Choose files before downloading and see their total size.
 • See progress, download and upload speed, seeds, peers and time remaining.
-• Start, pause, stop and remove transfers one at a time or all at once.
+• Search and filter larger queues. Start or stop visible transfers together, or pause and remove them individually.
 • Transfers that were running resume automatically after a restart.
 
 Stay in control
@@ -22,12 +24,13 @@ More
 • System, light and dark themes, and 24 interface languages.
 • Native x64 and ARM64 builds, including Snapdragon-powered Surface Pro and Surface Laptop.
 
-Transfers run while the app is open and the PC is awake. Download and share only content you have the right to use.","Torrent Client App is a free, open-source BitTorrent client and torrent downloader for Windows 10 and 11. Click a magnet link in your browser or double-click a .torrent file, and the download starts. No ads, no account, no bundled offers.
+Transfers run while the app is open and the PC is awake. Download and share only content you have the right to use.","Download torrents on Windows without ads or an account. Torrent Client App is an open-source BitTorrent client for Windows 10 and 11.
 
 Download and seed
 • Open magnet links from your browser and .torrent files from File Explorer.
+• Choose files before downloading and see their total size.
 • See progress, download and upload speed, seeds, peers and time remaining.
-• Start, pause, stop and remove transfers one at a time or all at once.
+• Search and filter larger queues. Start or stop visible transfers together, or pause and remove them individually.
 • Transfers that were running resume automatically after a restart.
 
 Stay in control
@@ -44,12 +47,13 @@ More
 • System, light and dark themes, and 24 interface languages.
 • Native x64 and ARM64 builds, including Snapdragon-powered Surface Pro and Surface Laptop.
 
-Transfers run while the app is open and the PC is awake. Download and share only content you have the right to use.","Torrent Client App هو عميل BitTorrent وبرنامج تنزيل تورنت مجاني ومفتوح المصدر لنظامي Windows 10 و11. انقر رابط magnet في المتصفح أو انقر نقرًا مزدوجًا على ملف .torrent ليبدأ التنزيل. بلا إعلانات، وبلا حساب، وبلا عروض مرفقة.
+Transfers run while the app is open and the PC is awake. Download and share only content you have the right to use.","نزّل ملفات التورنت بلا إعلانات أو حساب. مجاني ومفتوح المصدر.
 
 التنزيل والمشاركة
 • افتح روابط magnet من المتصفح وملفات .torrent من مستكشف الملفات.
+• اختر الملفات واعرف حجمها الإجمالي قبل التنزيل.
 • تابع التقدم وسرعة التنزيل والرفع وعدد البذور والنظراء والوقت المتبقي.
-• ابدأ عمليات النقل أو أوقفها مؤقتًا أو أوقفها أو احذفها واحدةً تلو الأخرى أو كلها معًا.
+• ابحث في عمليات النقل وصفّها وابدأ التنزيلات الظاهرة أو أوقفها معًا.
 • تُستأنف عمليات النقل الجارية تلقائيًا بعد إعادة التشغيل.
 
 تحكّم كامل
@@ -66,12 +70,13 @@ Transfers run while the app is open and the PC is awake. Download and share only
 • سمة النظام والسمتان الفاتحة والداكنة، و24 لغة للواجهة.
 • إصدارات أصلية لمعالجات x64 وARM64، بما في ذلك Surface Pro وSurface Laptop بمعالج Snapdragon.
 
-تعمل عمليات النقل ما دام التطبيق مفتوحًا والكمبيوتر غير نائم. نزّل وشارك فقط المحتوى الذي يحق لك استخدامه.","Torrent Client App je bezplatný open-source klient BitTorrent a stahovač torrentů pro Windows 10 a 11. Klikněte na magnet odkaz v prohlížeči nebo poklikejte na soubor .torrent a stahování začne. Žádné reklamy, žádný účet, žádné přibalené nabídky.
+تعمل عمليات النقل ما دام التطبيق مفتوحًا والكمبيوتر غير نائم. نزّل وشارك فقط المحتوى الذي يحق لك استخدامه.","Stahujte torrenty bez reklam a bez účtu. Zdarma a open source.
 
 Stahování a sdílení
 • Otevírejte magnet odkazy z prohlížeče a soubory .torrent z Průzkumníka souborů.
+• Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.
 • Sledujte průběh, rychlost stahování a odesílání, seedy, peery a zbývající čas.
-• Spouštějte, pozastavujte, zastavujte a odebírejte přenosy jednotlivě nebo všechny najednou.
+• Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou.
 • Probíhající přenosy se po restartu automaticky obnoví.
 
 Vše pod kontrolou
@@ -88,12 +93,13 @@ Dále
 • Systémový, světlý a tmavý motiv a 24 jazyků rozhraní.
 • Nativní verze pro x64 a ARM64, včetně Surface Pro a Surface Laptop s procesorem Snapdragon.
 
-Přenosy běží, dokud je aplikace otevřená a počítač není v režimu spánku. Stahujte a sdílejte pouze obsah, k jehož používání máte právo.","Torrent Client App er en gratis BitTorrent-klient og torrent-downloader med åben kildekode til Windows 10 og 11. Klik på et magnetlink i browseren, eller dobbeltklik på en .torrent-fil, så starter downloaden. Ingen reklamer, ingen konto, ingen medfølgende tilbud.
+Přenosy běží, dokud je aplikace otevřená a počítač není v režimu spánku. Stahujte a sdílejte pouze obsah, k jehož používání máte právo.","Hent torrents uden reklamer eller konto. Gratis og open source.
 
 Download og seed
 • Åbn magnetlinks fra browseren og .torrent-filer fra Stifinder.
+• Vælg filer og se den samlede størrelse, før du henter dem.
 • Se fremskridt, download- og uploadhastighed, seeds, peers og resterende tid.
-• Start, sæt på pause, stop og fjern overførsler enkeltvis eller alle på én gang.
+• Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang.
 • Igangværende overførsler genoptages automatisk efter en genstart.
 
 Du har styr på det
@@ -110,12 +116,13 @@ Derudover
 • System-, lyst og mørkt tema samt 24 sprog i brugerfladen.
 • Native x64- og ARM64-versioner, også til Surface Pro og Surface Laptop med Snapdragon.
 
-Overførsler kører, mens appen er åben, og pc'en ikke er i dvale. Download og del kun indhold, du har ret til at bruge.","Torrent Client App ist ein kostenloser Open-Source-BitTorrent-Client und Torrent-Downloader für Windows 10 und 11. Klicken Sie im Browser auf einen Magnet-Link oder doppelklicken Sie auf eine .torrent-Datei, und der Download startet. Keine Werbung, kein Konto, keine gebündelten Angebote.
+Overførsler kører, mens appen er åben, og pc'en ikke er i dvale. Download og del kun indhold, du har ret til at bruge.","Torrents ohne Werbung und ohne Konto herunterladen. Kostenlos und Open Source.
 
 Herunterladen und seeden
 • Magnet-Links aus dem Browser und .torrent-Dateien aus dem Datei-Explorer öffnen.
+• Wählen Sie Dateien aus und prüfen Sie vor dem Download die Gesamtgröße.
 • Fortschritt, Download- und Upload-Geschwindigkeit, Seeds, Peers und Restzeit im Blick.
-• Übertragungen einzeln oder alle auf einmal starten, pausieren, stoppen und entfernen.
+• Suchen und filtern Sie Übertragungen. Starten oder stoppen Sie alle angezeigten Downloads zusammen.
 • Laufende Übertragungen werden nach einem Neustart automatisch fortgesetzt.
 
 Volle Kontrolle
@@ -132,12 +139,13 @@ Außerdem
 • System-, helles und dunkles Design sowie 24 Oberflächensprachen.
 • Native x64- und ARM64-Versionen, auch für Surface Pro und Surface Laptop mit Snapdragon.
 
-Übertragungen laufen, solange die App geöffnet ist und der PC nicht im Ruhezustand ist. Laden und teilen Sie nur Inhalte, zu deren Nutzung Sie berechtigt sind.","Torrent Client App es un cliente BitTorrent y descargador de torrents gratuito y de código abierto para Windows 10 y 11. Haz clic en un enlace magnet en el navegador o doble clic en un archivo .torrent y la descarga comienza. Sin anuncios, sin cuenta y sin ofertas añadidas.
+Übertragungen laufen, solange die App geöffnet ist und der PC nicht im Ruhezustand ist. Laden und teilen Sie nur Inhalte, zu deren Nutzung Sie berechtigt sind.","Descarga torrents sin anuncios ni cuenta. Gratis y de código abierto.
 
 Descarga y comparte
 • Abre enlaces magnet desde el navegador y archivos .torrent desde el Explorador de archivos.
+• Elige los archivos y comprueba el tamaño total antes de descargar.
 • Consulta el progreso, la velocidad de bajada y subida, las semillas, los pares y el tiempo restante.
-• Inicia, pausa, detén y elimina transferencias de una en una o todas a la vez.
+• Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.
 • Las transferencias en curso se reanudan automáticamente tras un reinicio.
 
 Tú tienes el control
@@ -154,12 +162,13 @@ Además
 • Tema del sistema, claro y oscuro, y 24 idiomas de interfaz.
 • Versiones nativas x64 y ARM64, incluidos Surface Pro y Surface Laptop con Snapdragon.
 
-Las transferencias funcionan mientras la app está abierta y el PC no está en suspensión. Descarga y comparte solo contenido que tengas derecho a usar.","Torrent Client App on ilmainen avoimen lähdekoodin BitTorrent-asiakasohjelma ja torrent-lataaja Windows 10:lle ja 11:lle. Napsauta magnet-linkkiä selaimessa tai kaksoisnapsauta .torrent-tiedostoa, niin lataus alkaa. Ei mainoksia, ei tiliä, ei kylkiäistarjouksia.
+Las transferencias funcionan mientras la app está abierta y el PC no está en suspensión. Descarga y comparte solo contenido que tengas derecho a usar.","Lataa torrentteja ilman mainoksia tai tiliä. Ilmainen ja avoin lähdekoodi.
 
 Lataa ja jaa
 • Avaa magnet-linkit selaimesta ja .torrent-tiedostot Resurssienhallinnasta.
+• Valitse tiedostot ja tarkista yhteiskoko ennen latausta.
 • Näe edistyminen, lataus- ja lähetysnopeus, seedit, peerit ja jäljellä oleva aika.
-• Käynnistä, keskeytä, pysäytä ja poista siirrot yksitellen tai kaikki kerralla.
+• Hae ja suodata siirtoja. Käynnistä tai pysäytä näkyvät lataukset kerralla.
 • Käynnissä olleet siirrot jatkuvat automaattisesti uudelleenkäynnistyksen jälkeen.
 
 Täysi hallinta
@@ -176,12 +185,13 @@ Lisäksi
 • Järjestelmän, vaalea ja tumma teema sekä 24 käyttöliittymäkieltä.
 • Natiivit x64- ja ARM64-versiot, myös Snapdragon-pohjaisille Surface Pro- ja Surface Laptop -laitteille.
 
-Siirrot toimivat, kun sovellus on auki eikä tietokone ole lepotilassa. Lataa ja jaa vain sisältöä, jonka käyttöön sinulla on oikeus.","Torrent Client App est un client BitTorrent et un téléchargeur de torrents gratuit et open source pour Windows 10 et 11. Cliquez sur un lien magnet dans votre navigateur ou double-cliquez sur un fichier .torrent, et le téléchargement démarre. Sans publicité, sans compte, sans offres groupées.
+Siirrot toimivat, kun sovellus on auki eikä tietokone ole lepotilassa. Lataa ja jaa vain sisältöä, jonka käyttöön sinulla on oikeus.","Téléchargez des torrents sans publicité et sans compte. Gratuit et open source.
 
 Télécharger et partager
 • Ouvrez les liens magnet depuis votre navigateur et les fichiers .torrent depuis l'Explorateur de fichiers.
+• Choisissez les fichiers et vérifiez leur taille totale avant de télécharger.
 • Suivez la progression, les débits de téléchargement et d'envoi, les seeds, les pairs et le temps restant.
-• Démarrez, mettez en pause, arrêtez et supprimez les transferts un par un ou tous à la fois.
+• Recherchez et filtrez les transferts. Démarrez ou arrêtez tous les téléchargements affichés.
 • Les transferts en cours reprennent automatiquement après un redémarrage.
 
 Gardez le contrôle
@@ -198,12 +208,13 @@ Et aussi
 • Thèmes système, clair et sombre, et 24 langues d'interface.
 • Versions natives x64 et ARM64, y compris pour les Surface Pro et Surface Laptop équipés de Snapdragon.
 
-Les transferts s'exécutent tant que l'application est ouverte et que le PC n'est pas en veille. Téléchargez et partagez uniquement des contenus que vous avez le droit d'utiliser.","Torrent Client App, Windows 10 और 11 के लिए एक मुफ़्त और ओपन-सोर्स BitTorrent क्लाइंट और टोरेंट डाउनलोडर है। ब्राउज़र में मैग्नेट लिंक पर क्लिक करें या किसी .torrent फ़ाइल पर डबल-क्लिक करें, और डाउनलोड शुरू हो जाएगा। कोई विज्ञापन नहीं, कोई खाता नहीं, कोई बंडल ऑफ़र नहीं।
+Les transferts s'exécutent tant que l'application est ouverte et que le PC n'est pas en veille. Téléchargez et partagez uniquement des contenus que vous avez le droit d'utiliser.","बिना विज्ञापन या खाते के टोरेंट डाउनलोड करें। मुफ़्त और ओपन सोर्स.
 
 डाउनलोड और सीडिंग
 • ब्राउज़र से मैग्नेट लिंक और फ़ाइल एक्सप्लोरर से .torrent फ़ाइलें खोलें।
+• डाउनलोड से पहले फ़ाइलें चुनें और उनका कुल आकार देखें।
 • प्रगति, डाउनलोड और अपलोड स्पीड, सीड, पीयर और बचा हुआ समय देखें।
-• ट्रांसफ़र को एक-एक करके या सभी को एक साथ शुरू करें, रोकें, बंद करें और हटाएँ।
+• ट्रांसफ़र खोजें और फ़िल्टर करें। दिखाई दे रहे डाउनलोड एक साथ शुरू या बंद करें।
 • चल रहे ट्रांसफ़र रीस्टार्ट के बाद अपने-आप फिर शुरू हो जाते हैं।
 
 पूरा नियंत्रण
@@ -220,12 +231,13 @@ Les transferts s'exécutent tant que l'application est ouverte et que le PC n'es
 • सिस्टम, लाइट और डार्क थीम, और 24 इंटरफ़ेस भाषाएँ।
 • x64 और ARM64 के लिए नेटिव बिल्ड, Snapdragon वाले Surface Pro और Surface Laptop सहित।
 
-ट्रांसफ़र तभी चलते हैं जब ऐप खुला हो और PC स्लीप में न हो। केवल वही सामग्री डाउनलोड और साझा करें जिसका उपयोग करने का आपको अधिकार है।","A Torrent Client App ingyenes, nyílt forráskódú BitTorrent-kliens és torrentletöltő Windows 10-hez és 11-hez. Kattintson egy magnet linkre a böngészőben, vagy kattintson duplán egy .torrent fájlra, és a letöltés elindul. Nincs reklám, nincs fiók, nincsenek csomagolt ajánlatok.
+ट्रांसफ़र तभी चलते हैं जब ऐप खुला हो और PC स्लीप में न हो। केवल वही सामग्री डाउनलोड और साझा करें जिसका उपयोग करने का आपको अधिकार है।","Töltsön le torrenteket reklámok és fiók nélkül. Ingyenes és nyílt forráskódú.
 
 Letöltés és seedelés
 • Magnet linkek megnyitása a böngészőből, .torrent fájloké a Fájlkezelőből.
+• Letöltés előtt válassza ki a fájlokat, és ellenőrizze az összméretüket.
 • Kövesse a haladást, a letöltési és feltöltési sebességet, a seedeket, a peereket és a hátralévő időt.
-• Indítsa el, szüneteltesse, állítsa le és távolítsa el az átviteleket egyenként vagy egyszerre.
+• Keressen és szűrjön az átvitelek között. Egyszerre indíthatja vagy leállíthatja a látható letöltéseket.
 • A futó átvitelek újraindítás után automatikusan folytatódnak.
 
 Teljes irányítás
@@ -242,12 +254,13 @@ Továbbá
 • Rendszer-, világos és sötét téma, valamint 24 felületi nyelv.
 • Natív x64- és ARM64-verziók, a Snapdragon-alapú Surface Pro és Surface Laptop gépekre is.
 
-Az átvitelek addig futnak, amíg az alkalmazás nyitva van, és a számítógép nincs alvó állapotban. Csak olyan tartalmat töltsön le és osszon meg, amelynek használatára jogosult.","Torrent Client App adalah klien BitTorrent dan pengunduh torrent gratis dan open source untuk Windows 10 dan 11. Klik tautan magnet di browser atau klik dua kali file .torrent, dan unduhan langsung dimulai. Tanpa iklan, tanpa akun, tanpa tawaran tambahan.
+Az átvitelek addig futnak, amíg az alkalmazás nyitva van, és a számítógép nincs alvó állapotban. Csak olyan tartalmat töltsön le és osszon meg, amelynek használatára jogosult.","Unduh torrent tanpa iklan atau akun. Gratis dan open source.
 
 Unduh dan seeding
 • Buka tautan magnet dari browser dan file .torrent dari File Explorer.
+• Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.
 • Lihat progres, kecepatan unduh dan unggah, seed, peer, dan sisa waktu.
-• Mulai, jeda, hentikan, dan hapus transfer satu per satu atau sekaligus.
+• Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus.
 • Transfer yang sedang berjalan otomatis dilanjutkan setelah aplikasi dimulai ulang.
 
 Kendali penuh
@@ -264,12 +277,13 @@ Lainnya
 • Tema sistem, terang, dan gelap, serta 24 bahasa antarmuka.
 • Build asli x64 dan ARM64, termasuk untuk Surface Pro dan Surface Laptop bertenaga Snapdragon.
 
-Transfer berjalan selama aplikasi terbuka dan PC tidak dalam mode tidur. Unduh dan bagikan hanya konten yang berhak Anda gunakan.","Torrent Client App è un client BitTorrent e downloader di torrent gratuito e open source per Windows 10 e 11. Fai clic su un link magnet nel browser o doppio clic su un file .torrent e il download parte. Niente pubblicità, niente account, niente offerte aggiuntive.
+Transfer berjalan selama aplikasi terbuka dan PC tidak dalam mode tidur. Unduh dan bagikan hanya konten yang berhak Anda gunakan.","Scarica torrent senza pubblicità e senza account. Gratuito e open source.
 
 Scarica e condividi
 • Apri i link magnet dal browser e i file .torrent da Esplora file.
+• Scegli i file e controlla le dimensioni totali prima del download.
 • Controlla avanzamento, velocità di download e upload, seed, peer e tempo rimanente.
-• Avvia, metti in pausa, ferma e rimuovi i trasferimenti uno alla volta o tutti insieme.
+• Cerca e filtra i trasferimenti. Avvia o interrompi insieme i download visibili.
 • I trasferimenti in corso riprendono automaticamente dopo un riavvio.
 
 Tutto sotto controllo
@@ -286,12 +300,13 @@ Inoltre
 • Tema di sistema, chiaro e scuro, e 24 lingue dell'interfaccia.
 • Versioni native x64 e ARM64, anche per Surface Pro e Surface Laptop con Snapdragon.
 
-I trasferimenti funzionano mentre l'app è aperta e il PC non è in sospensione. Scarica e condividi solo contenuti che hai il diritto di usare.","Torrent Client App は、Windows 10 / 11 向けの無料・オープンソースの BitTorrent クライアント兼 torrent ダウンローダーです。ブラウザーでマグネットリンクをクリックするか、.torrent ファイルをダブルクリックするだけでダウンロードが始まります。広告なし、アカウント不要、抱き合わせのオファーもありません。
+I trasferimenti funzionano mentre l'app è aperta e il PC non è in sospensione. Scarica e condividi solo contenuti che hai il diritto di usare.","広告なし、アカウント不要でトレントをダウンロード。 無料でオープンソース.
 
 ダウンロードとシード
 • ブラウザーからマグネットリンクを、エクスプローラーから .torrent ファイルを開けます。
+• ダウンロード前にファイルを選択し、合計サイズを確認できます。
 • 進行状況、ダウンロード・アップロード速度、シード数、ピア数、残り時間を表示します。
-• 転送を個別に、またはまとめて開始・一時停止・停止・削除できます。
+• 転送を検索・絞り込み、表示中のダウンロードをまとめて開始または停止できます。
 • 実行中だった転送は、再起動後に自動で再開します。
 
 思いどおりに管理
@@ -308,12 +323,13 @@ I trasferimenti funzionano mentre l'app è aperta e il PC non è in sospensione.
 • システム・ライト・ダークのテーマと、24 のインターフェース言語。
 • x64 と ARM64 にネイティブ対応。Snapdragon 搭載の Surface Pro や Surface Laptop でも快適です。
 
-転送は、アプリが開いていて PC がスリープしていない間に行われます。利用する権利のあるコンテンツのみをダウンロード・共有してください。","Torrent Client App은 Windows 10 및 11용 무료 오픈 소스 BitTorrent 클라이언트이자 토렌트 다운로더입니다. 브라우저에서 마그넷 링크를 클릭하거나 .torrent 파일을 두 번 클릭하면 다운로드가 시작됩니다. 광고도, 계정도, 끼워 팔기도 없습니다.
+転送は、アプリが開いていて PC がスリープしていない間に行われます。利用する権利のあるコンテンツのみをダウンロード・共有してください。","광고 없이 계정 없이 토렌트를 다운로드하세요. 무료 오픈 소스.
 
 다운로드와 시딩
 • 브라우저에서 마그넷 링크를, 파일 탐색기에서 .torrent 파일을 엽니다.
+• 다운로드하기 전에 파일을 선택하고 전체 크기를 확인하세요.
 • 진행률, 다운로드 및 업로드 속도, 시드, 피어, 남은 시간을 확인하세요.
-• 전송을 하나씩 또는 한꺼번에 시작, 일시 중지, 중지, 삭제할 수 있습니다.
+• 전송을 검색하고 필터링하세요. 표시된 다운로드를 한꺼번에 시작하거나 중지할 수 있습니다.
 • 진행 중이던 전송은 다시 시작한 후 자동으로 재개됩니다.
 
 원하는 대로 제어
@@ -330,12 +346,13 @@ I trasferimenti funzionano mentre l'app è aperta e il PC non è in sospensione.
 • 시스템, 라이트, 다크 테마와 24개 인터페이스 언어.
 • x64 및 ARM64 네이티브 빌드로, Snapdragon 기반 Surface Pro와 Surface Laptop도 지원합니다.
 
-전송은 앱이 열려 있고 PC가 절전 모드가 아닐 때 진행됩니다. 사용할 권리가 있는 콘텐츠만 다운로드하고 공유하세요.","Torrent Client App er en gratis BitTorrent-klient og torrentnedlaster med åpen kildekode for Windows 10 og 11. Klikk på en magnetlenke i nettleseren eller dobbeltklikk på en .torrent-fil, så starter nedlastingen. Ingen reklame, ingen konto, ingen medfølgende tilbud.
+전송은 앱이 열려 있고 PC가 절전 모드가 아닐 때 진행됩니다. 사용할 권리가 있는 콘텐츠만 다운로드하고 공유하세요.","Last ned torrenter uten reklame eller konto. Gratis og åpen kildekode.
 
 Last ned og del
 • Åpne magnetlenker fra nettleseren og .torrent-filer fra Filutforsker.
+• Velg filer og se samlet størrelse før du laster ned.
 • Se fremdrift, nedlastings- og opplastingshastighet, seeds, peers og gjenstående tid.
-• Start, sett på pause, stopp og fjern overføringer én og én eller alle samtidig.
+• Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig.
 • Pågående overføringer gjenopptas automatisk etter en omstart.
 
 Full kontroll
@@ -352,12 +369,13 @@ I tillegg
 • System-, lyst og mørkt tema, og 24 språk i grensesnittet.
 • Native x64- og ARM64-versjoner, også for Surface Pro og Surface Laptop med Snapdragon.
 
-Overføringer kjører mens appen er åpen og PC-en ikke er i hvilemodus. Last ned og del bare innhold du har rett til å bruke.","Torrent Client App is een gratis, opensource BitTorrent-client en torrentdownloader voor Windows 10 en 11. Klik op een magnetlink in je browser of dubbelklik op een .torrent-bestand en de download begint. Geen advertenties, geen account, geen meegeleverde aanbiedingen.
+Overføringer kjører mens appen er åpen og PC-en ikke er i hvilemodus. Last ned og del bare innhold du har rett til å bruke.","Download torrents zonder advertenties of account. Gratis en opensource.
 
 Downloaden en seeden
 • Open magnetlinks vanuit je browser en .torrent-bestanden vanuit Verkenner.
+• Kies de bestanden en bekijk de totale grootte voordat je downloadt.
 • Bekijk voortgang, download- en uploadsnelheid, seeds, peers en resterende tijd.
-• Start, pauzeer, stop en verwijder overdrachten één voor één of allemaal tegelijk.
+• Zoek en filter overdrachten. Start of stop de zichtbare downloads tegelijk.
 • Lopende overdrachten worden na een herstart automatisch hervat.
 
 Zelf in controle
@@ -374,12 +392,13 @@ Verder
 • Systeem-, licht en donker thema, en 24 interfacetalen.
 • Native x64- en ARM64-versies, ook voor Surface Pro en Surface Laptop met Snapdragon.
 
-Overdrachten lopen zolang de app open is en de pc niet in slaapstand staat. Download en deel alleen inhoud die je mag gebruiken.","Torrent Client App to darmowy klient BitTorrent i program do pobierania torrentów o otwartym kodzie źródłowym dla Windows 10 i 11. Kliknij link magnet w przeglądarce lub dwukrotnie kliknij plik .torrent, a pobieranie się rozpocznie. Bez reklam, bez konta i bez dołączanych ofert.
+Overdrachten lopen zolang de app open is en de pc niet in slaapstand staat. Download en deel alleen inhoud die je mag gebruiken.","Pobieraj torrenty bez reklam i bez konta. Darmowy i otwartoźródłowy.
 
 Pobieranie i udostępnianie
 • Otwieraj linki magnet z przeglądarki i pliki .torrent z Eksploratora plików.
+• Wybierz pliki i sprawdź ich łączny rozmiar przed pobraniem.
 • Sprawdzaj postęp, prędkość pobierania i wysyłania, seedy, peery i pozostały czas.
-• Uruchamiaj, wstrzymuj, zatrzymuj i usuwaj transfery pojedynczo lub wszystkie naraz.
+• Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie.
 • Trwające transfery są automatycznie wznawiane po ponownym uruchomieniu.
 
 Pełna kontrola
@@ -396,12 +415,13 @@ Ponadto
 • Motyw systemowy, jasny i ciemny oraz 24 języki interfejsu.
 • Natywne wersje x64 i ARM64, także dla Surface Pro i Surface Laptop ze Snapdragonem.
 
-Transfery działają, gdy aplikacja jest otwarta, a komputer nie jest uśpiony. Pobieraj i udostępniaj tylko treści, do których masz prawo.","Torrent Client App é um cliente BitTorrent e baixador de torrents gratuito e de código aberto para Windows 10 e 11. Clique em um link magnet no navegador ou dê um clique duplo em um arquivo .torrent, e o download começa. Sem anúncios, sem conta e sem ofertas embutidas.
+Transfery działają, gdy aplikacja jest otwarta, a komputer nie jest uśpiony. Pobieraj i udostępniaj tylko treści, do których masz prawo.","Baixe torrents sem anúncios e sem conta. Grátis e de código aberto.
 
 Baixe e compartilhe
 • Abra links magnet pelo navegador e arquivos .torrent pelo Explorador de Arquivos.
+• Escolha os arquivos e confira o tamanho total antes de baixar.
 • Acompanhe o progresso, as velocidades de download e upload, seeds, peers e o tempo restante.
-• Inicie, pause, pare e remova transferências uma a uma ou todas de uma vez.
+• Pesquise e filtre transferências. Inicie ou interrompa todos os downloads visíveis de uma só vez.
 • As transferências em andamento são retomadas automaticamente após reiniciar.
 
 Tudo sob controle
@@ -418,12 +438,13 @@ E mais
 • Tema do sistema, claro e escuro, e 24 idiomas de interface.
 • Versões nativas x64 e ARM64, incluindo Surface Pro e Surface Laptop com Snapdragon.
 
-As transferências funcionam enquanto o app está aberto e o PC não está em suspensão. Baixe e compartilhe apenas conteúdo que você tem o direito de usar.","Torrent Client App este un client BitTorrent și un program de descărcare torrente gratuit și open source pentru Windows 10 și 11. Faceți clic pe un link magnet în browser sau dublu clic pe un fișier .torrent, iar descărcarea începe. Fără reclame, fără cont, fără oferte la pachet.
+As transferências funcionam enquanto o app está aberto e o PC não está em suspensão. Baixe e compartilhe apenas conteúdo que você tem o direito de usar.","Descarcă torrente fără reclame și fără cont. Gratuit și open source.
 
 Descărcare și partajare
 • Deschideți linkuri magnet din browser și fișiere .torrent din Explorer.
+• Alege fișierele și verifică dimensiunea totală înainte de descărcare.
 • Urmăriți progresul, viteza de descărcare și încărcare, seederii, peerii și timpul rămas.
-• Porniți, întrerupeți, opriți și eliminați transferurile pe rând sau pe toate deodată.
+• Caută și filtrează transferurile. Pornește sau oprește simultan descărcările afișate.
 • Transferurile în curs se reiau automat după o repornire.
 
 Control deplin
@@ -440,12 +461,13 @@ Fără SDK-uri de publicitate sau analiză. Ca în orice aplicație BitTorrent, 
 • Temă de sistem, luminoasă și întunecată, plus 24 de limbi ale interfeței.
 • Versiuni native x64 și ARM64, inclusiv pentru Surface Pro și Surface Laptop cu Snapdragon.
 
-Transferurile rulează cât timp aplicația este deschisă și PC-ul nu este în repaus. Descărcați și partajați doar conținut pe care aveți dreptul să îl folosiți.","Torrent Client App — бесплатный торрент-клиент BitTorrent с открытым исходным кодом для Windows 10 и 11. Нажмите magnet-ссылку в браузере или дважды щёлкните файл .torrent — и загрузка начнётся. Без рекламы, без аккаунта, без навязанных предложений.
+Transferurile rulează cât timp aplicația este deschisă și PC-ul nu este în repaus. Descărcați și partajați doar conținut pe care aveți dreptul să îl folosiți.","Скачивайте торренты без рекламы и регистрации. Torrent Client App — клиент BitTorrent с открытым исходным кодом для Windows 10 и 11.
 
 Скачивание и раздача
 • Открывайте magnet-ссылки из браузера и файлы .torrent из Проводника.
+• Выберите нужные файлы и узнайте их общий размер до начала загрузки.
 • Следите за прогрессом, скоростью загрузки и отдачи, сидами, пирами и оставшимся временем.
-• Запускайте, приостанавливайте, останавливайте и удаляйте передачи по одной или все сразу.
+• Ищите и фильтруйте раздачи. Запускайте и останавливайте все загрузки в текущем списке одной кнопкой.
 • Активные передачи автоматически возобновляются после перезапуска.
 
 Всё под контролем
@@ -462,12 +484,13 @@ Transferurile rulează cât timp aplicația este deschisă și PC-ul nu este în
 • Системная, светлая и тёмная темы, 24 языка интерфейса.
 • Нативные версии для x64 и ARM64, в том числе для Surface Pro и Surface Laptop на Snapdragon.
 
-Передачи работают, пока приложение открыто и компьютер не в спящем режиме. Скачивайте и раздавайте только тот контент, на использование которого у вас есть право.","Torrent Client App คือไคลเอนต์ BitTorrent และโปรแกรมดาวน์โหลดทอร์เรนต์ฟรีแบบโอเพนซอร์สสำหรับ Windows 10 และ 11 คลิกลิงก์แม็กเน็ตในเบราว์เซอร์หรือดับเบิลคลิกไฟล์ .torrent แล้วการดาวน์โหลดจะเริ่มทันที ไม่มีโฆษณา ไม่ต้องมีบัญชี ไม่มีข้อเสนอพ่วง
+Передачи работают, пока приложение открыто и компьютер не в спящем режиме. Скачивайте и раздавайте только тот контент, на использование которого у вас есть право.","ดาวน์โหลดทอร์เรนต์โดยไม่มีโฆษณาและไม่ต้องใช้บัญชี ฟรีและโอเพนซอร์ส.
 
 ดาวน์โหลดและซีด
 • เปิดลิงก์แม็กเน็ตจากเบราว์เซอร์และไฟล์ .torrent จาก File Explorer
+• เลือกไฟล์และดูขนาดรวมก่อนดาวน์โหลด
 • ดูความคืบหน้า ความเร็วดาวน์โหลดและอัปโหลด จำนวนซีด เพียร์ และเวลาที่เหลือ
-• เริ่ม หยุดชั่วคราว หยุด และลบการถ่ายโอนทีละรายการหรือทั้งหมดพร้อมกัน
+• ค้นหาและกรองรายการ เริ่มหรือหยุดรายการที่แสดงพร้อมกันได้
 • การถ่ายโอนที่กำลังทำงานอยู่จะกลับมาทำงานต่อโดยอัตโนมัติหลังรีสตาร์ท
 
 ควบคุมได้ทุกอย่าง
@@ -484,12 +507,13 @@ Transferurile rulează cât timp aplicația este deschisă și PC-ul nu este în
 • ธีมตามระบบ ธีมสว่างและธีมมืด พร้อมภาษาอินเทอร์เฟซ 24 ภาษา
 • รองรับ x64 และ ARM64 แบบเนทีฟ รวมถึง Surface Pro และ Surface Laptop ที่ใช้ Snapdragon
 
-การถ่ายโอนจะทำงานขณะเปิดแอปและพีซีไม่ได้อยู่ในโหมดสลีป ดาวน์โหลดและแชร์เฉพาะเนื้อหาที่คุณมีสิทธิ์ใช้งานเท่านั้น","Torrent Client App, Windows 10 ve 11 için ücretsiz ve açık kaynaklı bir BitTorrent istemcisi ve torrent indiricisidir. Tarayıcıda bir magnet bağlantısına tıklayın ya da bir .torrent dosyasına çift tıklayın; indirme hemen başlar. Reklam yok, hesap yok, paket teklif yok.
+การถ่ายโอนจะทำงานขณะเปิดแอปและพีซีไม่ได้อยู่ในโหมดสลีป ดาวน์โหลดและแชร์เฉพาะเนื้อหาที่คุณมีสิทธิ์ใช้งานเท่านั้น","Reklamsız ve hesap açmadan torrent indirin. Ücretsiz ve açık kaynak.
 
 İndirin ve paylaşın
 • Magnet bağlantılarını tarayıcıdan, .torrent dosyalarını Dosya Gezgini'nden açın.
+• İndirmeden önce dosyaları seçin ve toplam boyutu görün.
 • İlerlemeyi, indirme ve yükleme hızını, seed ve peer sayısını ve kalan süreyi görün.
-• Aktarımları tek tek ya da hepsini birden başlatın, duraklatın, durdurun ve kaldırın.
+• Aktarımları arayın ve filtreleyin. Görünen indirmeleri birlikte başlatın veya durdurun.
 • Devam eden aktarımlar yeniden başlatmanın ardından otomatik olarak sürer.
 
 Kontrol sizde
@@ -506,12 +530,13 @@ Ayrıca
 • Sistem, açık ve koyu tema ile 24 arayüz dili.
 • Snapdragon işlemcili Surface Pro ve Surface Laptop dahil, yerel x64 ve ARM64 sürümleri.
 
-Aktarımlar, uygulama açık olduğu ve bilgisayar uyku modunda olmadığı sürece çalışır. Yalnızca kullanma hakkına sahip olduğunuz içerikleri indirin ve paylaşın.","Torrent Client App là ứng dụng BitTorrent và trình tải torrent miễn phí, mã nguồn mở cho Windows 10 và 11. Nhấp vào liên kết magnet trong trình duyệt hoặc nhấp đúp vào tệp .torrent là quá trình tải bắt đầu. Không quảng cáo, không tài khoản, không ưu đãi đi kèm.
+Aktarımlar, uygulama açık olduğu ve bilgisayar uyku modunda olmadığı sürece çalışır. Yalnızca kullanma hakkına sahip olduğunuz içerikleri indirin ve paylaşın.","Tải torrent không quảng cáo, không cần tài khoản. Miễn phí và mã nguồn mở.
 
 Tải xuống và chia sẻ
 • Mở liên kết magnet từ trình duyệt và tệp .torrent từ File Explorer.
+• Chọn tệp và xem tổng dung lượng trước khi tải xuống.
 • Xem tiến độ, tốc độ tải xuống và tải lên, số seed, peer và thời gian còn lại.
-• Bắt đầu, tạm dừng, dừng và xóa từng lượt truyền hoặc tất cả cùng lúc.
+• Tìm và lọc các lượt truyền. Bắt đầu hoặc dừng tất cả bản tải xuống đang hiển thị cùng lúc.
 • Các lượt truyền đang chạy sẽ tự tiếp tục sau khi khởi động lại.
 
 Toàn quyền kiểm soát
@@ -528,12 +553,13 @@ Ngoài ra
 • Giao diện theo hệ thống, sáng và tối, cùng 24 ngôn ngữ.
 • Bản gốc cho x64 và ARM64, kể cả Surface Pro và Surface Laptop dùng chip Snapdragon.
 
-Việc truyền chỉ chạy khi ứng dụng đang mở và PC không ở chế độ ngủ. Chỉ tải xuống và chia sẻ nội dung bạn có quyền sử dụng.","Torrent Client App 是一款适用于 Windows 10 和 11 的免费开源 BitTorrent 客户端和种子下载器。在浏览器中点击磁力链接或双击 .torrent 文件，即可开始下载。无广告、无需账号、无捆绑推广。
+Việc truyền chỉ chạy khi ứng dụng đang mở và PC không ở chế độ ngủ. Chỉ tải xuống và chia sẻ nội dung bạn có quyền sử dụng.","下载种子，无广告，无需注册。 免费开源.
 
 下载与做种
 • 从浏览器打开磁力链接，从文件资源管理器打开 .torrent 文件。
+• 下载前可选择文件并查看总大小。
 • 查看进度、下载和上传速度、种子数、对等方和剩余时间。
-• 逐个或一次性开始、暂停、停止和删除传输任务。
+• 搜索和筛选任务，一键启动或停止当前显示的下载任务。
 • 重新启动后，之前进行中的传输会自动恢复。
 
 尽在掌控
@@ -551,37 +577,12 @@ Việc truyền chỉ chạy khi ứng dụng đang mở và PC không ở chế
 • 原生支持 x64 和 ARM64，包括搭载 Snapdragon 的 Surface Pro 和 Surface Laptop。
 
 应用打开且电脑未睡眠时才会进行传输。请仅下载和分享你有权使用的内容。"
-ShortDescription,8,Text,"Download torrents and magnet links on Windows with no ads, no account and no analytics. Click a magnet link in your browser and it opens right in the app. Set speed limits, queue downloads and choose where files are saved.","Download torrents and magnet links on Windows with no ads, no account and no analytics. Click a magnet link in your browser and it opens right in the app. Set speed limits, queue downloads and choose where files are saved.",نزّل ملفات التورنت وروابط magnet على Windows بلا إعلانات ولا حساب ولا تحليلات. انقر رابط magnet في المتصفح ليُفتح مباشرةً في التطبيق. حدّد السرعة، ورتّب التنزيلات في قائمة انتظار، واختر مكان حفظ الملفات.,"Stahujte torrenty a magnet odkazy ve Windows bez reklam, bez účtu a bez analytiky. Klikněte na magnet odkaz v prohlížeči a otevře se rovnou v aplikaci. Omezte rychlost, zařaďte stahování do fronty a vyberte, kam se mají soubory ukládat.","Download torrents og magnetlinks på Windows uden reklamer, uden konto og uden brugsanalyse. Klik på et magnetlink i browseren, så åbner det direkte i appen. Begræns hastigheden, sæt downloads i kø, og vælg, hvor filerne skal gemmes.","Torrents und Magnet-Links unter Windows herunterladen – ohne Werbung, ohne Konto und ohne Analyse. Ein Klick auf einen Magnet-Link im Browser öffnet ihn direkt in der App. Geschwindigkeit begrenzen, Downloads einreihen und Speicherort wählen.","Descarga torrents y enlaces magnet en Windows sin anuncios, sin cuenta y sin análisis de uso. Haz clic en un enlace magnet en el navegador y se abre directamente en la app. Limita la velocidad, pon descargas en cola y elige dónde guardar los archivos.","Lataa torrentteja ja magnet-linkkejä Windowsissa ilman mainoksia, tiliä tai käyttöanalytiikkaa. Napsauta magnet-linkkiä selaimessa, niin se avautuu suoraan sovelluksessa. Rajoita nopeutta, lisää latauksia jonoon ja valitse tallennuspaikka.","Téléchargez des torrents et des liens magnet sur Windows, sans publicité, sans compte ni statistiques. Un clic sur un lien magnet dans le navigateur l'ouvre directement dans l'application. Limitez les débits, gérez la file d'attente et choisissez le dossier.","Windows पर बिना विज्ञापन, बिना खाते और बिना एनालिटिक्स के टोरेंट और मैग्नेट लिंक डाउनलोड करें। ब्राउज़र में मैग्नेट लिंक पर क्लिक करें और वह सीधे ऐप में खुल जाएगा। स्पीड लिमिट सेट करें, डाउनलोड कतार में लगाएँ और फ़ाइलें सहेजने की जगह चुनें।","Töltsön le torrenteket és magnet linkeket Windowson reklámok, fiók és használati elemzés nélkül. Kattintson egy magnet linkre a böngészőben, és az rögtön megnyílik az alkalmazásban. Korlátozza a sebességet, állítsa sorba a letöltéseket, és válassza ki a mentés helyét.","Unduh torrent dan tautan magnet di Windows tanpa iklan, tanpa akun, dan tanpa analitik. Klik tautan magnet di browser dan tautan langsung terbuka di aplikasi. Atur batas kecepatan, antrekan unduhan, dan pilih lokasi penyimpanan file.","Scarica torrent e link magnet su Windows senza pubblicità, senza account e senza statistiche d'uso. Fai clic su un link magnet nel browser e si apre subito nell'app. Limita la velocità, metti in coda i download e scegli dove salvare i file.",Windows で torrent とマグネットリンクをダウンロード。広告なし、アカウント不要、利用状況の分析なし。ブラウザーでマグネットリンクをクリックするとアプリで直接開きます。速度制限、ダウンロードの順番待ち、保存先の指定も可能です。,"광고, 계정, 사용 분석 없이 Windows에서 토렌트와 마그넷 링크를 다운로드하세요. 브라우저에서 마그넷 링크를 클릭하면 앱에서 바로 열립니다. 속도 제한, 다운로드 대기열, 저장 위치 선택도 지원합니다.","Last ned torrenter og magnetlenker på Windows uten reklame, uten konto og uten bruksanalyse. Klikk på en magnetlenke i nettleseren, så åpnes den rett i appen. Begrens hastigheten, sett nedlastinger i kø og velg hvor filene skal lagres.","Download torrents en magnetlinks op Windows zonder advertenties, zonder account en zonder gebruiksanalyse. Klik op een magnetlink in je browser en die opent direct in de app. Beperk de snelheid, zet downloads in de wachtrij en kies waar bestanden komen.","Pobieraj torrenty i linki magnet w systemie Windows bez reklam, bez konta i bez analityki. Kliknij link magnet w przeglądarce, a otworzy się od razu w aplikacji. Ograniczaj prędkość, ustawiaj kolejkę pobierania i wybieraj, gdzie zapisać pliki.","Baixe torrents e links magnet no Windows sem anúncios, sem conta e sem coleta de dados de uso. Clique em um link magnet no navegador e ele abre direto no app. Limite a velocidade, organize a fila de downloads e escolha onde salvar os arquivos.","Descărcați torrente și linkuri magnet pe Windows fără reclame, fără cont și fără analize de utilizare. Faceți clic pe un link magnet în browser și se deschide direct în aplicație. Limitați viteza, puneți descărcările în coadă și alegeți unde se salvează fișierele.","Скачивайте торренты и magnet-ссылки в Windows без рекламы, без аккаунта и без сбора статистики. Нажмите magnet-ссылку в браузере — и она сразу откроется в приложении. Ограничивайте скорость, ставьте загрузки в очередь и выбирайте папку для файлов.",ดาวน์โหลดทอร์เรนต์และลิงก์แม็กเน็ตบน Windows โดยไม่มีโฆษณา ไม่ต้องมีบัญชี และไม่มีการเก็บข้อมูลวิเคราะห์ คลิกลิงก์แม็กเน็ตในเบราว์เซอร์แล้วเปิดในแอปได้ทันที ตั้งค่าจำกัดความเร็ว จัดคิวดาวน์โหลด และเลือกตำแหน่งบันทึกไฟล์ได้,"Windows'ta torrent ve magnet bağlantılarını reklamsız, hesapsız ve kullanım analizi olmadan indirin. Tarayıcıda bir magnet bağlantısına tıklayın, doğrudan uygulamada açılsın. Hız sınırı koyun, indirmeleri sıraya alın ve dosyaların kaydedileceği yeri seçin.","Tải torrent và liên kết magnet trên Windows mà không có quảng cáo, không cần tài khoản, không thu thập phân tích. Nhấp vào liên kết magnet trong trình duyệt là mở ngay trong ứng dụng. Giới hạn tốc độ, xếp hàng tải xuống và chọn nơi lưu tệp.",在 Windows 上下载种子和磁力链接，无广告、无需账号、不收集使用数据。在浏览器中点击磁力链接即可直接在应用中打开。支持限速、下载队列，并可自选保存位置。
-ReleaseNotes,3,Text,"Version 1.16
-The app now shows the Torrent Client name in every language, with stability improvements.","Version 1.16
-The app now shows the Torrent Client name in every language, with stability improvements.","الإصدار 1.16
-يظهر التطبيق الآن باسم Torrent Client في جميع اللغات، مع تحسينات في الثبات.","Verze 1.16
-Aplikace se nyní ve všech jazycích jmenuje Torrent Client; vylepšili jsme stabilitu.","Version 1.16
-Appen hedder nu Torrent Client på alle sprog, og stabiliteten er forbedret.","Version 1.16
-Die App zeigt jetzt in allen Sprachen den Namen Torrent Client, dazu Stabilitätsverbesserungen.","Versión 1.16
-La app ahora muestra el nombre Torrent Client en todos los idiomas, con mejoras de estabilidad.","Versio 1.16
-Sovelluksen nimi on nyt Torrent Client kaikilla kielillä, ja vakautta on parannettu.","Version 1.16
-L'application affiche désormais le nom Torrent Client dans toutes les langues, avec des améliorations de stabilité.","संस्करण 1.16
-ऐप अब हर भाषा में Torrent Client नाम से दिखता है, और स्थिरता में सुधार किए गए हैं।","Verzió 1.16
-Az alkalmazás neve mostantól minden nyelven Torrent Client, és javult a stabilitás.","Versi 1.16
-Aplikasi kini menampilkan nama Torrent Client di semua bahasa, dengan peningkatan stabilitas.","Versione 1.16
-L'app ora mostra il nome Torrent Client in tutte le lingue, con miglioramenti di stabilità.","バージョン 1.16
-すべての言語でアプリ名が Torrent Client と表示されるようになりました。安定性も向上しています。","버전 1.16
-이제 모든 언어에서 앱 이름이 Torrent Client로 표시되며, 안정성이 향상되었습니다.","Versjon 1.16
-Appen heter nå Torrent Client på alle språk, og stabiliteten er forbedret.","Versie 1.16
-De app toont nu in alle talen de naam Torrent Client, met verbeteringen in stabiliteit.","Wersja 1.16
-Aplikacja we wszystkich językach nosi teraz nazwę Torrent Client; poprawiono stabilność.","Versão 1.16
-O app agora mostra o nome Torrent Client em todos os idiomas, com melhorias de estabilidade.","Versiunea 1.16
-Aplicația se numește acum Torrent Client în toate limbile; stabilitatea a fost îmbunătățită.","Версия 1.16
-Приложение теперь называется Torrent Client на всех языках; улучшена стабильность.","เวอร์ชัน 1.16
-แอปแสดงชื่อ Torrent Client ในทุกภาษาแล้ว พร้อมปรับปรุงความเสถียร","Sürüm 1.16
-Uygulama artık tüm dillerde Torrent Client adıyla görünüyor; kararlılık iyileştirmeleri yapıldı.","Phiên bản 1.16
-Ứng dụng giờ hiển thị tên Torrent Client ở mọi ngôn ngữ, kèm các cải tiến về độ ổn định.","版本 1.16
-应用名称现已在所有语言中统一显示为 Torrent Client，并提升了稳定性。"
+ShortDescription,8,Text,"Download torrents on Windows without ads or an account. Open a magnet link or .torrent file, choose exactly what to download and check the size before you start.","Download torrents on Windows without ads or an account. Open a magnet link or .torrent file, choose exactly what to download and check the size before you start.",نزّل ملفات التورنت بلا إعلانات أو حساب. افتح روابط magnet من المتصفح وملفات .torrent من مستكشف الملفات. اختر الملفات واعرف حجمها الإجمالي قبل التنزيل.,Stahujte torrenty bez reklam a bez účtu. Otevírejte magnet odkazy z prohlížeče a soubory .torrent z Průzkumníka souborů. Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.,"Hent torrents uden reklamer eller konto. Åbn magnetlinks fra browseren og .torrent-filer fra Stifinder. Vælg filer og se den samlede størrelse, før du henter dem.",Torrents ohne Werbung und ohne Konto herunterladen. Magnet-Links aus dem Browser und .torrent-Dateien aus dem Datei-Explorer öffnen. Wählen Sie Dateien aus und prüfen Sie vor dem Download die Gesamtgröße.,Descarga torrents sin anuncios ni cuenta. Abre enlaces magnet desde el navegador y archivos .torrent desde el Explorador de archivos. Elige los archivos y comprueba el tamaño total antes de descargar.,Lataa torrentteja ilman mainoksia tai tiliä. Avaa magnet-linkit selaimesta ja .torrent-tiedostot Resurssienhallinnasta. Valitse tiedostot ja tarkista yhteiskoko ennen latausta.,Téléchargez des torrents sans publicité et sans compte. Ouvrez les liens magnet depuis votre navigateur et les fichiers .torrent depuis l'Explorateur de fichiers. Choisissez les fichiers et vérifiez leur taille totale avant de télécharger.,बिना विज्ञापन या खाते के टोरेंट डाउनलोड करें। ब्राउज़र से मैग्नेट लिंक और फ़ाइल एक्सप्लोरर से .torrent फ़ाइलें खोलें। डाउनलोड से पहले फ़ाइलें चुनें और उनका कुल आकार देखें।,"Töltsön le torrenteket reklámok és fiók nélkül. Magnet linkek megnyitása a böngészőből, .torrent fájloké a Fájlkezelőből. Letöltés előtt válassza ki a fájlokat, és ellenőrizze az összméretüket.",Unduh torrent tanpa iklan atau akun. Buka tautan magnet dari browser dan file .torrent dari File Explorer. Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.,Scarica torrent senza pubblicità e senza account. Apri i link magnet dal browser e i file .torrent da Esplora file. Scegli i file e controlla le dimensioni totali prima del download.,広告なし、アカウント不要でトレントをダウンロード。 ブラウザーからマグネットリンクを、エクスプローラーから .torrent ファイルを開けます。 ダウンロード前にファイルを選択し、合計サイズを確認できます。,"광고 없이 계정 없이 토렌트를 다운로드하세요. 브라우저에서 마그넷 링크를, 파일 탐색기에서 .torrent 파일을 엽니다. 다운로드하기 전에 파일을 선택하고 전체 크기를 확인하세요.",Last ned torrenter uten reklame eller konto. Åpne magnetlenker fra nettleseren og .torrent-filer fra Filutforsker. Velg filer og se samlet størrelse før du laster ned.,Download torrents zonder advertenties of account. Open magnetlinks vanuit je browser en .torrent-bestanden vanuit Verkenner. Kies de bestanden en bekijk de totale grootte voordat je downloadt.,Pobieraj torrenty bez reklam i bez konta. Otwieraj linki magnet z przeglądarki i pliki .torrent z Eksploratora plików. Wybierz pliki i sprawdź ich łączny rozmiar przed pobraniem.,Baixe torrents sem anúncios e sem conta. Abra links magnet pelo navegador e arquivos .torrent pelo Explorador de Arquivos. Escolha os arquivos e confira o tamanho total antes de baixar.,Descarcă torrente fără reclame și fără cont. Deschideți linkuri magnet din browser și fișiere .torrent din Explorer. Alege fișierele și verifică dimensiunea totală înainte de descărcare.,"Скачивайте торренты в Windows без рекламы и регистрации. Откройте магнет-ссылку или файл .torrent, выберите нужные файлы и проверьте их общий размер.",ดาวน์โหลดทอร์เรนต์โดยไม่มีโฆษณาและไม่ต้องใช้บัญชี เปิดลิงก์แม็กเน็ตจากเบราว์เซอร์และไฟล์ .torrent จาก File Explorer เลือกไฟล์และดูขนาดรวมก่อนดาวน์โหลด,"Reklamsız ve hesap açmadan torrent indirin. Magnet bağlantılarını tarayıcıdan, .torrent dosyalarını Dosya Gezgini'nden açın. İndirmeden önce dosyaları seçin ve toplam boyutu görün.","Tải torrent không quảng cáo, không cần tài khoản. Mở liên kết magnet từ trình duyệt và tệp .torrent từ File Explorer. Chọn tệp và xem tổng dung lượng trước khi tải xuống.",下载种子，无广告，无需注册。 从浏览器打开磁力链接，从文件资源管理器打开 .torrent 文件。 下载前可选择文件并查看总大小。
+ReleaseNotes,3,Text,Removing a transfer now keeps your files by default. Canceling file selection discards the new transfer. Search and filter transfers. Start or stop the visible downloads together.,Removing a transfer now keeps your files by default. Canceling file selection discards the new transfer. Search and filter transfers. Start or stop the visible downloads together.,تحتفظ إزالة النقل بملفاتك افتراضيًا. يؤدي إلغاء اختيار الملفات إلى إلغاء النقل الجديد. ابحث في عمليات النقل وصفّها وابدأ التنزيلات الظاهرة أو أوقفها معًا.,Při odebrání přenosu se soubory ve výchozím nastavení zachovají. Zrušením výběru souborů zrušíte nový přenos. Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou.,"Filerne bevares nu som standard, når du fjerner en overførsel. Annullerer du filvalget, fjernes den nye overførsel. Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang.","Beim Entfernen bleiben Dateien standardmäßig erhalten. Wenn Sie die Dateiauswahl abbrechen, wird der neue Auftrag verworfen. Suchen und filtern Sie Übertragungen. Starten oder stoppen Sie alle angezeigten Downloads zusammen.",Ahora se conservan los archivos al quitar una transferencia de forma predeterminada. Cancelar la selección descarta la transferencia nueva. Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.,Siirron poistaminen säilyttää nyt tiedostot oletusarvoisesti. Tiedostovalinnan peruminen hylkää uuden siirron. Hae ja suodata siirtoja. Käynnistä tai pysäytä näkyvät lataukset kerralla.,Retirer un transfert conserve désormais les fichiers par défaut. Annuler la sélection des fichiers abandonne le nouveau transfert. Recherchez et filtrez les transferts. Démarrez ou arrêtez tous les téléchargements affichés.,ट्रांसफ़र हटाने पर अब फ़ाइलें डिफ़ॉल्ट रूप से सुरक्षित रहती हैं। फ़ाइल चयन रद्द करने पर नया ट्रांसफ़र भी रद्द हो जाता है। ट्रांसफ़र खोजें और फ़िल्टर करें। दिखाई दे रहे डाउनलोड एक साथ शुरू या बंद करें।,Az átvitel eltávolításakor a fájlok alapértelmezés szerint megmaradnak. A fájlválasztás megszakítása törli az új átvitelt. Keressen és szűrjön az átvitelek között. Egyszerre indíthatja vagy leállíthatja a látható letöltéseket.,Berkas kini disimpan secara default saat transfer dihapus. Membatalkan pemilihan berkas akan membatalkan transfer baru. Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus.,Ora i file vengono conservati per impostazione predefinita quando rimuovi un trasferimento. Annullando la selezione dei file annulli il nuovo trasferimento. Cerca e filtra i trasferimenti. Avvia o interrompi insieme i download visibili.,転送を削除しても、初期設定ではファイルが残ります。ファイル選択をキャンセルすると新しい転送も取り消されます。 転送を検索・絞り込み、表示中のダウンロードをまとめて開始または停止できます。,전송을 제거해도 기본적으로 파일이 유지됩니다. 파일 선택을 취소하면 새 전송도 취소됩니다. 전송을 검색하고 필터링하세요. 표시된 다운로드를 한꺼번에 시작하거나 중지할 수 있습니다.,"Filene beholdes nå som standard når du fjerner en overføring. Avbryter du filvalget, avbrytes den nye overføringen. Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig.","Bij het verwijderen van een overdracht blijven je bestanden nu standaard behouden. Annuleer je de bestandskeuze, dan vervalt de nieuwe overdracht. Zoek en filter overdrachten. Start of stop de zichtbare downloads tegelijk.",Usunięcie transferu domyślnie zachowuje pliki. Anulowanie wyboru plików powoduje anulowanie nowego transferu. Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie.,Agora os arquivos são mantidos por padrão ao remover uma transferência. Cancelar a seleção de arquivos descarta a nova transferência. Pesquise e filtre transferências. Inicie ou interrompa todos os downloads visíveis de uma só vez.,Fișierele sunt acum păstrate implicit când elimini un transfer. Anularea selecției fișierelor anulează noul transfer. Caută și filtrează transferurile. Pornește sau oprește simultan descărcările afișate.,"При удалении раздачи из списка файлы по умолчанию остаются на диске. Если отменить выбор файлов, новая раздача не добавится. Ищите и фильтруйте раздачи. Запускайте и останавливайте все загрузки в текущем списке одной кнопкой.",เมื่อนำรายการออก ระบบจะเก็บไฟล์ไว้โดยค่าเริ่มต้น การยกเลิกการเลือกไฟล์จะยกเลิกรายการใหม่ด้วย ค้นหาและกรองรายการ เริ่มหรือหยุดรายการที่แสดงพร้อมกันได้,Bir aktarımı kaldırdığınızda dosyalar artık varsayılan olarak korunur. Dosya seçimini iptal ederseniz yeni aktarım da iptal edilir. Aktarımları arayın ve filtreleyin. Görünen indirmeleri birlikte başlatın veya durdurun.,"Giờ đây, các tệp được giữ lại theo mặc định khi bạn xóa tác vụ. Hủy chọn tệp sẽ hủy tác vụ mới. Tìm và lọc các lượt truyền. Bắt đầu hoặc dừng tất cả bản tải xuống đang hiển thị cùng lúc.",移除任务时默认保留文件。取消文件选择时，新的下载任务也会取消。 搜索和筛选任务，一键启动或停止当前显示的下载任务。
 Feature1,700,Text,Open magnet links from your browser,Open magnet links from your browser,فتح روابط magnet من المتصفح,Otevírání magnet odkazů z prohlížeče,Åbn magnetlinks fra browseren,Magnet-Links direkt aus dem Browser öffnen,Abre enlaces magnet desde el navegador,Avaa magnet-linkit selaimesta,Ouvrir les liens magnet depuis le navigateur,ब्राउज़र से मैग्नेट लिंक खोलें,Magnet linkek megnyitása a böngészőből,Buka tautan magnet dari browser,Apri i link magnet dal browser,ブラウザーからマグネットリンクを開く,브라우저에서 마그넷 링크 열기,Åpne magnetlenker fra nettleseren,Magnetlinks openen vanuit de browser,Otwieranie linków magnet z przeglądarki,Abra links magnet pelo navegador,Deschideți linkuri magnet din browser,Открытие magnet-ссылок из браузера,เปิดลิงก์แม็กเน็ตจากเบราว์เซอร์,Magnet bağlantılarını tarayıcıdan açma,Mở liên kết magnet từ trình duyệt,从浏览器打开磁力链接
 Feature2,701,Text,Open .torrent files from File Explorer,Open .torrent files from File Explorer,فتح ملفات .torrent من مستكشف الملفات,Otevírání souborů .torrent z Průzkumníka souborů,Åbn .torrent-filer fra Stifinder,.torrent-Dateien aus dem Datei-Explorer öffnen,Abre archivos .torrent desde el Explorador de archivos,Avaa .torrent-tiedostot Resurssienhallinnasta,Ouvrir les fichiers .torrent depuis l'Explorateur de fichiers,फ़ाइल एक्सप्लोरर से .torrent फ़ाइलें खोलें,.torrent fájlok megnyitása a Fájlkezelőből,Buka file .torrent dari File Explorer,Apri i file .torrent da Esplora file,エクスプローラーから .torrent ファイルを開く,파일 탐색기에서 .torrent 파일 열기,Åpne .torrent-filer fra Filutforsker,.torrent-bestanden openen vanuit Verkenner,Otwieranie plików .torrent z Eksploratora plików,Abra arquivos .torrent pelo Explorador de Arquivos,Deschideți fișiere .torrent din Explorer,Открытие файлов .torrent из Проводника,เปิดไฟล์ .torrent จาก File Explorer,.torrent dosyalarını Dosya Gezgini'nden açma,Mở tệp .torrent từ File Explorer,从文件资源管理器打开 .torrent 文件
 Feature3,702,Text,"Live speeds, peers, seeds and ETA","Live speeds, peers, seeds and ETA",السرعة والنظراء والبذور والوقت المتبقي مباشرةً,"Rychlost, peery, seedy a zbývající čas v reálném čase","Live hastighed, peers, seeds og resterende tid","Live-Geschwindigkeit, Peers, Seeds und Restzeit","Velocidad, pares, semillas y tiempo restante en directo","Reaaliaikainen nopeus, peerit, seedit ja jäljellä oleva aika","Débits, pairs, seeds et temps restant en direct","लाइव स्पीड, पीयर, सीड और बचा हुआ समय","Élő sebesség, peerek, seedek és hátralévő idő","Kecepatan, peer, seed, dan sisa waktu secara langsung","Velocità, peer, seed e tempo rimanente in tempo reale",速度、ピア、シード、残り時間をリアルタイム表示,"실시간 속도, 피어, 시드, 남은 시간","Direkte hastighet, peers, seeds og gjenstående tid","Live snelheid, peers, seeds en resterende tijd","Prędkość, peery, seedy i pozostały czas na żywo","Velocidade, peers, seeds e tempo restante ao vivo","Viteză, peeri, seederi și timp rămas în timp real","Скорость, пиры, сиды и оставшееся время в реальном времени",ความเร็ว เพียร์ ซีด และเวลาที่เหลือแบบเรียลไทม์,"Canlı hız, peer, seed ve kalan süre","Tốc độ, peer, seed và thời gian còn lại trực tiếp",实时显示速度、对等方、种子数和剩余时间
-Feature4,703,Text,"Pause, resume or stop all transfers at once","Pause, resume or stop all transfers at once",إيقاف كل عمليات النقل مؤقتًا أو استئنافها أو إيقافها دفعةً واحدة,"Pozastavení, obnovení a zastavení všech přenosů najednou","Sæt alle overførsler på pause, genoptag eller stop dem på én gang","Alle Übertragungen auf einmal pausieren, fortsetzen oder stoppen","Pausa, reanuda o detén todas las transferencias a la vez","Keskeytä, jatka tai pysäytä kaikki siirrot kerralla","Mettre en pause, reprendre ou arrêter tous les transferts","सभी ट्रांसफ़र एक साथ रोकें, फिर शुरू करें या बंद करें","Minden átvitel szüneteltetése, folytatása vagy leállítása egyszerre","Jeda, lanjutkan, atau hentikan semua transfer sekaligus","Metti in pausa, riprendi o ferma tutti i trasferimenti",すべての転送をまとめて一時停止・再開・停止,"모든 전송을 한 번에 일시 중지, 재개, 중지","Sett alle overføringer på pause, gjenoppta eller stopp dem samtidig","Alle overdrachten tegelijk pauzeren, hervatten of stoppen","Wstrzymywanie, wznawianie i zatrzymywanie wszystkich transferów","Pause, retome ou pare todas as transferências de uma vez","Întrerupeți, reluați sau opriți toate transferurile deodată","Пауза, возобновление и остановка всех передач сразу",หยุดชั่วคราว ทำต่อ หรือหยุดการถ่ายโอนทั้งหมดพร้อมกัน,"Tüm aktarımları tek seferde duraklatma, sürdürme veya durdurma","Tạm dừng, tiếp tục hoặc dừng tất cả lượt truyền cùng lúc",一键暂停、恢复或停止全部传输
+Feature4,703,Text,Select individual files and see their total size before downloading,Select individual files and see their total size before downloading,اختر الملفات واعرف حجمها الإجمالي قبل التنزيل.,Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.,"Vælg filer og se den samlede størrelse, før du henter dem.",Wählen Sie Dateien aus und prüfen Sie vor dem Download die Gesamtgröße.,Elige los archivos y comprueba el tamaño total antes de descargar.,Valitse tiedostot ja tarkista yhteiskoko ennen latausta.,Choisissez les fichiers et vérifiez leur taille totale avant de télécharger.,डाउनलोड से पहले फ़ाइलें चुनें और उनका कुल आकार देखें।,"Letöltés előtt válassza ki a fájlokat, és ellenőrizze az összméretüket.",Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.,Scegli i file e controlla le dimensioni totali prima del download.,ダウンロード前にファイルを選択し、合計サイズを確認できます。,다운로드하기 전에 파일을 선택하고 전체 크기를 확인하세요.,Velg filer og se samlet størrelse før du laster ned.,Kies de bestanden en bekijk de totale grootte voordat je downloadt.,Wybierz pliki i sprawdź ich łączny rozmiar przed pobraniem.,Escolha os arquivos e confira o tamanho total antes de baixar.,Alege fișierele și verifică dimensiunea totală înainte de descărcare.,Выберите нужные файлы и узнайте их общий размер до начала загрузки.,เลือกไฟล์และดูขนาดรวมก่อนดาวน์โหลด,İndirmeden önce dosyaları seçin ve toplam boyutu görün.,Chọn tệp và xem tổng dung lượng trước khi tải xuống.,下载前可选择文件并查看总大小。
 Feature5,704,Text,Automatic resume after restart,Automatic resume after restart,استئناف تلقائي بعد إعادة التشغيل,Automatické obnovení po restartu,Automatisk genoptagelse efter genstart,Automatische Fortsetzung nach Neustart,Reanudación automática tras reiniciar,Automaattinen jatkaminen uudelleenkäynnistyksen jälkeen,Reprise automatique après redémarrage,रीस्टार्ट के बाद अपने-आप फिर शुरू,Automatikus folytatás újraindítás után,Lanjut otomatis setelah dimulai ulang,Ripresa automatica dopo il riavvio,再起動後の自動再開,다시 시작 후 자동 재개,Automatisk gjenopptak etter omstart,Automatisch hervatten na herstart,Automatyczne wznawianie po ponownym uruchomieniu,Retomada automática após reiniciar,Reluare automată după repornire,Автоматическое возобновление после перезапуска,ทำงานต่ออัตโนมัติหลังรีสตาร์ท,Yeniden başlatma sonrası otomatik devam,Tự tiếp tục sau khi khởi động lại,重启后自动恢复
 Feature6,705,Text,Global and per-torrent speed limits,Global and per-torrent speed limits,حدود سرعة عامة ولكل تورنت,Globální limity rychlosti i pro každý torrent,Globale hastighedsgrænser og grænser pr. torrent,Globale und torrentbezogene Geschwindigkeitslimits,Límites de velocidad globales y por torrent,Yleiset ja torrentkohtaiset nopeusrajat,Limites de débit globales et par torrent,कुल और हर टोरेंट के लिए स्पीड लिमिट,Globális és torrentenkénti sebességkorlátok,Batas kecepatan global dan per torrent,Limiti di velocità globali e per torrent,全体および torrent ごとの速度制限,전체 및 토렌트별 속도 제한,Globale hastighetsgrenser og grenser per torrent,Algemene en per-torrent snelheidslimieten,Globalne i indywidualne limity prędkości,Limites de velocidade globais e por torrent,Limite de viteză globale și pentru fiecare torrent,Общие и отдельные ограничения скорости,จำกัดความเร็วแบบรวมและแยกตามทอร์เรนต์,Genel ve torrent başına hız sınırları,Giới hạn tốc độ chung và cho từng torrent,全局和单个种子限速
 Feature7,706,Text,Download queue and seeding limits,Download queue and seeding limits,قائمة انتظار للتنزيل وحدود للمشاركة,Fronta stahování a limity sdílení,Downloadkø og seed-grænser,Download-Warteschlange und Seed-Limits,Cola de descargas y límites de siembra,Latausjono ja jakamisrajat,File d'attente et limites de partage,डाउनलोड कतार और सीडिंग सीमा,Letöltési sor és seedelési korlátok,Antrean unduhan dan batas seeding,Coda di download e limiti di condivisione,ダウンロードの順番待ちとシードの上限,다운로드 대기열과 시딩 제한,Nedlastingskø og delingsgrenser,Downloadwachtrij en seedlimieten,Kolejka pobierania i limity seedowania,Fila de downloads e limites de compartilhamento,Coadă de descărcare și limite de partajare,Очередь загрузок и ограничения раздачи,คิวดาวน์โหลดและขีดจำกัดการซีด,İndirme kuyruğu ve paylaşım sınırları,Hàng đợi tải xuống và giới hạn seed,下载队列和做种上限
@@ -592,6 +593,13 @@ Feature11,710,Text,"Light, dark and system themes","Light, dark and system theme
 Feature12,711,Text,"24 languages, native x64 and ARM64","24 languages, native x64 and ARM64",24 لغة، ودعم أصلي لـ x64 وARM64,"24 jazyků, nativně x64 a ARM64","24 sprog, native x64 og ARM64","24 Sprachen, nativ für x64 und ARM64","24 idiomas, nativo x64 y ARM64","24 kieltä, natiivisti x64 ja ARM64","24 langues, natif x64 et ARM64","24 भाषाएँ, x64 और ARM64 के लिए नेटिव","24 nyelv, natív x64 és ARM64","24 bahasa, asli x64 dan ARM64","24 lingue, nativo x64 e ARM64",24 言語、x64 と ARM64 にネイティブ対応,"24개 언어, x64 및 ARM64 네이티브","24 språk, native x64 og ARM64","24 talen, native x64 en ARM64","24 języki, natywnie x64 i ARM64","24 idiomas, nativo x64 e ARM64","24 de limbi, nativ x64 și ARM64","24 языка, нативно для x64 и ARM64",24 ภาษา รองรับ x64 และ ARM64 แบบเนทีฟ,"24 dil, yerel x64 ve ARM64","24 ngôn ngữ, gốc x64 và ARM64",24 种语言，原生支持 x64 和 ARM64
 Feature13,712,Text,"No ads, analytics or account","No ads, analytics or account",بلا إعلانات أو تحليلات أو حساب,"Bez reklam, analytiky a účtu","Ingen reklamer, analyse eller konto","Keine Werbung, keine Analyse, kein Konto","Sin anuncios, análisis ni cuenta","Ei mainoksia, analytiikkaa tai tiliä","Sans publicité, statistiques ni compte","कोई विज्ञापन, एनालिटिक्स या खाता नहीं","Nincs reklám, elemzés vagy fiók","Tanpa iklan, analitik, atau akun","Niente pubblicità, statistiche o account",広告・分析・アカウントなし,"광고, 분석, 계정 없음","Ingen reklame, analyse eller konto","Geen advertenties, analyse of account","Bez reklam, analityki i konta","Sem anúncios, coleta de dados ou conta","Fără reclame, analize sau cont","Без рекламы, аналитики и аккаунта",ไม่มีโฆษณา ไม่มีการวิเคราะห์ ไม่ต้องมีบัญชี,"Reklam, analiz ve hesap yok","Không quảng cáo, phân tích hay tài khoản",无广告、无数据分析、无需账号
 Feature14,713,Text,Free and open source,Free and open source,مجاني ومفتوح المصدر,Zdarma a open source,Gratis og open source,Kostenlos und Open Source,Gratis y de código abierto,Ilmainen ja avoin lähdekoodi,Gratuit et open source,मुफ़्त और ओपन सोर्स,Ingyenes és nyílt forráskódú,Gratis dan open source,Gratuito e open source,無料でオープンソース,무료 오픈 소스,Gratis og åpen kildekode,Gratis en opensource,Darmowy i otwartoźródłowy,Grátis e de código aberto,Gratuit și open source,Бесплатно и с открытым исходным кодом,ฟรีและโอเพนซอร์ส,Ücretsiz ve açık kaynak,Miễn phí và mã nguồn mở,免费开源
+SearchTerm1,900,Text,torrent downloader,torrent downloader,تحميل تورنت,stahování torrentů,hent torrents,Torrent herunterladen,descargar torrents,lataa torrent,télécharger torrent,टोरेंट डाउनलोड,torrent letöltés,unduh torrent,scaricare torrent,トレントダウンロード,토렌트 다운로드,last ned torrent,torrents downloaden,pobieranie torrentów,baixar torrent,descarcă torrent,скачать торрент,ดาวน์โหลดทอร์เรนต์,torrent indir,tải torrent,种子下载
+SearchTerm2,901,Text,bittorrent,bittorrent,فتح تورنت,otevřít torrent,åbn torrent,Torrent öffnen,abrir torrent,avaa torrent,ouvrir torrent,टोरेंट खोलें,torrent megnyitása,buka torrent,aprire torrent,トレントを開く,토렌트 열기,åpne torrent,torrent openen,otwórz torrent,abrir torrent,deschide torrent,открыть торрент,เปิดไฟล์ทอร์เรนต์,torrent aç,mở torrent,打开种子
+SearchTerm3,902,Text,magnet link,magnet link,ملف تورنت,torrent klient,torrentklient,Torrent-Client,cliente torrent,torrent-asiakas,client torrent,टोरेंट क्लाइंट,torrent kliens,klien torrent,client torrent,トレントクライアント,토렌트 클라이언트,torrentklient,torrentclient,klient torrent,cliente torrent,client torrent,торрент клиент,ไคลเอนต์ทอร์เรนต์,torrent istemcisi,ứng dụng torrent,BT客户端
+SearchTerm4,903,Text,torrent file opener,torrent file opener,رابط مغناطيسي,magnet odkaz,magnetlink,Magnet-Link,enlace magnet,magnet-linkki,lien magnet,मैग्नेट लिंक,magnet hivatkozás,tautan magnet,collegamento magnet,マグネットリンク,마그넷 링크,magnetlenke,magnetlink,link magnet,link magnético,link magnet,магнет-ссылка,ลิงก์แม่เหล็ก,magnet bağlantısı,liên kết magnet,磁力链接
+SearchTerm5,904,Text,p2p download,p2p download,مدير تورنت,správce torrentů,torrentstyring,Torrent-Verwaltung,gestor de torrents,torrent-lataus,gestionnaire de torrents,टोरेंट मैनेजर,torrentkezelő,pengelola torrent,gestione torrent,トレント管理,토렌트 관리,torrentbehandling,torrentbeheer,menedżer torrentów,gerenciador de torrents,manager de torrente,загрузчик торрентов,จัดการทอร์เรนต์,torrent yöneticisi,quản lý torrent,下载管理
+SearchTerm6,905,Text,torrent manager,torrent manager,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent,bittorrent
+SearchTerm7,906,Text,torrent seeding,torrent seeding,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download,p2p download
 StoreLogo300x300,602,Relative path (or URL to file in Partner Center),microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png,microsoft-store/assets/StoreLogo300x300.png
 StoreLogoOverride150x150,604,Relative path (or URL to file in Partner Center),microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png,microsoft-store/assets/StoreLogo150x150.png
 StoreLogoOverride71x71,605,Relative path (or URL to file in Partner Center),microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png,microsoft-store/assets/StoreLogo71x71.png

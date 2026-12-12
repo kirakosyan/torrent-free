@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Introdu linkul magnet aici...</value>
+    <value>Link magnet</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Descarcă</value>
@@ -171,7 +171,7 @@
     <value>Nicio descărcare încă</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Adăugați un link magnet pentru a începe.</value>
+    <value>Lipește un link magnet sau deschide un fișier .torrent pentru a alege ce descarci.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Primit</value>
@@ -266,7 +266,7 @@
     <value>Eliminați torrent</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Se pot șterge doar fișierele pe care aplicația a înregistrat că le-a creat. Fișierele existente și cele descărcate cu versiuni anterioare pot necesita ștergere manuală.</value>
+    <value>Eliminarea transferului păstrează fișierele. Selectează doar ce vrei să ștergi definitiv. Fișierele neverificate vor fi păstrate.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Ștergeți fișierul .torrent de pe disc</value>
@@ -295,7 +295,7 @@
     <value>Asociați fișiere .torrent</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Doriți să deschideți fișiere .torrent cu Torrent Client în mod prestabilit?</value>
+    <value>Doriți să deschideți fișiere .torrent cu Torrent Client App în mod prestabilit?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Da</value>
@@ -304,10 +304,10 @@
     <value>Nu</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Despre Torrent Client</value>
+    <value>Despre Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Utilizarea Torrent Client este gratuită.</value>
+    <value>Utilizarea Torrent Client App este gratuită.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Versiune</value>
@@ -325,7 +325,7 @@
     <value>Susține proiectul</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Sprijinul tău voluntar pe Patreon ajută la finanțarea dezvoltării, a corectării erorilor și a îmbunătățirilor. Îți mulțumim că susții Torrent Free!</value>
+    <value>Sprijinul tău voluntar pe Patreon ajută la finanțarea dezvoltării, a corectării erorilor și a îmbunătățirilor. Îți mulțumim că susții Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Susține pe Patreon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Un alt torrent folosește această destinație. Alegeți alt dosar pentru descărcări.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Torrentul conține o cale de fișier sau o legătură nesigură.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Introduceți din nou parola proxy în setări.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>fișiere</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Copiază rezumatul diagnosticului</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Acțiunile se aplică doar descărcărilor afișate.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Stare</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Nume</value>
+  </data>
 </root>

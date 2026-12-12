@@ -1,5 +1,9 @@
 # Google Play listing
 
+## Version 1.26.0
+
+Preparing Windows package 1.26.0.0 and Android build 34. [Release details](../microsoft-store/release-notes-1.26.0.md)
+
 Package `com.torrentfree.app`, listed as **Torrent Client - Downloader**.
 
 ## Version 1.25.3

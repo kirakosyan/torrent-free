@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Enter magnet link here...</value>
+    <value>Magnet link</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Download</value>
@@ -171,7 +171,7 @@
     <value>No downloads yet</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Add a magnet link to get started.</value>
+    <value>Paste a magnet link or open a .torrent file to choose what to download.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Down</value>
@@ -266,7 +266,7 @@
     <value>Remove torrent</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Only files recorded as created by the app can be deleted. Existing files and downloads from older versions may need to be removed manually.</value>
+    <value>Removing this transfer keeps your files. Select only what you want to delete permanently. Unverified files are kept.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Delete .torrent file from disk</value>
@@ -295,7 +295,7 @@
     <value>Associate .torrent files</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Do you want to open .torrent files with Torrent Client by default?</value>
+    <value>Do you want to open .torrent files with Torrent Client App by default?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Yes</value>
@@ -304,10 +304,10 @@
     <value>No</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>About Torrent Client</value>
+    <value>About Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client is free to use.</value>
+    <value>Torrent Client App is free to use.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Version</value>
@@ -325,7 +325,7 @@
     <value>Support the project</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Your optional support on Patreon helps fund development, bug fixes, and improvements. Thank you for supporting Torrent Free!</value>
+    <value>Your optional support on Patreon helps fund development, bug fixes, and improvements. Thank you for supporting Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Support on Patreon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Another torrent uses this destination. Choose a different download folder.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>This torrent contains an unsafe file path or link.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Re-enter the proxy password in Settings.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Copy diagnostic summary</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>These actions affect only the downloads shown.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Name</value>
+  </data>
 </root>

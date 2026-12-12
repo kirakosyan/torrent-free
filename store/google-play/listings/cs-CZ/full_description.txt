@@ -1,9 +1,10 @@
-Torrent Client je bezplatná open-source aplikace BitTorrent a stahovač torrentů pro Android. Klepněte na magnet odkaz v prohlížeči nebo otevřete soubor .torrent a stahování začne. Žádné reklamy, žádný účet, žádné přibalené nabídky.
+Stahujte torrenty bez reklam a bez účtu.
 
 Stahování a sdílení
 • Otevírejte magnet odkazy a soubory .torrent z prohlížeče, správce souborů a dalších aplikací.
+• Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.
 • Sledujte průběh, rychlost stahování a odesílání, seedy, peery a zbývající čas.
-• Spouštějte, pozastavujte, zastavujte a odebírejte přenosy jednotlivě nebo všechny najednou.
+• Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou.
 • Stahování pokračuje na pozadí s oznámením o průběhu.
 • Probíhající přenosy se po restartu automaticky obnoví.
 

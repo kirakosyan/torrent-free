@@ -1,13 +1,13 @@
 {
   "version_label": "Versión",
-  "ms_short": "Descarga torrents y enlaces magnet en Windows sin anuncios, sin cuenta y sin análisis de uso. Haz clic en un enlace magnet en el navegador y se abre directamente en la app. Limita la velocidad, pon descargas en cola y elige dónde guardar los archivos.",
-  "intro_ms": "Torrent Client App es un cliente BitTorrent y descargador de torrents gratuito y de código abierto para Windows 10 y 11. Haz clic en un enlace magnet en el navegador o doble clic en un archivo .torrent y la descarga comienza. Sin anuncios, sin cuenta y sin ofertas añadidas.",
-  "intro_play": "Torrent Client es una app BitTorrent y descargador de torrents gratuito y de código abierto para Android. Toca un enlace magnet en el navegador o abre un archivo .torrent y la descarga comienza. Sin anuncios, sin cuenta y sin ofertas añadidas.",
+  "ms_short": "Descarga torrents sin anuncios ni cuenta. Abre enlaces magnet desde el navegador y archivos .torrent desde el Explorador de archivos. Elige los archivos y comprueba el tamaño total antes de descargar.",
+  "intro_ms": "Descarga torrents sin anuncios ni cuenta. Gratis y de código abierto.",
+  "intro_play": "Descarga torrents sin anuncios ni cuenta.",
   "h_download": "Descarga y comparte",
   "b_open_ms": "Abre enlaces magnet desde el navegador y archivos .torrent desde el Explorador de archivos.",
   "b_open_play": "Abre enlaces magnet y archivos .torrent desde el navegador, el gestor de archivos y otras apps.",
   "b_stats": "Consulta el progreso, la velocidad de bajada y subida, las semillas, los pares y el tiempo restante.",
-  "b_controls": "Inicia, pausa, detén y elimina transferencias de una en una o todas a la vez.",
+  "b_controls": "Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.",
   "b_background_play": "Las descargas siguen en segundo plano con una notificación de progreso.",
   "b_resume": "Las transferencias en curso se reanudan automáticamente tras un reinicio.",
   "h_control": "Tú tienes el control",
@@ -31,7 +31,7 @@
     "Abre enlaces magnet desde el navegador",
     "Abre archivos .torrent desde el Explorador de archivos",
     "Velocidad, pares, semillas y tiempo restante en directo",
-    "Pausa, reanuda o detén todas las transferencias a la vez",
+    "Elige los archivos y comprueba el tamaño total antes de descargar.",
     "Reanudación automática tras reiniciar",
     "Límites de velocidad globales y por torrent",
     "Cola de descargas y límites de siembra",
@@ -44,22 +44,19 @@
     "Gratis y de código abierto"
   ],
   "play_title": "Cliente torrent - Descargador",
-  "play_short": "Descargador torrent sin anuncios: enlaces magnet, archivos .torrent, solo Wi-Fi",
-  "notes_ms": "La app ahora muestra el nombre Torrent Client en todos los idiomas, con mejoras de estabilidad.",
+  "play_short": "Descarga torrents sin anuncios ni cuenta.",
+  "notes_ms": "Ahora se conservan los archivos al quitar una transferencia de forma predeterminada. Cancelar la selección descarta la transferencia nueva. Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.",
   "notes_play": [
-    "Toca enlaces magnet y archivos .torrent en el navegador u otras apps para abrirlos en Torrent Client.",
-    "Las transferencias en curso se reanudan automáticamente tras un reinicio.",
-    "Modo solo Wi-Fi y opción para mantener el dispositivo activo en transferencias largas.",
-    "Pausa, eliminación de archivos y recuperación de descargas más fiables.",
-    "La contraseña del proxy se guarda en almacenamiento seguro."
+    "Ahora se conservan los archivos al quitar una transferencia de forma predeterminada. Cancelar la selección descarta la transferencia nueva.",
+    "Busca y filtra transferencias. Inicia o detén juntas las descargas visibles."
   ],
   "captions_windows": [
-    "Descarga torrents y enlaces magnet con velocidad, pares y tiempo restante en directo",
-    "Varias descargas a la vez y siembra al terminar",
-    "Modo solo Wi-Fi, 24 idiomas, temas y tu propia carpeta de descargas",
-    "Límites de velocidad, cola y siembra, y proxy SOCKS5",
-    "Tema claro u oscuro, o el de Windows",
-    "Disponible en 24 idiomas"
+    "Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.",
+    "Elige los archivos y comprueba el tamaño total antes de descargar.",
+    "Consulta el progreso, la velocidad de bajada y subida, las semillas, los pares y el tiempo restante.",
+    "Buscar descargas · Filtrar descargas",
+    "Completado · Mostrar en carpeta",
+    "Modo solo Wi-Fi · Tema del sistema, claro y oscuro, y 24 idiomas de interfaz."
   ],
   "captions_android": [
     "Descargas rápidas con velocidad, pares y tiempo restante",
@@ -68,5 +65,15 @@
     "Límites de velocidad, cola y siembra",
     "Temas claro y oscuro",
     "Disponible en 24 idiomas"
+  ],
+  "b_selection": "Elige los archivos y comprueba el tamaño total antes de descargar.",
+  "search_terms": [
+    "descargar torrents",
+    "abrir torrent",
+    "cliente torrent",
+    "enlace magnet",
+    "gestor de torrents",
+    "bittorrent",
+    "p2p download"
   ]
 }

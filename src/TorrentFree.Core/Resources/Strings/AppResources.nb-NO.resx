@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Skriv inn magnetlink her...</value>
+    <value>Magnetlenke</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Last ned</value>
@@ -171,7 +171,7 @@
     <value>Ingen nedlastinger ennå</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Legg til en magnetlenke for å komme i gang.</value>
+    <value>Lim inn en magnetlenke eller åpne en .torrent-fil for å velge hva du vil laste ned.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Ned</value>
@@ -266,7 +266,7 @@
     <value>Fjern torrent</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Bare filer som appen har registrert at den selv har opprettet, kan slettes. Eksisterende filer og nedlastinger fra eldre versjoner må kanskje slettes manuelt.</value>
+    <value>Filene beholdes når du fjerner overføringen. Merk bare det du vil slette permanent. Filer som ikke kan bekreftes, beholdes.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Slett .torrent fil fra disken</value>
@@ -295,7 +295,7 @@
     <value>Tilknytt .torrent filer</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Vil du åpne .torrent filer med Torrent Client som standard?</value>
+    <value>Vil du åpne .torrent filer med Torrent Client App som standard?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Ja</value>
@@ -304,10 +304,10 @@
     <value>Nei</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Om Torrent Client</value>
+    <value>Om Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client er gratis å bruke.</value>
+    <value>Torrent Client App er gratis å bruke.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Versjon</value>
@@ -325,7 +325,7 @@
     <value>Støtt prosjektet</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Din frivillige støtte på Patreon bidrar til å finansiere utvikling, feilrettinger og forbedringer. Takk for at du støtter Torrent Free!</value>
+    <value>Din frivillige støtte på Patreon bidrar til å finansiere utvikling, feilrettinger og forbedringer. Takk for at du støtter Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Støtt på Patreon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>En annen torrent bruker denne plasseringen. Velg en annen nedlastingsmappe.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Torrenten inneholder en usikker filbane eller lenke.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Skriv inn passordet til mellomtjeneren på nytt i innstillingene.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>filer</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Kopier diagnosesammendrag</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Handlingene gjelder bare nedlastingene som vises.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Navn</value>
+  </data>
 </root>

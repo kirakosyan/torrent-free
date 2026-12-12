@@ -1,13 +1,13 @@
 {
   "version_label": "Versi",
-  "ms_short": "Unduh torrent dan tautan magnet di Windows tanpa iklan, tanpa akun, dan tanpa analitik. Klik tautan magnet di browser dan tautan langsung terbuka di aplikasi. Atur batas kecepatan, antrekan unduhan, dan pilih lokasi penyimpanan file.",
-  "intro_ms": "Torrent Client App adalah klien BitTorrent dan pengunduh torrent gratis dan open source untuk Windows 10 dan 11. Klik tautan magnet di browser atau klik dua kali file .torrent, dan unduhan langsung dimulai. Tanpa iklan, tanpa akun, tanpa tawaran tambahan.",
-  "intro_play": "Torrent Client adalah aplikasi BitTorrent dan pengunduh torrent gratis dan open source untuk Android. Ketuk tautan magnet di browser atau buka file .torrent, dan unduhan langsung dimulai. Tanpa iklan, tanpa akun, tanpa tawaran tambahan.",
+  "ms_short": "Unduh torrent tanpa iklan atau akun. Buka tautan magnet dari browser dan file .torrent dari File Explorer. Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.",
+  "intro_ms": "Unduh torrent tanpa iklan atau akun. Gratis dan open source.",
+  "intro_play": "Unduh torrent tanpa iklan atau akun.",
   "h_download": "Unduh dan seeding",
   "b_open_ms": "Buka tautan magnet dari browser dan file .torrent dari File Explorer.",
   "b_open_play": "Buka tautan magnet dan file .torrent dari browser, pengelola file, dan aplikasi lain.",
   "b_stats": "Lihat progres, kecepatan unduh dan unggah, seed, peer, dan sisa waktu.",
-  "b_controls": "Mulai, jeda, hentikan, dan hapus transfer satu per satu atau sekaligus.",
+  "b_controls": "Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus.",
   "b_background_play": "Unduhan tetap berjalan di latar belakang dengan notifikasi progres.",
   "b_resume": "Transfer yang sedang berjalan otomatis dilanjutkan setelah aplikasi dimulai ulang.",
   "h_control": "Kendali penuh",
@@ -31,7 +31,7 @@
     "Buka tautan magnet dari browser",
     "Buka file .torrent dari File Explorer",
     "Kecepatan, peer, seed, dan sisa waktu secara langsung",
-    "Jeda, lanjutkan, atau hentikan semua transfer sekaligus",
+    "Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.",
     "Lanjut otomatis setelah dimulai ulang",
     "Batas kecepatan global dan per torrent",
     "Antrean unduhan dan batas seeding",
@@ -44,22 +44,19 @@
     "Gratis dan open source"
   ],
   "play_title": "Klien Torrent - Pengunduh",
-  "play_short": "Pengunduh torrent tanpa iklan: tautan magnet, file .torrent, mode khusus Wi-Fi",
-  "notes_ms": "Aplikasi kini menampilkan nama Torrent Client di semua bahasa, dengan peningkatan stabilitas.",
+  "play_short": "Unduh torrent tanpa iklan atau akun.",
+  "notes_ms": "Berkas kini disimpan secara default saat transfer dihapus. Membatalkan pemilihan berkas akan membatalkan transfer baru. Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus.",
   "notes_play": [
-    "Ketuk tautan magnet dan file .torrent di browser atau aplikasi lain untuk membukanya di Torrent Client.",
-    "Transfer yang sedang berjalan otomatis dilanjutkan setelah dimulai ulang.",
-    "Mode khusus Wi-Fi dan opsi untuk menjaga perangkat tetap aktif saat transfer panjang.",
-    "Jeda, penghapusan file, dan pemulihan unduhan lebih andal.",
-    "Kata sandi proxy disimpan di penyimpanan aman."
+    "Berkas kini disimpan secara default saat transfer dihapus. Membatalkan pemilihan berkas akan membatalkan transfer baru.",
+    "Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus."
   ],
   "captions_windows": [
-    "Unduh torrent dan tautan magnet dengan kecepatan, peer, dan sisa waktu secara langsung",
-    "Beberapa unduhan sekaligus, lalu seeding setelah selesai",
-    "Mode khusus Wi-Fi, 24 bahasa, tema, dan folder unduhan pilihan Anda",
-    "Batas kecepatan, antrean, dan seeding, plus proxy SOCKS5",
-    "Tema terang atau gelap, atau ikuti Windows",
-    "Tersedia dalam 24 bahasa"
+    "Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus.",
+    "Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.",
+    "Lihat progres, kecepatan unduh dan unggah, seed, peer, dan sisa waktu.",
+    "Cari unduhan · Filter unduhan",
+    "Selesai · Tampilkan di folder",
+    "Mode khusus Wi-Fi · Tema sistem, terang, dan gelap, serta 24 bahasa antarmuka."
   ],
   "captions_android": [
     "Unduhan cepat dengan kecepatan, peer, dan sisa waktu",
@@ -68,5 +65,15 @@
     "Batas kecepatan, antrean, dan seeding",
     "Tema terang dan gelap",
     "Tersedia dalam 24 bahasa"
+  ],
+  "b_selection": "Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.",
+  "search_terms": [
+    "unduh torrent",
+    "buka torrent",
+    "klien torrent",
+    "tautan magnet",
+    "pengelola torrent",
+    "bittorrent",
+    "p2p download"
   ]
 }

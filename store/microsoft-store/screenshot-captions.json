@@ -1,194 +1,194 @@
 {
   "en-US": [
-    "Download torrents and magnet links with live speed, peers and ETA",
-    "Run several downloads at once and keep seeding when they finish",
-    "Wi-Fi-only mode, 24 languages, themes and your own download folder",
-    "Speed, queue and seeding limits, plus SOCKS5 proxy support",
-    "Light and dark themes, or follow Windows",
-    "Available in 24 languages"
+    "Search and filter larger queues. Start or stop visible transfers together, or pause and remove them individually.",
+    "Select individual files and see their total size before downloading",
+    "See progress, download and upload speed, seeds, peers and time remaining.",
+    "Search downloads · Filter downloads",
+    "Completed · Show in folder",
+    "Wi-Fi-only mode · System, light and dark themes, and 24 interface languages."
   ],
   "ar": [
-    "نزّل ملفات التورنت وروابط magnet مع عرض مباشر للسرعة والنظراء والوقت المتبقي",
-    "عدة تنزيلات في وقت واحد ومشاركة بعد اكتمالها",
-    "وضع Wi-Fi فقط و24 لغة وسمات ومجلد تنزيل من اختيارك",
-    "حدود للسرعة وقائمة الانتظار والمشاركة، ودعم SOCKS5",
-    "سمة فاتحة أو داكنة، أو اتبع إعدادات Windows",
-    "متوفر بـ 24 لغة"
+    "ابحث في عمليات النقل وصفّها وابدأ التنزيلات الظاهرة أو أوقفها معًا.",
+    "اختر الملفات واعرف حجمها الإجمالي قبل التنزيل.",
+    "تابع التقدم وسرعة التنزيل والرفع وعدد البذور والنظراء والوقت المتبقي.",
+    "البحث في التنزيلات · تصفية التنزيلات",
+    "مكتمل · إظهار في المجلد",
+    "وضع Wi-Fi فقط · سمة النظام والسمتان الفاتحة والداكنة، و24 لغة للواجهة."
   ],
   "cs-CZ": [
-    "Stahujte torrenty a magnet odkazy s rychlostí, peery a zbývajícím časem v reálném čase",
-    "Více stahování najednou a po dokončení sdílení",
-    "Režim pouze Wi-Fi, 24 jazyků, motivy a vlastní složka pro stahování",
-    "Limity rychlosti, fronty a sdílení a proxy SOCKS5",
-    "Světlý nebo tmavý motiv, případně podle Windows",
-    "K dispozici ve 24 jazycích"
+    "Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou.",
+    "Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.",
+    "Sledujte průběh, rychlost stahování a odesílání, seedy, peery a zbývající čas.",
+    "Hledat stahování · Filtrovat stahování",
+    "Dokončeno · Zobrazit ve složce",
+    "Režim pouze Wi-Fi · Systémový, světlý a tmavý motiv a 24 jazyků rozhraní."
   ],
   "da-DK": [
-    "Download torrents og magnetlinks med live hastighed, peers og resterende tid",
-    "Flere downloads på én gang og seeding bagefter",
-    "Kun Wi-Fi, 24 sprog, temaer og din egen downloadmappe",
-    "Grænser for hastighed, kø og seeding samt SOCKS5-proxy",
-    "Lyst eller mørkt tema, eller følg Windows",
-    "Fås på 24 sprog"
+    "Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang.",
+    "Vælg filer og se den samlede størrelse, før du henter dem.",
+    "Se fremskridt, download- og uploadhastighed, seeds, peers og resterende tid.",
+    "Søg i downloads · Filtrer downloads",
+    "Afsluttet · Vis i mappe",
+    "Tilstanden Kun Wi-Fi · System-, lyst og mørkt tema samt 24 sprog i brugerfladen."
   ],
   "de-DE": [
-    "Torrents und Magnet-Links mit Live-Geschwindigkeit, Peers und Restzeit herunterladen",
-    "Mehrere Downloads gleichzeitig – und danach weiter seeden",
-    "Nur-WLAN-Modus, 24 Sprachen, Designs und eigener Download-Ordner",
-    "Limits für Geschwindigkeit, Warteschlange und Seeding, plus SOCKS5-Proxy",
-    "Helles oder dunkles Design – oder wie Windows",
-    "In 24 Sprachen verfügbar"
+    "Suchen und filtern Sie Übertragungen. Starten oder stoppen Sie alle angezeigten Downloads zusammen.",
+    "Wählen Sie Dateien aus und prüfen Sie vor dem Download die Gesamtgröße.",
+    "Fortschritt, Download- und Upload-Geschwindigkeit, Seeds, Peers und Restzeit im Blick.",
+    "Downloads durchsuchen · Downloads filtern",
+    "Vollendet · Im Ordner anzeigen",
+    "Nur-WLAN-Modus · System-, helles und dunkles Design sowie 24 Oberflächensprachen."
   ],
   "es": [
-    "Descarga torrents y enlaces magnet con velocidad, pares y tiempo restante en directo",
-    "Varias descargas a la vez y siembra al terminar",
-    "Modo solo Wi-Fi, 24 idiomas, temas y tu propia carpeta de descargas",
-    "Límites de velocidad, cola y siembra, y proxy SOCKS5",
-    "Tema claro u oscuro, o el de Windows",
-    "Disponible en 24 idiomas"
+    "Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.",
+    "Elige los archivos y comprueba el tamaño total antes de descargar.",
+    "Consulta el progreso, la velocidad de bajada y subida, las semillas, los pares y el tiempo restante.",
+    "Buscar descargas · Filtrar descargas",
+    "Completado · Mostrar en carpeta",
+    "Modo solo Wi-Fi · Tema del sistema, claro y oscuro, y 24 idiomas de interfaz."
   ],
   "fi-FI": [
-    "Lataa torrentteja ja magnet-linkkejä – näet nopeuden, peerit ja jäljellä olevan ajan",
-    "Useita latauksia yhtä aikaa ja jakaminen valmistumisen jälkeen",
-    "Vain Wi-Fi -tila, 24 kieltä, teemat ja oma latauskansio",
-    "Nopeus-, jono- ja jakamisrajat sekä SOCKS5-välityspalvelin",
-    "Vaalea tai tumma teema tai Windowsin mukaan",
-    "Saatavilla 24 kielellä"
+    "Hae ja suodata siirtoja. Käynnistä tai pysäytä näkyvät lataukset kerralla.",
+    "Valitse tiedostot ja tarkista yhteiskoko ennen latausta.",
+    "Näe edistyminen, lataus- ja lähetysnopeus, seedit, peerit ja jäljellä oleva aika.",
+    "Hae latauksia · Suodata latauksia",
+    "Valmis · Näytä kansiossa",
+    "Vain Wi-Fi -tila · Järjestelmän, vaalea ja tumma teema sekä 24 käyttöliittymäkieltä."
   ],
   "fr": [
-    "Téléchargez torrents et liens magnet avec débits, pairs et temps restant en direct",
-    "Plusieurs téléchargements à la fois, puis partage automatique",
-    "Mode Wi-Fi uniquement, 24 langues, thèmes et dossier de téléchargement au choix",
-    "Limites de débit, de file d'attente et de partage, plus proxy SOCKS5",
-    "Thème clair ou sombre, ou celui de Windows",
-    "Disponible en 24 langues"
+    "Recherchez et filtrez les transferts. Démarrez ou arrêtez tous les téléchargements affichés.",
+    "Choisissez les fichiers et vérifiez leur taille totale avant de télécharger.",
+    "Suivez la progression, les débits de téléchargement et d'envoi, les seeds, les pairs et le temps restant.",
+    "Rechercher des téléchargements · Filtrer les téléchargements",
+    "Terminé · Afficher dans le dossier",
+    "Mode Wi-Fi uniquement · Thèmes système, clair et sombre, et 24 langues d'interface."
   ],
   "hi": [
-    "लाइव स्पीड, पीयर और बचे समय के साथ टोरेंट और मैग्नेट लिंक डाउनलोड करें",
-    "एक साथ कई डाउनलोड, पूरे होने पर सीडिंग",
-    "केवल Wi-Fi मोड, 24 भाषाएँ, थीम और अपना डाउनलोड फ़ोल्डर",
-    "स्पीड, कतार और सीडिंग सीमाएँ, साथ में SOCKS5 प्रॉक्सी",
-    "लाइट या डार्क थीम, या Windows के अनुसार",
-    "24 भाषाओं में उपलब्ध"
+    "ट्रांसफ़र खोजें और फ़िल्टर करें। दिखाई दे रहे डाउनलोड एक साथ शुरू या बंद करें।",
+    "डाउनलोड से पहले फ़ाइलें चुनें और उनका कुल आकार देखें।",
+    "प्रगति, डाउनलोड और अपलोड स्पीड, सीड, पीयर और बचा हुआ समय देखें।",
+    "डाउनलोड खोजें · डाउनलोड फ़िल्टर करें",
+    "पूर्ण · फोल्डर में दिखाएं",
+    "केवल Wi-Fi मोड · सिस्टम, लाइट और डार्क थीम, और 24 इंटरफ़ेस भाषाएँ।"
   ],
   "hu-HU": [
-    "Torrentek és magnet linkek letöltése élő sebességgel, peerekkel és hátralévő idővel",
-    "Több letöltés egyszerre, utána seedelés",
-    "Csak Wi-Fi mód, 24 nyelv, témák és saját letöltési mappa",
-    "Sebesség-, sor- és seedelési korlátok, valamint SOCKS5 proxy",
-    "Világos vagy sötét téma, vagy a Windows beállítása",
-    "24 nyelven elérhető"
+    "Keressen és szűrjön az átvitelek között. Egyszerre indíthatja vagy leállíthatja a látható letöltéseket.",
+    "Letöltés előtt válassza ki a fájlokat, és ellenőrizze az összméretüket.",
+    "Kövesse a haladást, a letöltési és feltöltési sebességet, a seedeket, a peereket és a hátralévő időt.",
+    "Letöltések keresése · Letöltések szűrése",
+    "Befejezve · Megjelenítés mappában",
+    "Csak Wi-Fi mód · Rendszer-, világos és sötét téma, valamint 24 felületi nyelv."
   ],
   "id": [
-    "Unduh torrent dan tautan magnet dengan kecepatan, peer, dan sisa waktu secara langsung",
-    "Beberapa unduhan sekaligus, lalu seeding setelah selesai",
-    "Mode khusus Wi-Fi, 24 bahasa, tema, dan folder unduhan pilihan Anda",
-    "Batas kecepatan, antrean, dan seeding, plus proxy SOCKS5",
-    "Tema terang atau gelap, atau ikuti Windows",
-    "Tersedia dalam 24 bahasa"
+    "Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus.",
+    "Pilih berkas dan lihat ukuran totalnya sebelum mengunduh.",
+    "Lihat progres, kecepatan unduh dan unggah, seed, peer, dan sisa waktu.",
+    "Cari unduhan · Filter unduhan",
+    "Selesai · Tampilkan di folder",
+    "Mode khusus Wi-Fi · Tema sistem, terang, dan gelap, serta 24 bahasa antarmuka."
   ],
   "it-IT": [
-    "Scarica torrent e link magnet con velocità, peer e tempo rimanente in tempo reale",
-    "Più download insieme e condivisione al termine",
-    "Solo Wi-Fi, 24 lingue, temi e la tua cartella di download",
-    "Limiti di velocità, coda e condivisione, più proxy SOCKS5",
-    "Tema chiaro o scuro, oppure quello di Windows",
-    "Disponibile in 24 lingue"
+    "Cerca e filtra i trasferimenti. Avvia o interrompi insieme i download visibili.",
+    "Scegli i file e controlla le dimensioni totali prima del download.",
+    "Controlla avanzamento, velocità di download e upload, seed, peer e tempo rimanente.",
+    "Cerca download · Filtra download",
+    "Completato · Mostra nella cartella",
+    "Modalità solo Wi-Fi · Tema di sistema, chiaro e scuro, e 24 lingue dell'interfaccia."
   ],
   "ja-JP": [
-    "torrent とマグネットリンクを、速度・ピア・残り時間を見ながらダウンロード",
-    "複数を同時にダウンロードし、完了後はそのままシード",
-    "Wi-Fi のみモード、24 言語、テーマ、保存先フォルダーの指定",
-    "速度・順番待ち・シードの上限と SOCKS5 プロキシ",
-    "ライトとダークのテーマ、または Windows に合わせる",
-    "24 言語に対応"
+    "転送を検索・絞り込み、表示中のダウンロードをまとめて開始または停止できます。",
+    "ダウンロード前にファイルを選択し、合計サイズを確認できます。",
+    "進行状況、ダウンロード・アップロード速度、シード数、ピア数、残り時間を表示します。",
+    "ダウンロードを検索 · ダウンロードを絞り込む",
+    "完了 · フォルダ内に表示",
+    "Wi-Fi のみモード · システム・ライト・ダークのテーマと、24 のインターフェース言語。"
   ],
   "ko-KR": [
-    "실시간 속도, 피어, 남은 시간을 보며 토렌트와 마그넷 링크 다운로드",
-    "여러 다운로드를 동시에, 완료 후에는 시딩",
-    "Wi-Fi 전용 모드, 24개 언어, 테마, 원하는 다운로드 폴더",
-    "속도·대기열·시딩 제한과 SOCKS5 프록시",
-    "라이트 또는 다크 테마, 혹은 Windows 설정 따르기",
-    "24개 언어 지원"
+    "전송을 검색하고 필터링하세요. 표시된 다운로드를 한꺼번에 시작하거나 중지할 수 있습니다.",
+    "다운로드하기 전에 파일을 선택하고 전체 크기를 확인하세요.",
+    "진행률, 다운로드 및 업로드 속도, 시드, 피어, 남은 시간을 확인하세요.",
+    "다운로드 검색 · 다운로드 필터",
+    "완료 · 폴더에 표시",
+    "Wi-Fi 전용 모드 · 시스템, 라이트, 다크 테마와 24개 인터페이스 언어."
   ],
   "nb-NO": [
-    "Last ned torrenter og magnetlenker med direkte hastighet, peers og gjenstående tid",
-    "Flere nedlastinger samtidig og deling etterpå",
-    "Bare Wi-Fi, 24 språk, temaer og din egen nedlastingsmappe",
-    "Grenser for hastighet, kø og deling, pluss SOCKS5-proxy",
-    "Lyst eller mørkt tema, eller følg Windows",
-    "Tilgjengelig på 24 språk"
+    "Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig.",
+    "Velg filer og se samlet størrelse før du laster ned.",
+    "Se fremdrift, nedlastings- og opplastingshastighet, seeds, peers og gjenstående tid.",
+    "Søk i nedlastinger · Filtrer nedlastinger",
+    "Fullført · Vis i mappe",
+    "Modusen Bare Wi-Fi · System-, lyst og mørkt tema, og 24 språk i grensesnittet."
   ],
   "nl-NL": [
-    "Download torrents en magnetlinks met live snelheid, peers en resterende tijd",
-    "Meerdere downloads tegelijk, daarna automatisch seeden",
-    "Alleen wifi, 24 talen, thema's en je eigen downloadmap",
-    "Limieten voor snelheid, wachtrij en seeden, plus SOCKS5-proxy",
-    "Licht of donker thema, of volg Windows",
-    "Beschikbaar in 24 talen"
+    "Zoek en filter overdrachten. Start of stop de zichtbare downloads tegelijk.",
+    "Kies de bestanden en bekijk de totale grootte voordat je downloadt.",
+    "Bekijk voortgang, download- en uploadsnelheid, seeds, peers en resterende tijd.",
+    "Downloads zoeken · Downloads filteren",
+    "Voltooid · Weergeven in map",
+    "Modus Alleen wifi · Systeem-, licht en donker thema, en 24 interfacetalen."
   ],
   "pl-PL": [
-    "Pobieraj torrenty i linki magnet z prędkością, peerami i pozostałym czasem na żywo",
-    "Kilka pobrań naraz i seedowanie po ukończeniu",
-    "Tryb tylko Wi-Fi, 24 języki, motywy i własny folder pobierania",
-    "Limity prędkości, kolejki i seedowania oraz proxy SOCKS5",
-    "Motyw jasny, ciemny lub zgodny z Windows",
-    "Dostępna w 24 językach"
+    "Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie.",
+    "Wybierz pliki i sprawdź ich łączny rozmiar przed pobraniem.",
+    "Sprawdzaj postęp, prędkość pobierania i wysyłania, seedy, peery i pozostały czas.",
+    "Szukaj pobrań · Filtruj pobrania",
+    "Zakończony · Pokaż w folderze",
+    "Tryb tylko Wi-Fi · Motyw systemowy, jasny i ciemny oraz 24 języki interfejsu."
   ],
   "pt-BR": [
-    "Baixe torrents e links magnet com velocidade, peers e tempo restante ao vivo",
-    "Vários downloads ao mesmo tempo e compartilhamento ao terminar",
-    "Modo somente Wi-Fi, 24 idiomas, temas e sua própria pasta de downloads",
-    "Limites de velocidade, fila e compartilhamento, além de proxy SOCKS5",
-    "Tema claro ou escuro, ou o do Windows",
-    "Disponível em 24 idiomas"
+    "Pesquise e filtre transferências. Inicie ou interrompa todos os downloads visíveis de uma só vez.",
+    "Escolha os arquivos e confira o tamanho total antes de baixar.",
+    "Acompanhe o progresso, as velocidades de download e upload, seeds, peers e o tempo restante.",
+    "Pesquisar downloads · Filtrar downloads",
+    "Concluído · Mostrar na pasta",
+    "Modo somente Wi-Fi · Tema do sistema, claro e escuro, e 24 idiomas de interface."
   ],
   "ro": [
-    "Descărcați torrente și linkuri magnet cu viteză, peeri și timp rămas în timp real",
-    "Mai multe descărcări simultan, apoi partajare",
-    "Doar Wi-Fi, 24 de limbi, teme și propriul dosar de descărcare",
-    "Limite de viteză, coadă și partajare, plus proxy SOCKS5",
-    "Temă luminoasă sau întunecată, ori ca în Windows",
-    "Disponibil în 24 de limbi"
+    "Caută și filtrează transferurile. Pornește sau oprește simultan descărcările afișate.",
+    "Alege fișierele și verifică dimensiunea totală înainte de descărcare.",
+    "Urmăriți progresul, viteza de descărcare și încărcare, seederii, peerii și timpul rămas.",
+    "Caută descărcări · Filtrează descărcările",
+    "Terminat · Afișați în dosar",
+    "Modul doar Wi-Fi · Temă de sistem, luminoasă și întunecată, plus 24 de limbi ale interfeței."
   ],
   "ru": [
-    "Скачивайте торренты и magnet-ссылки: скорость, пиры и оставшееся время в реальном времени",
-    "Несколько загрузок одновременно и раздача после завершения",
-    "Режим «Только Wi-Fi», 24 языка, темы и своя папка для загрузок",
-    "Ограничения скорости, очереди и раздачи, прокси SOCKS5",
-    "Светлая или тёмная тема — или как в Windows",
-    "24 языка интерфейса"
+    "Ищите и фильтруйте раздачи. Запускайте и останавливайте все загрузки в текущем списке одной кнопкой.",
+    "Выберите нужные файлы и узнайте их общий размер до начала загрузки.",
+    "Следите за прогрессом, скоростью загрузки и отдачи, сидами, пирами и оставшимся временем.",
+    "Поиск загрузок · Фильтр загрузок",
+    "Завершено · Показать в папке",
+    "Режим «Только Wi-Fi» · Системная, светлая и тёмная темы, 24 языка интерфейса."
   ],
   "th": [
-    "ดาวน์โหลดทอร์เรนต์และลิงก์แม็กเน็ต พร้อมดูความเร็ว เพียร์ และเวลาที่เหลือแบบเรียลไทม์",
-    "ดาวน์โหลดหลายรายการพร้อมกัน แล้วซีดต่อเมื่อเสร็จ",
-    "โหมด Wi-Fi เท่านั้น 24 ภาษา ธีม และโฟลเดอร์ดาวน์โหลดของคุณเอง",
-    "จำกัดความเร็ว คิว และการซีด พร้อมพร็อกซี SOCKS5",
-    "ธีมสว่างหรือมืด หรือตาม Windows",
-    "รองรับ 24 ภาษา"
+    "ค้นหาและกรองรายการ เริ่มหรือหยุดรายการที่แสดงพร้อมกันได้",
+    "เลือกไฟล์และดูขนาดรวมก่อนดาวน์โหลด",
+    "ดูความคืบหน้า ความเร็วดาวน์โหลดและอัปโหลด จำนวนซีด เพียร์ และเวลาที่เหลือ",
+    "ค้นหาการดาวน์โหลด · กรองการดาวน์โหลด",
+    "สมบูรณ์ · แสดงในโฟลเดอร์",
+    "โหมด Wi-Fi เท่านั้น · ธีมตามระบบ ธีมสว่างและธีมมืด พร้อมภาษาอินเทอร์เฟซ 24 ภาษา"
   ],
   "tr": [
-    "Torrent ve magnet bağlantılarını canlı hız, peer ve kalan süreyle indirin",
-    "Aynı anda birden çok indirme, bitince paylaşım",
-    "Yalnızca Wi-Fi modu, 24 dil, temalar ve kendi indirme klasörünüz",
-    "Hız, kuyruk ve paylaşım sınırları ile SOCKS5 proxy",
-    "Açık veya koyu tema ya da Windows'a uyum",
-    "24 dilde kullanılabilir"
+    "Aktarımları arayın ve filtreleyin. Görünen indirmeleri birlikte başlatın veya durdurun.",
+    "İndirmeden önce dosyaları seçin ve toplam boyutu görün.",
+    "İlerlemeyi, indirme ve yükleme hızını, seed ve peer sayısını ve kalan süreyi görün.",
+    "İndirmelerde ara · İndirmeleri filtrele",
+    "Tamamlandı · Klasörde göster",
+    "Yalnızca Wi-Fi modu · Sistem, açık ve koyu tema ile 24 arayüz dili."
   ],
   "vi": [
-    "Tải torrent và liên kết magnet với tốc độ, peer và thời gian còn lại trực tiếp",
-    "Tải nhiều tệp cùng lúc và seed khi hoàn tất",
-    "Chế độ chỉ Wi-Fi, 24 ngôn ngữ, giao diện và thư mục tải riêng",
-    "Giới hạn tốc độ, hàng đợi và seed, cùng proxy SOCKS5",
-    "Giao diện sáng hoặc tối, hoặc theo Windows",
-    "Có sẵn 24 ngôn ngữ"
+    "Tìm và lọc các lượt truyền. Bắt đầu hoặc dừng tất cả bản tải xuống đang hiển thị cùng lúc.",
+    "Chọn tệp và xem tổng dung lượng trước khi tải xuống.",
+    "Xem tiến độ, tốc độ tải xuống và tải lên, số seed, peer và thời gian còn lại.",
+    "Tìm kiếm bản tải xuống · Lọc bản tải xuống",
+    "Hoàn thành · Hiển thị trong thư mục",
+    "Chế độ chỉ Wi-Fi · Giao diện theo hệ thống, sáng và tối, cùng 24 ngôn ngữ."
   ],
   "zh-CN": [
-    "下载种子和磁力链接，实时查看速度、对等方和剩余时间",
-    "同时进行多个下载，完成后继续做种",
-    "仅限 Wi-Fi 模式、24 种语言、主题和自选下载文件夹",
-    "限速、队列和做种上限，并支持 SOCKS5 代理",
-    "浅色或深色主题，也可跟随 Windows",
-    "支持 24 种语言"
+    "搜索和筛选任务，一键启动或停止当前显示的下载任务。",
+    "下载前可选择文件并查看总大小。",
+    "查看进度、下载和上传速度、种子数、对等方和剩余时间。",
+    "搜索下载 · 筛选下载",
+    "已完成 · 在文件夹中显示",
+    "仅限 Wi-Fi 模式 · 跟随系统、浅色和深色主题，支持 24 种界面语言。"
   ]
 }

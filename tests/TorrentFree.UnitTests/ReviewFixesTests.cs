@@ -425,10 +425,10 @@ public sealed class ReviewFixesTests
             InfoHash = hash,
             MagnetLink = $"magnet:?xt=urn:btih:{hash}",
             SavePath = downloads,
-            CreatedPayloadPaths = [payloadPath],
             Progress = 100,
             Status = DownloadStatus.Queued
         };
+        torrent.MarkTestPayload(payloadPath);
         fixture.Service.Torrents.Add(torrent);
         return (torrent, payloadPath, metadataCachePath);
     }

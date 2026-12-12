@@ -1,13 +1,13 @@
 {
   "version_label": "Version",
-  "ms_short": "Download torrents og magnetlinks på Windows uden reklamer, uden konto og uden brugsanalyse. Klik på et magnetlink i browseren, så åbner det direkte i appen. Begræns hastigheden, sæt downloads i kø, og vælg, hvor filerne skal gemmes.",
-  "intro_ms": "Torrent Client App er en gratis BitTorrent-klient og torrent-downloader med åben kildekode til Windows 10 og 11. Klik på et magnetlink i browseren, eller dobbeltklik på en .torrent-fil, så starter downloaden. Ingen reklamer, ingen konto, ingen medfølgende tilbud.",
-  "intro_play": "Torrent Client er en gratis BitTorrent-app og torrent-downloader med åben kildekode til Android. Tryk på et magnetlink i browseren, eller åbn en .torrent-fil, så starter downloaden. Ingen reklamer, ingen konto, ingen medfølgende tilbud.",
+  "ms_short": "Hent torrents uden reklamer eller konto. Åbn magnetlinks fra browseren og .torrent-filer fra Stifinder. Vælg filer og se den samlede størrelse, før du henter dem.",
+  "intro_ms": "Hent torrents uden reklamer eller konto. Gratis og open source.",
+  "intro_play": "Hent torrents uden reklamer eller konto.",
   "h_download": "Download og seed",
   "b_open_ms": "Åbn magnetlinks fra browseren og .torrent-filer fra Stifinder.",
   "b_open_play": "Åbn magnetlinks og .torrent-filer fra browseren, filhåndteringen og andre apps.",
   "b_stats": "Se fremskridt, download- og uploadhastighed, seeds, peers og resterende tid.",
-  "b_controls": "Start, sæt på pause, stop og fjern overførsler enkeltvis eller alle på én gang.",
+  "b_controls": "Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang.",
   "b_background_play": "Downloads kører videre i baggrunden med en statusnotifikation.",
   "b_resume": "Igangværende overførsler genoptages automatisk efter en genstart.",
   "h_control": "Du har styr på det",
@@ -31,7 +31,7 @@
     "Åbn magnetlinks fra browseren",
     "Åbn .torrent-filer fra Stifinder",
     "Live hastighed, peers, seeds og resterende tid",
-    "Sæt alle overførsler på pause, genoptag eller stop dem på én gang",
+    "Vælg filer og se den samlede størrelse, før du henter dem.",
     "Automatisk genoptagelse efter genstart",
     "Globale hastighedsgrænser og grænser pr. torrent",
     "Downloadkø og seed-grænser",
@@ -44,22 +44,19 @@
     "Gratis og open source"
   ],
   "play_title": "Torrent-klient - Downloader",
-  "play_short": "Reklamefri torrent-downloader: magnetlinks, .torrent-filer, kun Wi-Fi-tilstand",
-  "notes_ms": "Appen hedder nu Torrent Client på alle sprog, og stabiliteten er forbedret.",
+  "play_short": "Hent torrents uden reklamer eller konto.",
+  "notes_ms": "Filerne bevares nu som standard, når du fjerner en overførsel. Annullerer du filvalget, fjernes den nye overførsel. Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang.",
   "notes_play": [
-    "Tryk på magnetlinks og .torrent-filer i browseren eller andre apps for at åbne dem i Torrent Client.",
-    "Igangværende overførsler genoptages automatisk efter en genstart.",
-    "Tilstanden Kun Wi-Fi og en indstilling, der holder enheden vågen ved lange overførsler.",
-    "Mere pålidelig pause, sletning af filer og gendannelse af downloads.",
-    "Proxy-adgangskoden gemmes i sikkert lager."
+    "Filerne bevares nu som standard, når du fjerner en overførsel. Annullerer du filvalget, fjernes den nye overførsel.",
+    "Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang."
   ],
   "captions_windows": [
-    "Download torrents og magnetlinks med live hastighed, peers og resterende tid",
-    "Flere downloads på én gang og seeding bagefter",
-    "Kun Wi-Fi, 24 sprog, temaer og din egen downloadmappe",
-    "Grænser for hastighed, kø og seeding samt SOCKS5-proxy",
-    "Lyst eller mørkt tema, eller følg Windows",
-    "Fås på 24 sprog"
+    "Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang.",
+    "Vælg filer og se den samlede størrelse, før du henter dem.",
+    "Se fremskridt, download- og uploadhastighed, seeds, peers og resterende tid.",
+    "Søg i downloads · Filtrer downloads",
+    "Afsluttet · Vis i mappe",
+    "Tilstanden Kun Wi-Fi · System-, lyst og mørkt tema samt 24 sprog i brugerfladen."
   ],
   "captions_android": [
     "Hurtige downloads med live hastighed, peers og resterende tid",
@@ -68,5 +65,15 @@
     "Grænser for hastighed, kø og seeding",
     "Lyst og mørkt tema",
     "Fås på 24 sprog"
+  ],
+  "b_selection": "Vælg filer og se den samlede størrelse, før du henter dem.",
+  "search_terms": [
+    "hent torrents",
+    "åbn torrent",
+    "torrentklient",
+    "magnetlink",
+    "torrentstyring",
+    "bittorrent",
+    "p2p download"
   ]
 }

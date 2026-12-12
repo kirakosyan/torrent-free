@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>在此输入磁力链接...</value>
+    <value>磁力链接</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>下载</value>
@@ -171,7 +171,7 @@
     <value>还没有下载</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>添加磁力链接以开始使用。</value>
+    <value>粘贴磁力链接或打开 .torrent 文件，选择要下载的内容。</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>下载</value>
@@ -266,7 +266,7 @@
     <value>删除种子</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>只能删除应用有创建记录的文件。已有文件和旧版本的下载可能需要手动删除。</value>
+    <value>移除任务会保留文件。请仅勾选要永久删除的内容。无法验证的文件将保留。</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>从磁盘删除 .torrent 文件</value>
@@ -295,7 +295,7 @@
     <value>关联 .torrent 文件</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>您想默认使用 Torrent Client 打开 .torrent 文件吗？</value>
+    <value>您想默认使用 Torrent Client App 打开 .torrent 文件吗？</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>是</value>
@@ -304,10 +304,10 @@
     <value>否</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>关于Torrent Client</value>
+    <value>关于Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client 可免费使用。</value>
+    <value>Torrent Client App 可免费使用。</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>版本</value>
@@ -325,7 +325,7 @@
     <value>支持项目</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>您在 Patreon 上的自愿支持有助于资助开发、错误修复和功能改进。感谢您支持 Torrent Free！</value>
+    <value>您在 Patreon 上的自愿支持有助于资助开发、错误修复和功能改进。感谢您支持 Torrent Client App！</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>在 Patreon 上支持</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>其他种子正在使用此位置。请选择其他下载文件夹。</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>此种子包含不安全的文件路径或链接。</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>请在设置中重新输入代理密码。</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>个文件</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>复制诊断摘要</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>这些操作仅适用于当前显示的下载任务。</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>名称</value>
+  </data>
 </root>

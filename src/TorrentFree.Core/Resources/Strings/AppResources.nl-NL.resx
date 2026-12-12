@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Voer hier de magneetlink in...</value>
+    <value>Magnetlink</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Downloaden</value>
@@ -171,7 +171,7 @@
     <value>Nog geen downloads</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>Voeg een magneetlink toe om aan de slag te gaan.</value>
+    <value>Plak een magnetlink of open een .torrent-bestand om te kiezen wat je wilt downloaden.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Omlaag</value>
@@ -266,7 +266,7 @@
     <value>Torrent verwijderen</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Alleen bestanden waarvan de app heeft vastgelegd dat ze door de app zijn gemaakt, kunnen worden verwijderd. Bestaande bestanden en downloads uit oudere versies moeten mogelijk handmatig worden verwijderd.</value>
+    <value>Je bestanden blijven behouden als je de overdracht verwijdert. Selecteer alleen wat je definitief wilt wissen. Niet-geverifieerde bestanden blijven behouden.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Verwijder het .torrent bestand van schijf</value>
@@ -295,7 +295,7 @@
     <value>Koppel .torrent bestanden</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Wilt u standaard .torrent bestanden openen met Torrent Client?</value>
+    <value>Wilt u standaard .torrent bestanden openen met Torrent Client App?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Ja</value>
@@ -304,10 +304,10 @@
     <value>Nee</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>Over Torrent Client</value>
+    <value>Over Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client is gratis te gebruiken.</value>
+    <value>Torrent Client App is gratis te gebruiken.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Versie</value>
@@ -325,7 +325,7 @@
     <value>Steun het project</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>Je vrijwillige steun op Patreon helpt de ontwikkeling, bugfixes en verbeteringen te financieren. Bedankt dat je Torrent Free steunt!</value>
+    <value>Je vrijwillige steun op Patreon helpt de ontwikkeling, bugfixes en verbeteringen te financieren. Bedankt dat je Torrent Client App steunt!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Steun op Patreon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Een andere torrent gebruikt deze locatie. Kies een andere downloadmap.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>Deze torrent bevat een onveilig bestandspad of een onveilige koppeling.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Voer het proxywachtwoord opnieuw in bij Instellingen.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>bestanden</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Diagnoseoverzicht kopiëren</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>Deze acties gelden alleen voor zichtbare downloads.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Naam</value>
+  </data>
 </root>

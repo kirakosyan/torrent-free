@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>ใส่ลิงค์แม่เหล็กที่นี่...</value>
+    <value>ลิงก์แม่เหล็ก</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>ดาวน์โหลด</value>
@@ -171,7 +171,7 @@
     <value>ยังไม่มีการดาวน์โหลด</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>เพิ่มลิงก์แม่เหล็กเพื่อเริ่มต้น</value>
+    <value>วางลิงก์แม่เหล็กหรือเปิดไฟล์ .torrent เพื่อเลือกสิ่งที่จะดาวน์โหลด</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>ดาวน์โหลด</value>
@@ -266,7 +266,7 @@
     <value>ลบทอร์เรนต์</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>ลบได้เฉพาะไฟล์ที่แอปบันทึกไว้ว่าสร้างขึ้นเอง ไฟล์ที่มีอยู่ก่อนและไฟล์ที่ดาวน์โหลดด้วยเวอร์ชันเก่าอาจต้องลบด้วยตนเอง</value>
+    <value>การนำรายการออกจะเก็บไฟล์ไว้ เลือกเฉพาะสิ่งที่ต้องการลบถาวร ไฟล์ที่ตรวจสอบไม่ได้จะยังคงอยู่</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>ลบไฟล์ .torrent ออกจากดิสก์</value>
@@ -295,7 +295,7 @@
     <value>เชื่อมโยงไฟล์ .torrent</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>คุณต้องการเปิดไฟล์ .torrent ด้วย Torrent Client โดยค่าเริ่มต้นหรือไม่</value>
+    <value>คุณต้องการเปิดไฟล์ .torrent ด้วย Torrent Client App โดยค่าเริ่มต้นหรือไม่</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>ใช่</value>
@@ -304,10 +304,10 @@
     <value>ไม่</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>เกี่ยวกับ Torrent Client</value>
+    <value>เกี่ยวกับ Torrent Client App</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>Torrent Client ใช้งานได้ฟรี</value>
+    <value>Torrent Client App ใช้งานได้ฟรี</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>เวอร์ชัน</value>
@@ -325,7 +325,7 @@
     <value>สนับสนุนโครงการ</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>การสนับสนุนโดยสมัครใจของคุณผ่าน Patreon ช่วยเป็นทุนในการพัฒนา แก้ไขข้อบกพร่อง และปรับปรุงแอป ขอบคุณที่สนับสนุน Torrent Free!</value>
+    <value>การสนับสนุนโดยสมัครใจของคุณผ่าน Patreon ช่วยเป็นทุนในการพัฒนา แก้ไขข้อบกพร่อง และปรับปรุงแอป ขอบคุณที่สนับสนุน Torrent Client App!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>สนับสนุนผ่าน Patreon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>ทอร์เรนต์อื่นใช้ตำแหน่งนี้อยู่ โปรดเลือกโฟลเดอร์ดาวน์โหลดอื่น</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>ทอร์เรนต์นี้มีเส้นทางไฟล์หรือลิงก์ที่ไม่ปลอดภัย</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>ป้อนรหัสผ่านพร็อกซีอีกครั้งในการตั้งค่า</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>ไฟล์</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>คัดลอกสรุปการวินิจฉัย</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>คำสั่งเหล่านี้ใช้กับรายการที่แสดงเท่านั้น</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>สถานะ</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
 </root>

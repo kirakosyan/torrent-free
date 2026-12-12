@@ -1,0 +1,104 @@
+<en-GB>
+• Removing a transfer now keeps your files by default. Canceling file selection discards the new transfer.
+• Search and filter transfers. Start or stop the visible downloads together.
+</en-GB>
+<ar>
+• تحتفظ إزالة النقل بملفاتك افتراضيًا. يؤدي إلغاء اختيار الملفات إلى إلغاء النقل الجديد.
+• ابحث في عمليات النقل وصفّها وابدأ التنزيلات الظاهرة أو أوقفها معًا.
+</ar>
+<cs-CZ>
+• Při odebrání přenosu se soubory ve výchozím nastavení zachovají. Zrušením výběru souborů zrušíte nový přenos.
+• Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou.
+</cs-CZ>
+<da-DK>
+• Filerne bevares nu som standard, når du fjerner en overførsel. Annullerer du filvalget, fjernes den nye overførsel.
+• Søg og filtrer overførsler. Start eller stop alle viste downloads på én gang.
+</da-DK>
+<de-DE>
+• Beim Entfernen bleiben Dateien standardmäßig erhalten. Wenn Sie die Dateiauswahl abbrechen, wird der neue Auftrag verworfen.
+• Suchen und filtern Sie Übertragungen. Starten oder stoppen Sie alle angezeigten Downloads zusammen.
+</de-DE>
+<es-419>
+• Ahora se conservan los archivos al quitar una transferencia de forma predeterminada. Cancelar la selección descarta la transferencia nueva.
+• Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.
+</es-419>
+<es-ES>
+• Ahora se conservan los archivos al quitar una transferencia de forma predeterminada. Cancelar la selección descarta la transferencia nueva.
+• Busca y filtra transferencias. Inicia o detén juntas las descargas visibles.
+</es-ES>
+<fi-FI>
+• Siirron poistaminen säilyttää nyt tiedostot oletusarvoisesti. Tiedostovalinnan peruminen hylkää uuden siirron.
+• Hae ja suodata siirtoja. Käynnistä tai pysäytä näkyvät lataukset kerralla.
+</fi-FI>
+<fr-FR>
+• Retirer un transfert conserve désormais les fichiers par défaut. Annuler la sélection des fichiers abandonne le nouveau transfert.
+• Recherchez et filtrez les transferts. Démarrez ou arrêtez tous les téléchargements affichés.
+</fr-FR>
+<hi-IN>
+• ट्रांसफ़र हटाने पर अब फ़ाइलें डिफ़ॉल्ट रूप से सुरक्षित रहती हैं। फ़ाइल चयन रद्द करने पर नया ट्रांसफ़र भी रद्द हो जाता है।
+• ट्रांसफ़र खोजें और फ़िल्टर करें। दिखाई दे रहे डाउनलोड एक साथ शुरू या बंद करें।
+</hi-IN>
+<hu-HU>
+• Az átvitel eltávolításakor a fájlok alapértelmezés szerint megmaradnak. A fájlválasztás megszakítása törli az új átvitelt.
+• Keressen és szűrjön az átvitelek között. Egyszerre indíthatja vagy leállíthatja a látható letöltéseket.
+</hu-HU>
+<id>
+• Berkas kini disimpan secara default saat transfer dihapus. Membatalkan pemilihan berkas akan membatalkan transfer baru.
+• Cari dan filter transfer. Mulai atau hentikan semua unduhan yang ditampilkan sekaligus.
+</id>
+<it-IT>
+• Ora i file vengono conservati per impostazione predefinita quando rimuovi un trasferimento. Annullando la selezione dei file annulli il nuovo trasferimento.
+• Cerca e filtra i trasferimenti. Avvia o interrompi insieme i download visibili.
+</it-IT>
+<ja-JP>
+• 転送を削除しても、初期設定ではファイルが残ります。ファイル選択をキャンセルすると新しい転送も取り消されます。
+• 転送を検索・絞り込み、表示中のダウンロードをまとめて開始または停止できます。
+</ja-JP>
+<ko-KR>
+• 전송을 제거해도 기본적으로 파일이 유지됩니다. 파일 선택을 취소하면 새 전송도 취소됩니다.
+• 전송을 검색하고 필터링하세요. 표시된 다운로드를 한꺼번에 시작하거나 중지할 수 있습니다.
+</ko-KR>
+<no-NO>
+• Filene beholdes nå som standard når du fjerner en overføring. Avbryter du filvalget, avbrytes den nye overføringen.
+• Søk og filtrer overføringer. Start eller stopp alle synlige nedlastinger samtidig.
+</no-NO>
+<nl-NL>
+• Bij het verwijderen van een overdracht blijven je bestanden nu standaard behouden. Annuleer je de bestandskeuze, dan vervalt de nieuwe overdracht.
+• Zoek en filter overdrachten. Start of stop de zichtbare downloads tegelijk.
+</nl-NL>
+<pl-PL>
+• Usunięcie transferu domyślnie zachowuje pliki. Anulowanie wyboru plików powoduje anulowanie nowego transferu.
+• Wyszukuj i filtruj transfery. Uruchamiaj lub zatrzymuj widoczne pobrania jednocześnie.
+</pl-PL>
+<pt-BR>
+• Agora os arquivos são mantidos por padrão ao remover uma transferência. Cancelar a seleção de arquivos descarta a nova transferência.
+• Pesquise e filtre transferências. Inicie ou interrompa todos os downloads visíveis de uma só vez.
+</pt-BR>
+<ro>
+• Fișierele sunt acum păstrate implicit când elimini un transfer. Anularea selecției fișierelor anulează noul transfer.
+• Caută și filtrează transferurile. Pornește sau oprește simultan descărcările afișate.
+</ro>
+<ru-RU>
+• При удалении раздачи из списка файлы по умолчанию остаются на диске. Если отменить выбор файлов, новая раздача не добавится.
+• Ищите и фильтруйте раздачи. Запускайте и останавливайте все загрузки в текущем списке одной кнопкой.
+</ru-RU>
+<th>
+• เมื่อนำรายการออก ระบบจะเก็บไฟล์ไว้โดยค่าเริ่มต้น การยกเลิกการเลือกไฟล์จะยกเลิกรายการใหม่ด้วย
+• ค้นหาและกรองรายการ เริ่มหรือหยุดรายการที่แสดงพร้อมกันได้
+</th>
+<tr-TR>
+• Bir aktarımı kaldırdığınızda dosyalar artık varsayılan olarak korunur. Dosya seçimini iptal ederseniz yeni aktarım da iptal edilir.
+• Aktarımları arayın ve filtreleyin. Görünen indirmeleri birlikte başlatın veya durdurun.
+</tr-TR>
+<vi>
+• Giờ đây, các tệp được giữ lại theo mặc định khi bạn xóa tác vụ. Hủy chọn tệp sẽ hủy tác vụ mới.
+• Tìm và lọc các lượt truyền. Bắt đầu hoặc dừng tất cả bản tải xuống đang hiển thị cùng lúc.
+</vi>
+<zh-CN>
+• 移除任务时默认保留文件。取消文件选择时，新的下载任务也会取消。
+• 搜索和筛选任务，一键启动或停止当前显示的下载任务。
+</zh-CN>
+<uk>
+• Під час видалення завдання файли тепер зберігаються за замовчуванням. Скасування вибору файлів скасовує нове завдання.
+• Шукайте й фільтруйте завантаження. Запускайте або зупиняйте всі видимі завантаження разом.
+</uk>

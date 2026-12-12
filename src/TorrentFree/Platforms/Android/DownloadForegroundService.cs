@@ -45,7 +45,7 @@ public sealed class DownloadForegroundService : Service
 
     public override StartCommandResult OnStartCommand(Intent? intent, StartCommandFlags flags, int startId)
     {
-        var notification = BuildNotification();
+        using var notification = BuildNotification();
 
         if (!TryStartForeground(notification))
         {
@@ -132,10 +132,18 @@ public sealed class DownloadForegroundService : Service
         // Pause and persist the transfers through TorrentService as a fire-and-forget
         // operation. The service itself must be stopped synchronously before Android's
         // timeout grace period expires.
-        _ = PauseTransfersAfterTimeoutAsync();
-        TransferWakeLock.SetServiceActive(false);
+        // Even an async pause can synchronously wait for a queue lock before its
+        // first await. Tell Android immediately, before touching application state.
         StopSelf();
         StopForegroundSafely();
+        lock (StateGate)
+        {
+            _runRequested = false;
+            _inForeground = false;
+        }
+        TransferWakeLock.SetServiceActive(false);
+        AppDiagnostics.State("Android.ForegroundTimeout");
+        _ = PauseTransfersAfterTimeoutAsync();
     }
 
     private static async Task PauseTransfersAfterTimeoutAsync()

@@ -1,13 +1,13 @@
 {
   "version_label": "Verze",
-  "ms_short": "Stahujte torrenty a magnet odkazy ve Windows bez reklam, bez účtu a bez analytiky. Klikněte na magnet odkaz v prohlížeči a otevře se rovnou v aplikaci. Omezte rychlost, zařaďte stahování do fronty a vyberte, kam se mají soubory ukládat.",
-  "intro_ms": "Torrent Client App je bezplatný open-source klient BitTorrent a stahovač torrentů pro Windows 10 a 11. Klikněte na magnet odkaz v prohlížeči nebo poklikejte na soubor .torrent a stahování začne. Žádné reklamy, žádný účet, žádné přibalené nabídky.",
-  "intro_play": "Torrent Client je bezplatná open-source aplikace BitTorrent a stahovač torrentů pro Android. Klepněte na magnet odkaz v prohlížeči nebo otevřete soubor .torrent a stahování začne. Žádné reklamy, žádný účet, žádné přibalené nabídky.",
+  "ms_short": "Stahujte torrenty bez reklam a bez účtu. Otevírejte magnet odkazy z prohlížeče a soubory .torrent z Průzkumníka souborů. Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.",
+  "intro_ms": "Stahujte torrenty bez reklam a bez účtu. Zdarma a open source.",
+  "intro_play": "Stahujte torrenty bez reklam a bez účtu.",
   "h_download": "Stahování a sdílení",
   "b_open_ms": "Otevírejte magnet odkazy z prohlížeče a soubory .torrent z Průzkumníka souborů.",
   "b_open_play": "Otevírejte magnet odkazy a soubory .torrent z prohlížeče, správce souborů a dalších aplikací.",
   "b_stats": "Sledujte průběh, rychlost stahování a odesílání, seedy, peery a zbývající čas.",
-  "b_controls": "Spouštějte, pozastavujte, zastavujte a odebírejte přenosy jednotlivě nebo všechny najednou.",
+  "b_controls": "Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou.",
   "b_background_play": "Stahování pokračuje na pozadí s oznámením o průběhu.",
   "b_resume": "Probíhající přenosy se po restartu automaticky obnoví.",
   "h_control": "Vše pod kontrolou",
@@ -31,7 +31,7 @@
     "Otevírání magnet odkazů z prohlížeče",
     "Otevírání souborů .torrent z Průzkumníka souborů",
     "Rychlost, peery, seedy a zbývající čas v reálném čase",
-    "Pozastavení, obnovení a zastavení všech přenosů najednou",
+    "Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.",
     "Automatické obnovení po restartu",
     "Globální limity rychlosti i pro každý torrent",
     "Fronta stahování a limity sdílení",
@@ -44,22 +44,19 @@
     "Zdarma a open source"
   ],
   "play_title": "Torrent klient - Stahování",
-  "play_short": "Stahování torrentů bez reklam: magnet odkazy, soubory .torrent, jen Wi-Fi",
-  "notes_ms": "Aplikace se nyní ve všech jazycích jmenuje Torrent Client; vylepšili jsme stabilitu.",
+  "play_short": "Stahujte torrenty bez reklam a bez účtu.",
+  "notes_ms": "Při odebrání přenosu se soubory ve výchozím nastavení zachovají. Zrušením výběru souborů zrušíte nový přenos. Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou.",
   "notes_play": [
-    "Klepnutím na magnet odkaz nebo soubor .torrent v prohlížeči či jiné aplikaci jej otevřete v Torrent Client.",
-    "Probíhající přenosy se po restartu automaticky obnoví.",
-    "Režim pouze Wi-Fi a volitelné udržení zařízení vzhůru při dlouhých přenosech.",
-    "Spolehlivější pozastavení, mazání souborů a obnova stahování.",
-    "Heslo k proxy je uloženo v zabezpečeném úložišti."
+    "Při odebrání přenosu se soubory ve výchozím nastavení zachovají. Zrušením výběru souborů zrušíte nový přenos.",
+    "Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou."
   ],
   "captions_windows": [
-    "Stahujte torrenty a magnet odkazy s rychlostí, peery a zbývajícím časem v reálném čase",
-    "Více stahování najednou a po dokončení sdílení",
-    "Režim pouze Wi-Fi, 24 jazyků, motivy a vlastní složka pro stahování",
-    "Limity rychlosti, fronty a sdílení a proxy SOCKS5",
-    "Světlý nebo tmavý motiv, případně podle Windows",
-    "K dispozici ve 24 jazycích"
+    "Vyhledávejte a filtrujte přenosy. Spusťte nebo zastavte zobrazená stahování najednou.",
+    "Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.",
+    "Sledujte průběh, rychlost stahování a odesílání, seedy, peery a zbývající čas.",
+    "Hledat stahování · Filtrovat stahování",
+    "Dokončeno · Zobrazit ve složce",
+    "Režim pouze Wi-Fi · Systémový, světlý a tmavý motiv a 24 jazyků rozhraní."
   ],
   "captions_android": [
     "Rychlé stahování s rychlostí, peery a zbývajícím časem",
@@ -68,5 +65,15 @@
     "Limity rychlosti, fronty a sdílení",
     "Světlý a tmavý motiv",
     "K dispozici ve 24 jazycích"
+  ],
+  "b_selection": "Před stažením vyberte soubory a zkontrolujte jejich celkovou velikost.",
+  "search_terms": [
+    "stahování torrentů",
+    "otevřít torrent",
+    "torrent klient",
+    "magnet odkaz",
+    "správce torrentů",
+    "bittorrent",
+    "p2p download"
   ]
 }

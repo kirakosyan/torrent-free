@@ -43,7 +43,7 @@ internal sealed class PayloadPieceWriter(int maxOpenFiles, Func<string, TorrentI
             try
             {
                 using var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
-                owner.RecordCreatedPayload(path);
+                owner.RecordCreatedPayload(path, PayloadIdentity.Read(stream.SafeFileHandle));
                 changed();
             }
             catch (IOException) when (File.Exists(path)) { /* Another creator owns this file. */ }

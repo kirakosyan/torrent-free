@@ -19,6 +19,10 @@ internal sealed class DiagnosticLog(string path, string environment)
         }
     }
 
+    public static bool IsSupportLine(string line) =>
+        line.Length <= 160 && System.Text.RegularExpressions.Regex.IsMatch(line,
+            @"\A(?:HRESULT=0x[0-9A-F]{8}|\[[0-9T:Z.+-]+\] (?:Windows\.(?:UIResponsive|UIUnresponsive)|WinUI\.UnhandledException|AppDomain\.UnhandledException|TaskScheduler\.UnobservedTaskException) session=[0-9a-f]{32} thread=[0-9]+|[0-9T:Z.+-]+ thread=[0-9]+ (?:Import\.(?:File|Magnet)|Queue\.Remove|Selection\.Open|Session\.Start))\z");
+
     public void Write(string source, Exception? exception = null, string? details = null)
     {
         try

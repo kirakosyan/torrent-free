@@ -220,7 +220,7 @@ public partial class TorrentService
                 var known = metadata.Files.Select(file => NormalizeFilePath(file.Path)).ToHashSet(StringComparer.Ordinal);
                 if (!requested.IsSubsetOf(known)) throw new ArgumentException("The selection contains unknown files.", nameof(selectedPaths));
                 var previous = torrent.SelectedFilePaths;
-                if (requested.SetEquals(previous is null ? known : previous)) return;
+                if (!torrent.AwaitingSelection && requested.SetEquals(previous is null ? known : previous)) return;
 
                 var previousTotal = torrent.TotalSize;
                 var previousDownloaded = torrent.DownloadedSize;
@@ -267,7 +267,7 @@ public partial class TorrentService
                         torrent.DownloadedSize = (long)(torrent.TotalSize * torrent.Progress / 100);
                         torrent.DateCompleted = remainsComplete ? previousCompleted : null;
                     });
-                    await SaveAsync();
+                    await CommitQueueAsync(confirm: torrent.AwaitingSelection ? torrent : null);
                 }
                 catch
                 {

@@ -603,6 +603,14 @@ public sealed class TorrentFileSelectionTests
         public void Set(bool value) { IsWifiConnected = value; Changed?.Invoke(this, EventArgs.Empty); }
     }
 
+    // Piece 3 spans the end of chapter two and (optionally) the start of the cover.
+    // Directory enumeration order differs between filesystems.
+    private sealed class OrderedSource(TorrentFileSource source) : ITorrentFileSource
+    {
+        public string TorrentName => source.TorrentName;
+        public IEnumerable<FileMapping> Files => source.Files.OrderBy(file => file.Destination, StringComparer.Ordinal);
+    }
+
     private static async Task<TorrentItem> AddMultiFileTorrentAsync(CoreServiceFixture fixture, bool sharedPiece = false)
     {
         var source = Path.Combine(fixture.Directory.Path, "source", "File selection sample");
@@ -612,7 +620,7 @@ public sealed class TorrentFileSelectionTests
         await File.WriteAllBytesAsync(Path.Combine(source, "chapter-two.bin"), new byte[sharedPiece ? 32767 : 32768], TestContext.Current.CancellationToken);
         await File.WriteAllBytesAsync(Path.Combine(source, "cover.bin"), new byte[32768], TestContext.Current.CancellationToken);
         var path = Path.Combine(fixture.Directory.Path, "selection.torrent");
-        await new TorrentCreator(TorrentType.V1Only) { PieceLength = 16384 }.CreateAsync(new TorrentFileSource(source), path);
+        await new TorrentCreator(TorrentType.V1Only) { PieceLength = 16384 }.CreateAsync(new OrderedSource(new TorrentFileSource(source)), path);
         var metadata = await new TorrentImportService(fixture.Directory.StoragePaths, new TorrentFileParser()).PrepareAsync(
             new TorrentPickedFile("selection.torrent", null, await File.ReadAllBytesAsync(path, TestContext.Current.CancellationToken)));
         var torrent = (await fixture.Service.AddTorrentFileAsync(metadata, startPaused: true))!;

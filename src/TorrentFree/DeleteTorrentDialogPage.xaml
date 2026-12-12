@@ -7,59 +7,42 @@
              x:DataType="models:DeleteTorrentDialogViewModel"
              BackgroundColor="#80000000"
              SafeAreaEdges="Container"
-             Padding="24">
-
-       <Grid RowDefinitions="*"
-             ColumnDefinitions="*">
-              <Frame Padding="20"
-                     CornerRadius="12"
-                     BackgroundColor="{AppThemeBinding Light=White, Dark=#2D2D30}"
-                     HasShadow="True"
-                     VerticalOptions="Center"
-                     HorizontalOptions="Center"
-                     MaximumWidthRequest="420">
-                     <VerticalStackLayout Spacing="16">
-                            <Label Text="{helpers:Translate RemoveTorrent}"
-                                   FontSize="18"
-                                   FontAttributes="Bold"/>
-                            <Label Text="{helpers:Translate DeleteFilesOptional}"
-                                   FontSize="12"
-                                   TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"/>
-                            <Label Text="{Binding TorrentName}"
-                                   FontSize="14"
-                                   FontAttributes="Bold"/>
-
-                             <HorizontalStackLayout Spacing="8">
-                                    <CheckBox IsChecked="{Binding DeleteTorrentFile}"
-                                             SemanticProperties.Description="{helpers:Translate DeleteTorrentFile}"
-                                             SemanticProperties.Hint="{helpers:Translate DeleteTorrentFileHint}"/>
-                                    <Label Text="{helpers:Translate DeleteTorrentFile}"
-                                           VerticalOptions="Center"/>
-                            </HorizontalStackLayout>
-
-                             <HorizontalStackLayout Spacing="8">
-                                    <CheckBox IsChecked="{Binding DeleteDownloadedFiles}"
-                                             SemanticProperties.Description="{helpers:Translate DeleteDownloadedFiles}"
-                                             SemanticProperties.Hint="{helpers:Translate DeleteDownloadedFilesHint}"/>
-                                    <Label Text="{helpers:Translate DeleteDownloadedFiles}"
-                                           VerticalOptions="Center"/>
-                            </HorizontalStackLayout>
-
-                            <HorizontalStackLayout Spacing="12"
-                                                   HorizontalOptions="End">
-                                    <Button Text="{helpers:Translate Cancel}"
-                                           SemanticProperties.Description="{helpers:Translate Cancel}"
-                                           BackgroundColor="#BDBDBD"
-                                           TextColor="White"
-                                           Clicked="OnCancelClicked"/>
-                                    <Button Text="{helpers:Translate RemoveButton}"
-                                           SemanticProperties.Description="{helpers:Translate RemoveButton}"
-                                           SemanticProperties.Hint="{helpers:Translate RemoveTorrentHint}"
-                                           BackgroundColor="#E53935"
-                                           TextColor="White"
-                                           Clicked="OnDeleteClicked"/>
-                            </HorizontalStackLayout>
-                     </VerticalStackLayout>
-              </Frame>
-       </Grid>
+             Padding="12">
+    <Border Padding="18" StrokeShape="RoundRectangle 14" StrokeThickness="0"
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#202A3A}"
+            VerticalOptions="Center" HorizontalOptions="Center" MaximumWidthRequest="520" MaximumHeightRequest="456">
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+            <Label Text="{helpers:Translate RemoveTorrent}" SemanticProperties.HeadingLevel="Level1"
+                   FontSize="19" FontAttributes="Bold"/>
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding TorrentName}" FontAttributes="Bold" LineBreakMode="CharacterWrap"/>
+                    <Label Text="{helpers:Translate DeleteFilesOptional}" FontSize="14"/>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" RowDefinitions="Auto,Auto">
+                        <CheckBox IsEnabled="{Binding HasPayload}" IsChecked="{Binding DeleteDownloadedFiles}" SemanticProperties.Description="{helpers:Translate DeleteDownloadedFiles}"
+                                  SemanticProperties.Hint="{helpers:Translate DeleteDownloadedFilesHint}"/>
+                        <Label Grid.Column="1" Text="{helpers:Translate DeleteDownloadedFiles}" VerticalOptions="Center">
+                            <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnPayloadTapped"/></Label.GestureRecognizers>
+                        </Label>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding PayloadSummary}" FontSize="12" LineBreakMode="CharacterWrap"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" RowDefinitions="Auto,Auto" IsVisible="{Binding HasSource}">
+                        <CheckBox IsChecked="{Binding DeleteTorrentFile}" SemanticProperties.Description="{helpers:Translate DeleteTorrentFile}"
+                                  SemanticProperties.Hint="{helpers:Translate DeleteTorrentFileHint}"/>
+                        <Label Grid.Column="1" Text="{helpers:Translate DeleteTorrentFile}" VerticalOptions="Center">
+                            <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnSourceTapped"/></Label.GestureRecognizers>
+                        </Label>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding SourcePath}" FontSize="12" LineBreakMode="CharacterWrap"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </ScrollView>
+            <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="{helpers:Translate Cancel}" BackgroundColor="#E2E8F0" TextColor="#172033"
+                        Clicked="OnCancelClicked" Padding="6,10" LineBreakMode="WordWrap"/>
+                <Button Grid.Column="1" Text="{helpers:Translate RemoveButton}" BackgroundColor="#B42332" TextColor="White"
+                        SemanticProperties.Hint="{helpers:Translate RemoveTorrentHint}" Clicked="OnDeleteClicked"
+                        Padding="6,10" LineBreakMode="WordWrap"/>
+            </Grid>
+        </Grid>
+    </Border>
 </ContentPage>

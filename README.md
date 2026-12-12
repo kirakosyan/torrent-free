@@ -26,19 +26,25 @@ Thank you! Torrent Free remains free to use, and donations are entirely optional
 - **Open magnet links and `.torrent` files from other apps** (Android share/open intents; `magnet:` links and `.torrent` file association on Windows)
 - **Real torrent engine (MonoTorrent)** for downloads
 - **Choose files before downloading**: searchable file list, file sizes, select/clear visible files, and a selected-size summary. Magnet links fetch metadata before downloading content. Use each torrent's file-selection button to change the choice later; selections survive restarts.
-- **Start / Pause / Stop / Remove / Start All / Stop All** controls
+- **Start / Pause / Stop / Remove** controls. Start All and Stop All affect only visible transfers when filtering. Sort by name, size or status.
 - **Live stats**: progress, download/upload speed, seeds, peers, ETA
 - **Seeding state** with pause support
 - **Wi-Fi-only transfers**: automatically pause downloads and seeding when Wi-Fi is unavailable, and resume waiting torrents when it returns. Manual pauses and stops are preserved.
 - **Automatic resume**: transfers that were active when the app closed, or when Android ended background execution, resume automatically. Manual pauses are kept.
 - **Global limits**: upload/download speed caps, max active downloads/seeds, seeding ratio/time
 - **Per-torrent limits**: upload/download caps and seeding ratio/time overrides
-- **Delete confirmation** with both file-deletion options selected by default; clear either option to keep those files
+- **Delete confirmation** keeps files by default. Select a deletion option only to permanently delete verified downloads or the matching .torrent source
 - **Duplicate protection** by info-hash and magnet link
 - **Save path** prefers the picked `.torrent` folder on Windows (if writable), otherwise the default path
 - **Persistent storage** of torrent list and settings
 
 ## 📝 Release Overview
+
+### Version 1.26.0
+
+Windows 1.26.0.0 and Android build 34 are in preparation. [Changes and release evidence](store/microsoft-store/release-notes-1.26.0.md)
+
+Open a .torrent file or paste a magnet link to preview the files. Cancel discards a new import. Select the files to download and confirm to start. Use the chart icon to show more details and the sliders to adjust limits. Completed items offer Show in folder on Windows and Copy to Downloads on Android. About includes an optional local diagnostic summary.
 
 ### Version 1.25.3
 
@@ -366,7 +372,7 @@ queue as a new installation. Restore a valid backup, then use **Try again**.
 
 The bandwidth charts and bulk controls start collapsed. Tap **Show controls** above
 the downloads to access **Start All**, **Stop All**, and **Downloading on top**.
-Tap the **sliders icon** beside a torrent's delete button to edit that torrent's
+Tap the **sliders icon** in a torrent row to edit that torrent's
 speed and seeding limits in a full-page editor. Its name appears above the limit
 fields. **Hide limits** returns to Downloads and preserves whether the controls
 were collapsed. **Hide controls** collapses the bandwidth and bulk controls.
@@ -385,21 +391,21 @@ Each download in the list has action buttons:
 | Sliders icon | Open this torrent's speed and seeding limits |
 | 🗑️ | Remove the download from the list |
 
-The delete confirmation starts with **Delete torrent file** and **Delete downloaded
-files** checked. Clear either option to keep those files. Clearing both removes
-only the list entry.
+Removing a transfer keeps your files by default. Select **Delete downloaded files**
+to delete verified files, or select the original .torrent file separately. Older
+downloads without a verified identity and shared files are preserved.
 
 ### Choose files to download
 
 After adding a `.torrent` file or a magnet link, choose the files to download and
-press **Download selected**. Use search to find a file or folder; **Select shown**
+press **Download selected**. Use search to find a file or folder. **Select shown**
 and **Clear shown** affect only the filtered results. The summary always includes
 every selected file, including files hidden by the search.
 
 Magnet links load their file list from peers before any content is downloaded.
 Loading can be canceled or retried and follows the Wi-Fi and proxy settings.
-Canceling leaves the new torrent paused in the list. Use its **Choose files**
-button to return to the picker.
+Canceling discards a new transfer without starting or saving it. For existing
+transfers, **Choose files** opens the picker again. Cancel keeps the previous selection.
 
 You can change the selection later with the same button. Active transfers resume
 with the new choice; paused transfers stay paused. Progress, size, ETA and completion

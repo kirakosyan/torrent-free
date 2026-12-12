@@ -91,6 +91,8 @@ public partial class DownloadListViewModel : DownloadSelectionViewModel, IDispos
     }
     partial void OnSortByStatusChanged(bool value)
     {
+        _sortColumn = null;
+        NotifySortLabels();
         RefreshDownloads();
         OnSortPreferenceChanged();
     }
@@ -123,18 +125,35 @@ public partial class DownloadListViewModel : DownloadSelectionViewModel, IDispos
 
     private void OnQueueChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        ObserveQueue();
+        var appending = e.Action == NotifyCollectionChangedAction.Add && e.NewItems is { Count: 1 }
+            && e.NewStartingIndex == _torrents.Count - 1;
+        if (appending) Observe((TorrentItem)e.NewItems![0]!);
+        else ObserveQueue();
         // Attach platform commands before publishing new rows to the UI. The command
         // properties are intentionally not persisted or observable on TorrentItem.
         OnDownloadsChanged(e);
         if (!ShowDownloadSearch) ResetFilters();
-        RefreshDownloads();
+        if (appending && !SortByStatus && _sortColumn is null)
+        {
+            var item = _torrents[^1];
+            if (Matches(item))
+            {
+                item.DisplayIndex = DisplayTorrents.Count;
+                _visible.Add(item);
+                DisplayTorrents.Add(item);
+            }
+            OnPropertyChanged(nameof(NoMatchingDownloads));
+            OnPropertyChanged(nameof(ShowDownloadList));
+            OnProjectionChanged();
+        }
+        else RefreshDownloads();
         OnPropertyChanged(nameof(ShowDownloadSearch));
         OnPropertyChanged(nameof(IsEmpty));
         OnPropertyChanged(nameof(ShowEmptyDownloads));
     }
 
     protected virtual void OnDownloadsChanged(NotifyCollectionChangedEventArgs e) { }
+    protected virtual void OnProjectionChanged() { }
     protected virtual void OnTorrentObserved(TorrentItem torrent) { }
     protected virtual void OnTorrentUnobserved(TorrentItem torrent) { }
 
@@ -147,17 +166,52 @@ public partial class DownloadListViewModel : DownloadSelectionViewModel, IDispos
             _observed.Remove(removed);
             OnTorrentUnobserved(removed);
         }
-        foreach (var torrent in _torrents)
-        {
-            if (!_observed.Add(torrent)) continue;
-            torrent.PropertyChanged += OnTorrentChanged;
-            OnTorrentObserved(torrent);
-        }
+        foreach (var torrent in _torrents) Observe(torrent);
+    }
+
+    private void Observe(TorrentItem torrent)
+    {
+        if (!_observed.Add(torrent)) return;
+        torrent.PropertyChanged += OnTorrentChanged;
+        OnTorrentObserved(torrent);
+    }
+
+    private string? _sortColumn;
+    private bool _descending;
+
+    [RelayCommand]
+    private void OrderByColumn(string column)
+    {
+        if (column is not ("Name" or "Size" or "Status")) return;
+        SortByStatus = false;
+        _descending = _sortColumn == column && !_descending;
+        _sortColumn = column;
+        RefreshDownloads();
+        NotifySortLabels();
+    }
+
+    public string NameHeader => SortLabel("Name", "TransferName");
+    public string SizeHeader => SortLabel("Size", "Size");
+    public string StatusHeader => SortLabel("Status", "TransferStatus");
+    private string SortLabel(string column, string key) =>
+        LocalizationResourceManager.Instance[key] + (_sortColumn == column ? (_descending ? " ↓" : " ↑") : "");
+    private void NotifySortLabels()
+    {
+        OnPropertyChanged(nameof(NameHeader));
+        OnPropertyChanged(nameof(SizeHeader));
+        OnPropertyChanged(nameof(StatusHeader));
     }
 
     private void OnTorrentChanged(object? sender, PropertyChangedEventArgs e)
     {
         var filter = ShowDownloadSearch ? SelectedDownloadFilter?.Filter ?? DownloadFilter.All : DownloadFilter.All;
+        if ((_sortColumn == "Size" && e.PropertyName == nameof(TorrentItem.TotalSize))
+            || (_sortColumn == "Name" && e.PropertyName == nameof(TorrentItem.Name))
+            || (_sortColumn == "Status" && e.PropertyName == nameof(TorrentItem.Status)))
+        {
+            RefreshDownloads();
+            return;
+        }
         var needsRefresh = e.PropertyName switch
         {
             nameof(TorrentItem.Name) => SortByStatus || (ShowDownloadSearch && !string.IsNullOrWhiteSpace(DownloadSearchText)),
@@ -195,6 +249,16 @@ public partial class DownloadListViewModel : DownloadSelectionViewModel, IDispos
         IEnumerable<TorrentItem> visible = _torrents.Where(Matches);
         if (SortByStatus)
             visible = visible.OrderBy(t => StatusOrder(t.Status)).ThenBy(t => t.Name, StringComparer.OrdinalIgnoreCase);
+        else if (_sortColumn is not null)
+        {
+            visible = _sortColumn switch
+            {
+                "Size" => visible.OrderBy(t => t.TotalSize),
+                "Status" => visible.OrderBy(t => StatusOrder(t.Status)),
+                _ => visible.OrderBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
+            };
+            if (_descending) visible = visible.Reverse();
+        }
         var ordered = visible.ToList();
         var previouslyVisible = _visible;
         _visible = ordered.ToHashSet();
@@ -212,6 +276,7 @@ public partial class DownloadListViewModel : DownloadSelectionViewModel, IDispos
         while (DisplayTorrents.Count > ordered.Count) DisplayTorrents.RemoveAt(DisplayTorrents.Count - 1);
         OnPropertyChanged(nameof(NoMatchingDownloads));
         OnPropertyChanged(nameof(ShowDownloadList));
+        OnProjectionChanged();
     }
 
     private static int StatusOrder(DownloadStatus status) => status switch
@@ -239,6 +304,7 @@ public partial class DownloadListViewModel : DownloadSelectionViewModel, IDispos
             SelectedDownloadFilter = DownloadFilters.Single(option => option.Filter == filter);
         }
         finally { _updatingFilters = false; }
+        NotifySortLabels();
         foreach (var torrent in _observed) torrent.RefreshLocalizableProperties();
     }
 

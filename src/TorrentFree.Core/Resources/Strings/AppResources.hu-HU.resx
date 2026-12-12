@@ -60,11 +60,11 @@
   </resheader>
   <!-- App Title -->
   <data name="AppTitle" xml:space="preserve">
-    <value>Torrent Client</value>
+    <value>Torrent Client App</value>
   </data>
   <!-- Main Page -->
   <data name="AddTorrentPlaceholder" xml:space="preserve">
-    <value>Ide írd be a mágnes linkjét...</value>
+    <value>Magnet hivatkozás</value>
   </data>
   <data name="AddButton" xml:space="preserve">
     <value>Letöltés</value>
@@ -171,7 +171,7 @@
     <value>Még nincsenek letöltések</value>
   </data>
   <data name="AddMagnetHint" xml:space="preserve">
-    <value>A kezdéshez adjon hozzá egy mágneses linket.</value>
+    <value>Illesszen be egy magnet hivatkozást, vagy nyisson meg egy .torrent fájlt a letöltés kiválasztásához.</value>
   </data>
   <data name="Down" xml:space="preserve">
     <value>Letöltés</value>
@@ -266,7 +266,7 @@
     <value>Torrent eltávolítása</value>
   </data>
   <data name="DeleteFilesOptional" xml:space="preserve">
-    <value>Csak azok a fájlok törölhetők, amelyek létrehozását az alkalmazás rögzítette. A meglévő fájlokat és a korábbi verziók letöltéseit esetleg kézzel kell törölni.</value>
+    <value>Az átvitel eltávolításakor a fájlok megmaradnak. Csak azt jelölje be, amit végleg törölni szeretne. A nem ellenőrizhető fájlok megmaradnak.</value>
   </data>
   <data name="DeleteTorrentFile" xml:space="preserve">
     <value>Törölje a .torrent fájlt a lemezről</value>
@@ -295,7 +295,7 @@
     <value>.torrent fájl társítása</value>
   </data>
   <data name="AssociateTorrentMessage" xml:space="preserve">
-    <value>Alapértelmezés szerint meg szeretné nyitni a .torrent fájlt a Torrent Client alkalmazással?</value>
+    <value>Alapértelmezés szerint meg szeretné nyitni a .torrent fájlt a Torrent Client App alkalmazással?</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Igen</value>
@@ -304,10 +304,10 @@
     <value>Nem</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>A Torrent Client alkalmazásról</value>
+    <value>A Torrent Client App alkalmazásról</value>
   </data>
   <data name="AboutMessage" xml:space="preserve">
-    <value>A Torrent Client ingyenesen használható.</value>
+    <value>A Torrent Client App ingyenesen használható.</value>
   </data>
   <data name="AboutVersionLabel" xml:space="preserve">
     <value>Változat</value>
@@ -325,7 +325,7 @@
     <value>Támogasd a projektet</value>
   </data>
   <data name="SupportProjectMessage" xml:space="preserve">
-    <value>A Patreonon nyújtott önkéntes támogatásod segít finanszírozni a fejlesztést, a hibajavításokat és a továbbfejlesztéseket. Köszönjük, hogy támogatod a Torrent Free-t!</value>
+    <value>A Patreonon nyújtott önkéntes támogatásod segít finanszírozni a fejlesztést, a hibajavításokat és a továbbfejlesztéseket. Köszönjük, hogy támogatod a Torrent Client App-t!</value>
   </data>
   <data name="SupportOnPatreon" xml:space="preserve">
     <value>Támogatás a Patreonon</value>
@@ -726,4 +726,19 @@
   <data name="ErrorPayloadConflict" xml:space="preserve"><value>Ezt a célhelyet egy másik torrent használja. Válasszon másik letöltési mappát.</value></data>
   <data name="ErrorPayloadPath" xml:space="preserve"><value>A torrent nem biztonságos fájlelérési utat vagy hivatkozást tartalmaz.</value></data>
   <data name="ProxyPasswordReentry" xml:space="preserve"><value>Adja meg újra a proxy jelszavát a beállításokban.</value></data>
+  <data name="FilesCountLabel" xml:space="preserve">
+    <value>fájl</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>Diagnosztikai összegzés másolása</value>
+  </data>
+  <data name="VisibleScope" xml:space="preserve">
+    <value>A műveletek csak a megjelenített letöltésekre vonatkoznak.</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="TransferName" xml:space="preserve">
+    <value>Név</value>
+  </data>
 </root>
