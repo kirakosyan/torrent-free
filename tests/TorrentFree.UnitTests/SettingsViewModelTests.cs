@@ -198,6 +198,7 @@ public sealed class SettingsViewModelTests
         public Task StartTorrentAsync(TorrentItem torrent) => throw new NotSupportedException();
         public Task PauseTorrentAsync(TorrentItem torrent) => throw new NotSupportedException();
         public Task StopTorrentAsync(TorrentItem torrent) => throw new NotSupportedException();
+        public Task StopTorrentsAsync(IReadOnlyCollection<TorrentItem> torrents) => throw new NotSupportedException();
         public Task PauseAllForBackgroundTimeoutAsync() => throw new NotSupportedException();
         public void ResumeAfterBackgroundTimeout() { }
         public Task StartQueuedTorrentsAsync() => throw new NotSupportedException();

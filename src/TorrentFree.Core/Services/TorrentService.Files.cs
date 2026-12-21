@@ -10,17 +10,28 @@ public partial class TorrentService
     // Access to registration/disposal is serialized with the engine rebuild barrier.
     private readonly ConcurrentDictionary<string, MetadataPreview> _metadataPreviews = new();
     private readonly Dictionary<string, int> _pendingControlActions = new();
+    // Raised with the torrent id, under _engineRebuildStateGate, when a network lookup begins.
+    private event Action<string>? _metadataLookupStarted;
 
     private sealed class MetadataPreview(CancellationTokenSource cancellation)
     {
         public bool Interrupted { get; private set; }
         public bool Manual { get; private set; }
-        public void Interrupt(bool manual = false) { Interrupted = true; Manual |= manual; cancellation.Cancel(); }
+        public bool Requeue { get; private set; }
+        public void Interrupt(bool manual = false, bool requeue = false)
+        {
+            Interrupted = true;
+            Manual |= manual;
+            Requeue |= requeue;
+            cancellation.Cancel();
+        }
     }
 
-    private sealed class MetadataPreviewInterruptedException(bool manual = false) : OperationCanceledException
+    private sealed class MetadataPreviewInterruptedException(bool manual = false, bool requeue = false) : OperationCanceledException
     {
         public bool Manual { get; } = manual;
+        // Queued because of the active limit, so an engine rebuild must not resume it.
+        public bool Requeue { get; } = requeue;
     }
 
     private async ValueTask<AsyncKeyedLocker.Releaser> AcquireControlLockAsync(string id)
@@ -138,11 +149,15 @@ public partial class TorrentService
             if (_pendingControlActions.ContainsKey(torrent.Id)) throw new MetadataPreviewInterruptedException(manual: true);
             if (_activeEngineRebuild is not null && !rebuildRestart) throw new MetadataPreviewInterruptedException();
             _metadataPreviews[torrent.Id] = session;
+            _metadataLookupStarted?.Invoke(torrent.Id);
         }
         try
         {
             ThrowIfNetworkBlocked();
             if (_backgroundExecutionSuspended) throw new MetadataPreviewInterruptedException();
+            // A limit lowered just before this lookup registered could not interrupt it.
+            lock (_torrentsLock)
+                if (IsOverCapacity(torrent)) throw new MetadataPreviewInterruptedException(requeue: true);
             // An older active magnet may already be fetching metadata. Do not register
             // another manager with the same hash in that case.
             if (current is not null)
@@ -187,7 +202,7 @@ public partial class TorrentService
         }
         catch (OperationCanceledException) when (session.Interrupted)
         {
-            throw new MetadataPreviewInterruptedException(session.Manual);
+            throw new MetadataPreviewInterruptedException(session.Manual, session.Requeue);
         }
         finally
         {
@@ -245,7 +260,7 @@ public partial class TorrentService
                 }
                 catch
                 {
-                    if (wasMonitored && manager is not null) ResumeFileSelectionMonitor(torrent, manager);
+                    if (wasMonitored && manager is not null) ResumeMonitor(torrent, manager);
                     throw;
                 }
                 var selection = requested.SetEquals(known) ? null : requested.Order(StringComparer.Ordinal).ToArray();
@@ -295,7 +310,7 @@ public partial class TorrentService
                                 // directly, without saving again or competing for its own queue slot.
                                 await StartManagerAsync(manager);
                             }
-                            if (wasMonitored) ResumeFileSelectionMonitor(torrent, manager);
+                            if (wasMonitored) ResumeMonitor(torrent, manager);
                         }
                         catch (Exception rollbackError)
                         {
@@ -323,13 +338,6 @@ public partial class TorrentService
                 System.Diagnostics.Debug.WriteLine($"Resuming saved file selection failed: {ex}");
             }
         }
-    }
-
-    private void ResumeFileSelectionMonitor(TorrentItem torrent, TorrentManager manager)
-    {
-        var resumed = new CancellationTokenSource();
-        _downloadTokens[torrent.Id] = resumed;
-        SafeFireAndForget(MonitorTorrentAsync(torrent, manager, resumed.Token));
     }
 
     private static string NormalizeFilePath(string path) => path.Replace('\\', '/');

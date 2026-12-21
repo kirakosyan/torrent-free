@@ -81,11 +81,8 @@ public sealed class TorrentFileParserTests
     {
         // The nested lists keep every individual container below its own entry limit while
         // the aggregate document crosses the node ceiling.
-        var remainingNodes = TorrentFileLimits.MaxBencodeNodes - 4;
-        var firstGroup = remainingNodes / 3;
-        var secondGroup = remainingNodes / 3;
-        var thirdGroup = remainingNodes - firstGroup - secondGroup + 1;
-        var bytes = CreateGroupedIntegerLists(firstGroup, secondGroup, thirdGroup);
+        const int groups = 8;
+        var bytes = CreateGroupedIntegerLists(SplitIntoGroups(TorrentFileLimits.MaxBencodeNodes - groups, groups));
 
         var exception = Assert.Throws<FormatException>(() => Bencode.Decode(bytes));
 
@@ -95,13 +92,30 @@ public sealed class TorrentFileParserTests
     [Fact]
     public void Decode_ThrowsFormatException_WhenDocumentExceedsStringLimit()
     {
-        var firstGroup = TorrentFileLimits.MaxBencodeStrings / 2;
-        var secondGroup = TorrentFileLimits.MaxBencodeStrings - firstGroup + 1;
-        var bytes = CreateGroupedEmptyStringLists(firstGroup, secondGroup);
+        var bytes = CreateGroupedEmptyStringLists(SplitIntoGroups(TorrentFileLimits.MaxBencodeStrings + 1, groups: 8));
 
         var exception = Assert.Throws<FormatException>(() => Bencode.Decode(bytes));
 
         Assert.Contains("too many strings", exception.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void Parse_AcceptsTorrentWithManyNestedFiles()
+    {
+        const int fileCount = 45_000;
+        var builder = new StringBuilder("d4:infod5:filesl");
+        for (var i = 0; i < fileCount; i++)
+        {
+            var folder = $"set{i / 100}";
+            var file = $"{i:D6}.jpg";
+            builder.Append($"d6:lengthi1000e4:pathl{folder.Length}:{folder}{file.Length}:{file}ee");
+        }
+        builder.Append("e4:name7:archiveee");
+
+        var metadata = new TorrentFileParser().Parse(Encoding.ASCII.GetBytes(builder.ToString()));
+
+        Assert.Equal("archive", metadata.Name);
+        Assert.Equal(40, metadata.InfoHashHex!.Length);
     }
 
     [Fact]
@@ -212,6 +226,9 @@ public sealed class TorrentFileParserTests
         bytes[position] = (byte)'e';
         return bytes;
     }
+
+    private static int[] SplitIntoGroups(int itemCount, int groups)
+        => [.. Enumerable.Range(0, groups).Select(i => (itemCount / groups) + (i < itemCount % groups ? 1 : 0))];
 
     private static byte[] CreateGroupedIntegerLists(params int[] groupSizes)
         => CreateGroupedLists(groupSizes, [(byte)'i', (byte)'0', (byte)'e']);
