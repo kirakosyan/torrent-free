@@ -10,6 +10,8 @@ public partial class TorrentService
     // Access to registration/disposal is serialized with the engine rebuild barrier.
     private readonly ConcurrentDictionary<string, MetadataPreview> _metadataPreviews = new();
     private readonly Dictionary<string, int> _pendingControlActions = new();
+    // Raised with the torrent id, under _engineRebuildStateGate, when a network lookup begins.
+    private event Action<string>? _metadataLookupStarted;
 
     private sealed class MetadataPreview(CancellationTokenSource cancellation)
     {
@@ -138,6 +140,7 @@ public partial class TorrentService
             if (_pendingControlActions.ContainsKey(torrent.Id)) throw new MetadataPreviewInterruptedException(manual: true);
             if (_activeEngineRebuild is not null && !rebuildRestart) throw new MetadataPreviewInterruptedException();
             _metadataPreviews[torrent.Id] = session;
+            _metadataLookupStarted?.Invoke(torrent.Id);
         }
         try
         {
@@ -245,7 +248,7 @@ public partial class TorrentService
                 }
                 catch
                 {
-                    if (wasMonitored && manager is not null) ResumeFileSelectionMonitor(torrent, manager);
+                    if (wasMonitored && manager is not null) ResumeMonitor(torrent, manager);
                     throw;
                 }
                 var selection = requested.SetEquals(known) ? null : requested.Order(StringComparer.Ordinal).ToArray();
@@ -295,7 +298,7 @@ public partial class TorrentService
                                 // directly, without saving again or competing for its own queue slot.
                                 await StartManagerAsync(manager);
                             }
-                            if (wasMonitored) ResumeFileSelectionMonitor(torrent, manager);
+                            if (wasMonitored) ResumeMonitor(torrent, manager);
                         }
                         catch (Exception rollbackError)
                         {
@@ -323,13 +326,6 @@ public partial class TorrentService
                 System.Diagnostics.Debug.WriteLine($"Resuming saved file selection failed: {ex}");
             }
         }
-    }
-
-    private void ResumeFileSelectionMonitor(TorrentItem torrent, TorrentManager manager)
-    {
-        var resumed = new CancellationTokenSource();
-        _downloadTokens[torrent.Id] = resumed;
-        SafeFireAndForget(MonitorTorrentAsync(torrent, manager, resumed.Token));
     }
 
     private static string NormalizeFilePath(string path) => path.Replace('\\', '/');

@@ -70,6 +70,12 @@ public interface ITorrentService : IDisposable, IAsyncDisposable
     Task StopTorrentAsync(TorrentItem torrent);
 
     /// <summary>
+    /// Stops several torrents, then starts queued torrents once. Every torrent is attempted;
+    /// failures are reported together as an <see cref="AggregateException"/>.
+    /// </summary>
+    Task StopTorrentsAsync(IReadOnlyCollection<TorrentItem> torrents);
+
+    /// <summary>
     /// Pauses every active transfer before the operating system revokes background execution.
     /// Interrupted transfers are requeued rather than paused, so they resume automatically once
     /// the application returns to the foreground (or on the next launch). Nothing is started
@@ -895,12 +901,7 @@ public partial class TorrentService : ITorrentService
                 return;
             }
 
-            // Cancel the download
-            if (_downloadTokens.TryRemove(torrent.Id, out var cts))
-            {
-                await cts.CancelAsync();
-                cts.Dispose();
-            }
+            var wasMonitored = await CancelMonitorAsync(torrent);
 
             await _dispatcher.InvokeAsync(() =>
             {
@@ -910,7 +911,7 @@ public partial class TorrentService : ITorrentService
 
             if (_managers.TryGetValue(torrent.Id, out var manager))
             {
-                await PauseManagerAsync(manager);
+                await EndTransferAsync(torrent, manager, wasMonitored, PauseManagerAsync);
             }
 
             await _dispatcher.InvokeAsync(() =>
@@ -928,19 +929,45 @@ public partial class TorrentService : ITorrentService
     /// <inheritdoc />
     public async Task StopTorrentAsync(TorrentItem torrent)
     {
+        if (await StopTorrentCoreAsync(torrent))
+            await TryStartQueuedTorrentsAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task StopTorrentsAsync(IReadOnlyCollection<TorrentItem> torrents)
+    {
+        ArgumentNullException.ThrowIfNull(torrents);
+
+        List<Exception>? failures = null;
+        // Stop waiting torrents first: a slot freed by the rest, or by an unrelated transfer
+        // finishing meanwhile, must not start one which is about to be stopped.
+        foreach (var torrent in torrents.OrderBy(torrent => torrent.Status is DownloadStatus.Queued or DownloadStatus.WaitingForWifi ? 0 : 1).ToList())
+        {
+            try
+            {
+                await StopTorrentCoreAsync(torrent);
+            }
+            catch (Exception ex) when (!_disposed)
+            {
+                System.Diagnostics.Debug.WriteLine($"Stop error for '{torrent.Name}' ({torrent.Id}): {ex}");
+                (failures ??= []).Add(ex);
+            }
+        }
+
+        await TryStartQueuedTorrentsAsync();
+        if (failures is not null) throw new AggregateException(failures);
+    }
+
+    private async Task<bool> StopTorrentCoreAsync(TorrentItem torrent)
+    {
         await using (await AcquireControlLockAsync(torrent.Id))
         {
             if (!torrent.CanStop)
             {
-                return;
+                return false;
             }
 
-            // Cancel the download
-            if (_downloadTokens.TryRemove(torrent.Id, out var cts))
-            {
-                await cts.CancelAsync();
-                cts.Dispose();
-            }
+            var wasMonitored = await CancelMonitorAsync(torrent);
 
             await _dispatcher.InvokeAsync(() =>
             {
@@ -950,7 +977,7 @@ public partial class TorrentService : ITorrentService
 
             if (_managers.TryGetValue(torrent.Id, out var manager))
             {
-                await StopManagerAsync(manager);
+                await EndTransferAsync(torrent, manager, wasMonitored, StopManagerAsync);
             }
 
             await _dispatcher.InvokeAsync(() =>
@@ -962,7 +989,46 @@ public partial class TorrentService : ITorrentService
             UpdateBackgroundTransferState();
         }
 
-        await TryStartQueuedTorrentsAsync();
+        return true;
+    }
+
+    private async Task<bool> CancelMonitorAsync(TorrentItem torrent)
+    {
+        if (!_downloadTokens.TryRemove(torrent.Id, out var monitor)) return false;
+        await monitor.CancelAsync();
+        monitor.Dispose();
+        return true;
+    }
+
+    /// <summary>
+    /// Pauses or stops a manager whose monitor was already cancelled. If that fails while the
+    /// transfer is still running, monitoring resumes so its progress, limits and controls keep
+    /// working. The caller holds the torrent's operation lock.
+    /// </summary>
+    private async Task EndTransferAsync(TorrentItem torrent, TorrentManager manager, bool wasMonitored, Func<TorrentManager, Task> end)
+    {
+        try
+        {
+            await end(manager);
+        }
+        catch (Exception ex) when (manager.State == TorrentState.Stopped)
+        {
+            // MonoTorrent can fail to write fast-resume data after it has stopped the session.
+            // The transfer has still ended as requested.
+            System.Diagnostics.Debug.WriteLine($"Transfer ended with an error for '{torrent.Name}' ({torrent.Id}): {ex}");
+        }
+        catch
+        {
+            if (wasMonitored) ResumeMonitor(torrent, manager);
+            throw;
+        }
+    }
+
+    private void ResumeMonitor(TorrentItem torrent, TorrentManager manager)
+    {
+        var resumed = new CancellationTokenSource();
+        _downloadTokens[torrent.Id] = resumed;
+        SafeFireAndForget(MonitorTorrentAsync(torrent, manager, resumed.Token));
     }
 
     /// <inheritdoc />
@@ -1224,9 +1290,7 @@ public partial class TorrentService : ITorrentService
                     }
                     else
                     {
-                        var resumedCts = new CancellationTokenSource();
-                        _downloadTokens[torrent.Id] = resumedCts;
-                        SafeFireAndForget(MonitorTorrentAsync(torrent, manager, resumedCts.Token));
+                        ResumeMonitor(torrent, manager);
                     }
                     UpdateBackgroundTransferState();
                     await SaveAsync();
@@ -2570,6 +2634,40 @@ public partial class TorrentService : ITorrentService
         {
             if (IsSeedCandidate(torrent) ? !CanStartAnotherSeed() : !CanStartAnotherDownload())
                 continue;
+            await StartQueuedTorrentAsync(torrent);
+        }
+    }
+
+    /// <summary>
+    /// Starts one queued torrent. Returns early if it has to look up its metadata on the network:
+    /// without peers that can wait indefinitely, so it continues alone in its admitted slot.
+    /// </summary>
+    private async Task StartQueuedTorrentAsync(TorrentItem torrent)
+    {
+        var lookingUpMetadata = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        void OnMetadataLookup(string id)
+        {
+            if (id == torrent.Id) lookingUpMetadata.TrySetResult();
+        }
+
+        lock (_engineRebuildStateGate)
+        {
+            // An open file picker or an overlapping drain may already hold this torrent's lock.
+            if (_metadataPreviews.ContainsKey(torrent.Id)) lookingUpMetadata.TrySetResult();
+            _metadataLookupStarted += OnMetadataLookup;
+        }
+
+        try
+        {
+            await Task.WhenAny(StartAsync(), lookingUpMetadata.Task);
+        }
+        finally
+        {
+            lock (_engineRebuildStateGate) _metadataLookupStarted -= OnMetadataLookup;
+        }
+
+        async Task StartAsync()
+        {
             try
             {
                 await StartTorrentIfStatusAsync(torrent, DownloadStatus.Queued);
@@ -2623,12 +2721,9 @@ public partial class TorrentService : ITorrentService
         await using (await _torrentOperationLock.AcquireAsync(torrent.Id, _disposalToken))
         {
             if (!IsTracked(torrent) || torrent.Status != DownloadStatus.Seeding) return;
-            if (_downloadTokens.TryRemove(torrent.Id, out var monitor))
-            {
-                await monitor.CancelAsync();
-                monitor.Dispose();
-            }
-            if (_managers.TryGetValue(torrent.Id, out var manager)) await StopManagerAsync(manager);
+            var wasMonitored = await CancelMonitorAsync(torrent);
+            if (_managers.TryGetValue(torrent.Id, out var manager))
+                await EndTransferAsync(torrent, manager, wasMonitored, StopManagerAsync);
             await _dispatcher.InvokeAsync(() =>
             {
                 UpdateSeedingTime(torrent, active: false);
@@ -2648,7 +2743,16 @@ public partial class TorrentService : ITorrentService
             active = Torrents.Where(t => t.Status is DownloadStatus.Downloading or DownloadStatus.Seeding).ToList();
 
         foreach (var torrent in active)
-            await QueueIfOverCapacityAsync(torrent);
+        {
+            try
+            {
+                await QueueIfOverCapacityAsync(torrent);
+            }
+            catch (Exception ex) when (!_disposed)
+            {
+                System.Diagnostics.Debug.WriteLine($"Queue limit error for '{torrent.Name}' ({torrent.Id}): {ex}");
+            }
+        }
 
         await TryStartQueuedTorrentsAsync();
     }
@@ -2660,6 +2764,7 @@ public partial class TorrentService : ITorrentService
 
         await using var operationLock = await _torrentOperationLock.AcquireAsync(torrent.Id, _disposalToken);
         var queued = false;
+        var wasMonitored = false;
         await _dispatcher.InvokeAsync(() =>
         {
             lock (_torrentsLock)
@@ -2668,6 +2773,7 @@ public partial class TorrentService : ITorrentService
 
                 if (_downloadTokens.TryRemove(torrent.Id, out var cts))
                 {
+                    wasMonitored = true;
                     cts.Cancel();
                     cts.Dispose();
                 }
@@ -2680,8 +2786,9 @@ public partial class TorrentService : ITorrentService
         });
         if (!queued) return false;
 
+        // If the stop fails, the resumed monitor reports the real state and retries queueing.
         if (_managers.TryGetValue(torrent.Id, out var manager))
-            await StopManagerAsync(manager);
+            await EndTransferAsync(torrent, manager, wasMonitored, StopManagerAsync);
         await SaveAsync();
         return true;
     }

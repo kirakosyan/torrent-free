@@ -1098,24 +1098,12 @@ public partial class MainViewModel : DownloadListViewModel
 
         try
         {
-            var failed = false;
-            foreach (var torrent in torrentsToStop)
-            {
-                try
-                {
-                    await _torrentService.StopTorrentAsync(torrent);
-                }
-                catch (Exception ex)
-                {
-                    System.Diagnostics.Debug.WriteLine($"Stop all torrents error for '{torrent.Name}': {ex}");
-                    failed = true;
-                }
-            }
-
-            if (failed)
-            {
-                ErrorMessage = LocalizationResourceManager.Instance["ErrorStopTorrent"];
-            }
+            await _torrentService.StopTorrentsAsync(torrentsToStop);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Stop all torrents error: {ex}");
+            ErrorMessage = LocalizationResourceManager.Instance["ErrorStopTorrent"];
         }
         finally
         {
