@@ -7,6 +7,8 @@ namespace TorrentFree.UnitTests;
 
 public sealed class TransferStopAndQueueRegressionTests
 {
+    private const string MagnetHash = "0123456789abcdef0123456789abcdef01234567";
+
     [Fact]
     public async Task FailedStop_ResumesMonitoringAndCanBeRetried()
     {
@@ -30,11 +32,8 @@ public sealed class TransferStopAndQueueRegressionTests
         await using var fixture = CreateFixture();
         var service = (ControlledService)fixture.Service;
         // Pausing a magnet which is still looking for metadata has to stop its manager.
-        var torrent = (await service.AddTorrentAsync(
-            "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&tr=http%3A%2F%2F127.0.0.1%3A9%2Fannounce"))!;
-        await service.StartTorrentAsync(torrent);
-        var manager = Assert.Single(fixture.Engine.Torrents);
-        await CoreServiceFixture.WaitUntilAsync(() => manager.State == TorrentState.Metadata);
+        var torrent = await StartMagnetAsync(fixture);
+        var manager = GetManager(fixture, torrent);
 
         service.StopFailure = StopFailure.StillRunning;
         await Assert.ThrowsAsync<IOException>(() => service.PauseTorrentAsync(torrent));
@@ -85,24 +84,95 @@ public sealed class TransferStopAndQueueRegressionTests
         Assert.Equal(TorrentState.Stopped, Assert.Single(fixture.Engine.Torrents).State);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task LoweredQueueLimit_IsRetriedUntilTheTransferStops(bool lookingForMetadata)
+    {
+        await using var fixture = CreateFixture();
+        var service = (ControlledService)fixture.Service;
+        var first = await StartDownloadAsync(fixture, "first.bin");
+        var second = lookingForMetadata ? await StartMagnetAsync(fixture) : await StartDownloadAsync(fixture, "second.bin");
+        second.DateAdded = first.DateAdded.AddMinutes(1);
+        var secondManager = GetManager(fixture, second);
+
+        service.StopFailure = StopFailure.StillRunning;
+        service.UpdateQueueLimits(1, 1);
+        // The first attempt comes from the limit change, the others from the resumed monitor.
+        await CoreServiceFixture.WaitUntilAsync(() => service.FailedStops >= 3);
+        await AssertMonitoredAsync(second);
+
+        service.StopFailure = StopFailure.None;
+        await CoreServiceFixture.WaitUntilAsync(() => second.Status == DownloadStatus.Queued);
+        Assert.Equal(TorrentState.Stopped, secondManager.State);
+        Assert.Equal(DownloadStatus.Downloading, first.Status);
+    }
+
     [Fact]
-    public async Task LoweredQueueLimit_IsRetriedAfterAFailedStop()
+    public async Task TransferWhichCannotBeQueuedYet_KeepsItsSlot()
+    {
+        await using var fixture = CreateFixture();
+        var service = (ControlledService)fixture.Service;
+        service.UpdateQueueLimits(2, 1);
+        var first = await StartDownloadAsync(fixture, "first.bin");
+        var stuck = await StartDownloadAsync(fixture, "stuck.bin");
+        stuck.DateAdded = first.DateAdded.AddMinutes(1);
+        var waiting = await QueueAsync(fixture, "waiting.bin");
+        service.FailOnlyFor = "stuck.bin";
+        service.StopFailure = StopFailure.StillRunning;
+        service.UpdateQueueLimits(1, 1);
+        await CoreServiceFixture.WaitUntilAsync(() => service.FailedStops > 0);
+
+        await service.StopTorrentAsync(first);
+
+        // The transfer which is still running now fits the limit, so nothing else may start.
+        Assert.Equal(DownloadStatus.Downloading, stuck.Status);
+        Assert.Equal(DownloadStatus.Queued, waiting.Status);
+        service.StopFailure = StopFailure.None;
+    }
+
+    [Fact]
+    public async Task QueueStopWhichFinishesLate_ReturnsTheTorrentToTheQueue()
     {
         await using var fixture = CreateFixture();
         var service = (ControlledService)fixture.Service;
         var first = await StartDownloadAsync(fixture, "first.bin");
         var second = await StartDownloadAsync(fixture, "second.bin");
         second.DateAdded = first.DateAdded.AddMinutes(1);
-        var secondManager = fixture.Engine.Torrents.Single(manager => manager.Torrent!.Name == "second.bin");
-
         service.StopFailure = StopFailure.StillRunning;
         service.UpdateQueueLimits(1, 1);
         await CoreServiceFixture.WaitUntilAsync(() => service.FailedStops > 0);
-        service.StopFailure = StopFailure.None;
 
-        await CoreServiceFixture.WaitUntilAsync(() => secondManager.State == TorrentState.Stopped);
+        // For example, a stop which timed out on a slow tracker completes by itself.
+        await GetManager(fixture, second).StopAsync();
+
+        await CoreServiceFixture.WaitUntilAsync(() => second.Status != DownloadStatus.Downloading);
         Assert.Equal(DownloadStatus.Queued, second.Status);
+        service.StopFailure = StopFailure.None;
+    }
+
+    [Fact]
+    public async Task LoweredQueueLimit_InterruptsAMetadataLookup()
+    {
+        await using var fixture = CreateFixture();
+        var service = (ControlledService)fixture.Service;
+        service.UpdateQueueLimits(3, 3);
+        var first = await StartDownloadAsync(fixture, "first.bin");
+        var unavailable = AddQueuedMagnetWithoutPeers(fixture, first.DateAdded.AddMinutes(1));
+        var third = await QueueAsync(fixture, "third.bin", start: false);
+        third.DateAdded = first.DateAdded.AddMinutes(2);
+        await service.StartQueuedTorrentsAsync().WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+        Assert.All([first, unavailable, third], torrent => Assert.Equal(DownloadStatus.Downloading, torrent.Status));
+
+        service.UpdateQueueLimits(1, 1);
+
+        await CoreServiceFixture.WaitUntilAsync(() => unavailable.Status == DownloadStatus.Queued && third.Status == DownloadStatus.Queued);
+        Assert.Equal(TorrentState.Stopped, GetManager(fixture, third).State);
         Assert.Equal(DownloadStatus.Downloading, first.Status);
+        Assert.Null(unavailable.ErrorMessage);
+
+        service.UpdateQueueLimits(3, 3);
+        await CoreServiceFixture.WaitUntilAsync(() => unavailable.Status == DownloadStatus.Downloading && third.Status == DownloadStatus.Downloading);
     }
 
     [Fact]
@@ -119,6 +189,54 @@ public sealed class TransferStopAndQueueRegressionTests
 
         Assert.All([active, .. queued], torrent => Assert.Equal(DownloadStatus.Stopped, torrent.Status));
         Assert.Equal(startsBefore, service.ManagerStarts);
+    }
+
+    [Fact]
+    public async Task StopTorrents_ExcludesTheWholeBatchFromAConcurrentQueueDrain()
+    {
+        await using var fixture = CreateFixture();
+        var service = (ControlledService)fixture.Service;
+        service.UpdateQueueLimits(1, 1);
+        var active = await StartDownloadAsync(fixture, "active.bin");
+        var firstQueued = await QueueAsync(fixture, "queued-1.bin");
+        var secondQueued = await QueueAsync(fixture, "queued-2.bin");
+        var notSelected = await QueueAsync(fixture, "not-selected.bin");
+        firstQueued.DateAdded = active.DateAdded.AddMinutes(1);
+        secondQueued.DateAdded = active.DateAdded.AddMinutes(2);
+        notSelected.DateAdded = active.DateAdded.AddMinutes(3);
+        var startsBefore = service.ManagerStarts;
+
+        // Hold the batch at its first torrent while the active transfer ends by itself.
+        using var resume = new ManualResetEventSlim();
+        var held = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        firstQueued.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName != nameof(TorrentItem.Status) || firstQueued.Status != DownloadStatus.Stopped) return;
+            held.TrySetResult();
+            resume.Wait(TimeSpan.FromSeconds(30));
+        };
+        var stopping = Task.Run(() => service.StopTorrentsAsync([firstQueued, active, secondQueued]), TestContext.Current.CancellationToken);
+        try
+        {
+            await held.Task.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+            await GetManager(fixture, active).StopAsync();
+            // Its monitor drains the queue: past the selected torrent, to the next one.
+            await CoreServiceFixture.WaitUntilAsync(() => notSelected.Status == DownloadStatus.Downloading);
+            Assert.Equal(DownloadStatus.Queued, secondQueued.Status);
+        }
+        finally
+        {
+            resume.Set();
+        }
+        await stopping;
+
+        Assert.All([active, firstQueued, secondQueued], torrent => Assert.Equal(DownloadStatus.Stopped, torrent.Status));
+        Assert.Equal(startsBefore + 1, service.ManagerStarts);
+
+        // The reservation ends with the batch.
+        await service.StopTorrentAsync(notSelected);
+        await service.StartTorrentAsync(secondQueued);
+        Assert.Equal(DownloadStatus.Downloading, secondQueued.Status);
     }
 
     [Fact]
@@ -148,18 +266,7 @@ public sealed class TransferStopAndQueueRegressionTests
         await using var fixture = CreateFixture();
         var service = (ControlledService)fixture.Service;
         await service.InitializeAsync();
-        const string hash = "0123456789abcdef0123456789abcdef01234567";
-        var unavailable = new TorrentItem
-        {
-            InfoHash = hash,
-            MagnetLink = $"magnet:?xt=urn:btih:{hash}",
-            Name = "unavailable",
-            SavePath = fixture.Storage.GetDefaultDownloadPath(),
-            SelectedFilePaths = ["payload.bin"],
-            Status = DownloadStatus.Queued,
-            DateAdded = DateTime.Now.AddDays(-1)
-        };
-        service.Torrents.Add(unavailable);
+        var unavailable = AddQueuedMagnetWithoutPeers(fixture, DateTime.Now.AddDays(-1));
         var ready = await QueueAsync(fixture, "ready.bin", start: false);
         var cancellation = TestContext.Current.CancellationToken;
 
@@ -184,6 +291,36 @@ public sealed class TransferStopAndQueueRegressionTests
 
     private static CoreServiceFixture CreateFixture() => new(serviceFactory: (storage, notifications, background, clock)
         => new ControlledService(storage, notifications, background, clock));
+
+    private static TorrentManager GetManager(CoreServiceFixture fixture, TorrentItem torrent)
+        => fixture.Engine.Torrents.Single(manager => string.Equals(manager.InfoHashes.V1OrV2.ToHex(), torrent.InfoHash, StringComparison.OrdinalIgnoreCase));
+
+    // Its manager keeps looking for metadata, because the only tracker is unreachable.
+    private static async Task<TorrentItem> StartMagnetAsync(CoreServiceFixture fixture)
+    {
+        await fixture.Service.InitializeAsync();
+        var torrent = (await fixture.Service.AddTorrentAsync($"magnet:?xt=urn:btih:{MagnetHash}&tr=http%3A%2F%2F127.0.0.1%3A9%2Fannounce"))!;
+        await fixture.Service.StartTorrentAsync(torrent);
+        await CoreServiceFixture.WaitUntilAsync(() => GetManager(fixture, torrent).State == TorrentState.Metadata);
+        return torrent;
+    }
+
+    // Its saved file selection needs metadata before a manager can be created.
+    private static TorrentItem AddQueuedMagnetWithoutPeers(CoreServiceFixture fixture, DateTime dateAdded)
+    {
+        var torrent = new TorrentItem
+        {
+            InfoHash = MagnetHash,
+            MagnetLink = $"magnet:?xt=urn:btih:{MagnetHash}",
+            Name = "unavailable",
+            SavePath = fixture.Storage.GetDefaultDownloadPath(),
+            SelectedFilePaths = ["payload.bin"],
+            Status = DownloadStatus.Queued,
+            DateAdded = dateAdded
+        };
+        fixture.Service.Torrents.Add(torrent);
+        return torrent;
+    }
 
     private static async Task<TorrentItem> StartDownloadAsync(CoreServiceFixture fixture, string name)
     {

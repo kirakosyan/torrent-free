@@ -17,12 +17,21 @@ public partial class TorrentService
     {
         public bool Interrupted { get; private set; }
         public bool Manual { get; private set; }
-        public void Interrupt(bool manual = false) { Interrupted = true; Manual |= manual; cancellation.Cancel(); }
+        public bool Requeue { get; private set; }
+        public void Interrupt(bool manual = false, bool requeue = false)
+        {
+            Interrupted = true;
+            Manual |= manual;
+            Requeue |= requeue;
+            cancellation.Cancel();
+        }
     }
 
-    private sealed class MetadataPreviewInterruptedException(bool manual = false) : OperationCanceledException
+    private sealed class MetadataPreviewInterruptedException(bool manual = false, bool requeue = false) : OperationCanceledException
     {
         public bool Manual { get; } = manual;
+        // Queued because of the active limit, so an engine rebuild must not resume it.
+        public bool Requeue { get; } = requeue;
     }
 
     private async ValueTask<AsyncKeyedLocker.Releaser> AcquireControlLockAsync(string id)
@@ -146,6 +155,9 @@ public partial class TorrentService
         {
             ThrowIfNetworkBlocked();
             if (_backgroundExecutionSuspended) throw new MetadataPreviewInterruptedException();
+            // A limit lowered just before this lookup registered could not interrupt it.
+            lock (_torrentsLock)
+                if (IsOverCapacity(torrent)) throw new MetadataPreviewInterruptedException(requeue: true);
             // An older active magnet may already be fetching metadata. Do not register
             // another manager with the same hash in that case.
             if (current is not null)
@@ -190,7 +202,7 @@ public partial class TorrentService
         }
         catch (OperationCanceledException) when (session.Interrupted)
         {
-            throw new MetadataPreviewInterruptedException(session.Manual);
+            throw new MetadataPreviewInterruptedException(session.Manual, session.Requeue);
         }
         finally
         {
